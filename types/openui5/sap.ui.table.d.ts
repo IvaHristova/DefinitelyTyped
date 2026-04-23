@@ -1,4 +1,4 @@
-// For Library Version: 1.147.0
+// For Library Version: 1.142.0
 
 declare module "sap/ui/table/library" {
   import TreeAutoExpandMode1 from "sap/ui/model/TreeAutoExpandMode";
@@ -608,8 +608,6 @@ declare module "sap/ui/table/AnalyticalTable" {
     Table$GroupEventParameters,
   } from "sap/ui/table/Table";
 
-  import AnalyticalColumn from "sap/ui/table/AnalyticalColumn";
-
   import { ID } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -905,10 +903,6 @@ declare module "sap/ui/table/AnalyticalTable" {
      * @returns Value of property `collapseRecursive`
      */
     getCollapseRecursive(): boolean;
-    /**
-     * Returns the Columns of the AnalyticalTable.
-     */
-    getColumns(): AnalyticalColumn[];
     /**
      * Gets current value of property {@link #getColumnVisibilityMenuSorter columnVisibilityMenuSorter}.
      *
@@ -4947,40 +4941,6 @@ declare module "sap/ui/table/RowActionItem" {
      * @returns Value of property `visible`
      */
     getVisible(): boolean;
-    /**
-     * Sets a new value for property {@link #getIcon icon}.
-     *
-     * The icon of the item.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setIcon(
-      /**
-       * New value for property `icon`
-       */
-      sIcon?: URI
-    ): this;
-    /**
-     * Sets a new value for property {@link #getText text}.
-     *
-     * The text of the item. It is used as tooltip and for accessibility purposes.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `empty string`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setText(
-      /**
-       * New value for property `text`
-       */
-      sText?: string
-    ): this;
     /**
      * Sets a new value for property {@link #getType type}.
      *

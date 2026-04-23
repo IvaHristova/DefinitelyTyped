@@ -279,7 +279,7 @@ declare namespace sap {
     "sap/ui/thirdparty/qunit-2": undefined;
   }
 }
-// For Library Version: 1.147.0
+// For Library Version: 1.142.0
 
 declare module "sap/base/assert" {
   /**
@@ -1471,8 +1471,8 @@ declare module "sap/base/i18n/ResourceBundle" {
         bundleName?: string;
         /**
          * Optional locale (aka 'language tag') to load the texts for. Can either be a BCP47 language tag or a JDK
-         * compatible locale string (e.g. "en-GB", "en_GB" or "en"). Defaults to the current session locale ({@link module:sap/base/i18n/Localization.getLanguage Localization.getLanguage})
-         * if available, otherwise to the provided `fallbackLocale`
+         * compatible locale string (e.g. "en-GB", "en_GB" or "en"). Defaults to the current session locale if `sap.ui.getCore`
+         * is available, otherwise to the provided `fallbackLocale`
          */
         locale?: string;
         /**
@@ -4971,7 +4971,7 @@ declare module "sap/ui/core/Messaging" {
   import ManagedObject from "sap/ui/base/ManagedObject";
 
   /**
-   * Messaging provides a central place for managing `sap.ui.core.message.Message`s.
+   * Messaging provides a central place for managing `sap.ui.core.message.Messages`.
    *
    * @since 1.118.0
    */
@@ -4981,7 +4981,7 @@ declare module "sap/ui/core/Messaging" {
      */
     addMessages(
       /**
-       * Array of `Message` or single `Message`
+       * Array of sap.ui.core.message.Message or single sap.ui.core.message.Message
        */
       vMessages: Message | Message[]
     ): void;
@@ -5531,418 +5531,211 @@ declare module "sap/ui/events/ControlEvents" {
 
 declare module "sap/ui/events/KeyCodes" {
   /**
-   * KeyCodes enumeration.
-   *
    * @since 1.58
    */
   enum KeyCodes {
-    /**
-     * Letter A key
-     */
     A = "65",
-    /**
-     * Alt key
-     */
+
     ALT = "18",
-    /**
-     * Down arrow key
-     */
+
     ARROW_DOWN = "40",
-    /**
-     * Left arrow key
-     */
+
     ARROW_LEFT = "37",
-    /**
-     * Right arrow key
-     */
+
     ARROW_RIGHT = "39",
-    /**
-     * Up arrow key
-     */
+
     ARROW_UP = "38",
-    /**
-     * Letter B key
-     */
+
     B = "66",
-    /**
-     * Backslash (\) key
-     */
+
     BACKSLASH = "226",
-    /**
-     * Backspace key
-     */
+
     BACKSPACE = "8",
-    /**
-     * Pause/Break key
-     */
+
     BREAK = "19",
-    /**
-     * Letter C key
-     */
+
     C = "67",
-    /**
-     * Caps Lock key
-     */
+
     CAPS_LOCK = "20",
-    /**
-     * Comma (,) key
-     */
+
     COMMA = "188",
-    /**
-     * Context menu key
-     */
+
     CONTEXT_MENU = "93",
-    /**
-     * Control key
-     */
+
     CONTROL = "17",
-    /**
-     * Letter D key
-     */
+
     D = "68",
-    /**
-     * Delete key
-     */
+
     DELETE = "46",
-    /**
-     * Digit 0 key
-     */
+
     DIGIT_0 = "48",
-    /**
-     * Digit 1 key
-     */
+
     DIGIT_1 = "49",
-    /**
-     * Digit 2 key
-     */
+
     DIGIT_2 = "50",
-    /**
-     * Digit 3 key
-     */
+
     DIGIT_3 = "51",
-    /**
-     * Digit 4 key
-     */
+
     DIGIT_4 = "52",
-    /**
-     * Digit 5 key
-     */
+
     DIGIT_5 = "53",
-    /**
-     * Digit 6 key
-     */
+
     DIGIT_6 = "54",
-    /**
-     * Digit 7 key
-     */
+
     DIGIT_7 = "55",
-    /**
-     * Digit 8 key
-     */
+
     DIGIT_8 = "56",
-    /**
-     * Digit 9 key
-     */
+
     DIGIT_9 = "57",
-    /**
-     * Dot/period (.) key
-     */
+
     DOT = "190",
-    /**
-     * Letter E key
-     */
+
     E = "69",
-    /**
-     * End key
-     */
+
     END = "35",
-    /**
-     * Enter key
-     */
+
     ENTER = "13",
-    /**
-     * Equals (=) key
-     */
+
     EQUALS = "221",
-    /**
-     * Escape key
-     */
+
     ESCAPE = "27",
-    /**
-     * Letter F key
-     */
+
     F = "70",
-    /**
-     * F1 function key
-     */
+
     F1 = "112",
-    /**
-     * F10 function key
-     */
+
     F10 = "121",
-    /**
-     * F11 function key
-     */
+
     F11 = "122",
-    /**
-     * F12 function key
-     */
+
     F12 = "123",
-    /**
-     * F2 function key
-     */
+
     F2 = "113",
-    /**
-     * F3 function key
-     */
+
     F3 = "114",
-    /**
-     * F4 function key
-     */
+
     F4 = "115",
-    /**
-     * F5 function key
-     */
+
     F5 = "116",
-    /**
-     * F6 function key
-     */
+
     F6 = "117",
-    /**
-     * F7 function key
-     */
+
     F7 = "118",
-    /**
-     * F8 function key
-     */
+
     F8 = "119",
-    /**
-     * F9 function key
-     */
+
     F9 = "120",
-    /**
-     * Letter G key
-     */
+
     G = "71",
-    /**
-     * Grave accent (`) key
-     */
+
     GREAT_ACCENT = "220",
-    /**
-     * Letter H key
-     */
+
     H = "72",
-    /**
-     * Home key
-     */
+
     HOME = "36",
-    /**
-     * Letter I key
-     */
+
     I = "73",
-    /**
-     * Insert key
-     */
+
     INSERT = "45",
-    /**
-     * Letter J key
-     */
+
     J = "74",
-    /**
-     * Letter K key
-     */
+
     K = "75",
-    /**
-     * Letter L key
-     */
+
     L = "76",
-    /**
-     * Letter M key
-     */
+
     M = "77",
-    /**
-     * Minus (-) key
-     */
+
     MINUS = "219",
-    /**
-     * Letter N key
-     */
+
     N = "78",
-    /**
-     * Num Lock key
-     */
+
     NUM_LOCK = "144",
-    /**
-     * Numpad 0 key
-     */
+
     NUMPAD_0 = "96",
-    /**
-     * Numpad 1 key
-     */
+
     NUMPAD_1 = "97",
-    /**
-     * Numpad 2 key
-     */
+
     NUMPAD_2 = "98",
-    /**
-     * Numpad 3 key
-     */
+
     NUMPAD_3 = "99",
-    /**
-     * Numpad 4 key
-     */
+
     NUMPAD_4 = "100",
-    /**
-     * Numpad 5 key
-     */
+
     NUMPAD_5 = "101",
-    /**
-     * Numpad 6 key
-     */
+
     NUMPAD_6 = "102",
-    /**
-     * Numpad 7 key
-     */
+
     NUMPAD_7 = "103",
-    /**
-     * Numpad 8 key
-     */
+
     NUMPAD_8 = "104",
-    /**
-     * Numpad 9 key
-     */
+
     NUMPAD_9 = "105",
-    /**
-     * Numpad asterisk (*) key
-     */
+
     NUMPAD_ASTERISK = "106",
-    /**
-     * Numpad comma/decimal (.) key
-     */
+
     NUMPAD_COMMA = "110",
-    /**
-     * Numpad minus (-) key
-     */
+
     NUMPAD_MINUS = "109",
-    /**
-     * Numpad plus (+) key
-     */
+
     NUMPAD_PLUS = "107",
-    /**
-     * Numpad slash (/) key
-     */
+
     NUMPAD_SLASH = "111",
-    /**
-     * Letter O key
-     */
+
     O = "79",
-    /**
-     * Open bracket ([) key
-     */
+
     OPEN_BRACKET = "186",
-    /**
-     * Letter P key
-     */
+
     P = "80",
-    /**
-     * Page Down key
-     */
+
     PAGE_DOWN = "34",
-    /**
-     * Page Up key
-     */
+
     PAGE_UP = "33",
-    /**
-     * Pipe (|) key
-     */
+
     PIPE = "191",
-    /**
-     * Plus (+) key
-     */
+
     PLUS = "187",
-    /**
-     * Print Screen key
-     */
+
     PRINT = "44",
-    /**
-     * Letter Q key
-     */
+
     Q = "81",
-    /**
-     * Letter R key
-     */
+
     R = "82",
-    /**
-     * Letter S key
-     */
+
     S = "83",
-    /**
-     * Scroll Lock key
-     */
+
     SCROLL_LOCK = "145",
-    /**
-     * Semicolon (;) key
-     */
+
     SEMICOLON = "192",
-    /**
-     * Shift key
-     */
+
     SHIFT = "16",
-    /**
-     * Single quote (') key
-     */
+
     SINGLE_QUOTE = "222",
-    /**
-     * Slash (/) key
-     */
+
     SLASH = "189",
-    /**
-     * Sleep key
-     */
+
     SLEEP = "95",
-    /**
-     * Space bar key
-     */
+
     SPACE = "32",
-    /**
-     * Letter T key
-     */
+
     T = "84",
-    /**
-     * Tab key
-     */
+
     TAB = "9",
-    /**
-     * Turn off key
-     */
+
     TURN_OFF = "94",
-    /**
-     * Letter U key
-     */
+
     U = "85",
-    /**
-     * Letter V key
-     */
+
     V = "86",
-    /**
-     * Letter W key
-     */
+
     W = "87",
-    /**
-     * Windows key (or Meta key on Mac)
-     */
+
     WINDOWS = "91",
-    /**
-     * Letter X key
-     */
+
     X = "88",
-    /**
-     * Letter Y key
-     */
+
     Y = "89",
-    /**
-     * Letter Z key
-     */
+
     Z = "90",
   }
   export default KeyCodes;
@@ -6003,24 +5796,6 @@ declare module "sap/ui/model/FilterProcessor" {
    */
   interface FilterProcessor {
     /**
-     * Combines control filters and application filters using AND and returns the resulting filter
-     *
-     * @since 1.146.0
-     *
-     * @returns A single filter containing all filters of the arrays combined or `undefined` if no filters are
-     * given
-     */
-    combineFilters(
-      /**
-       * The control filters
-       */
-      aFilters?: Filter[],
-      /**
-       * The application filters
-       */
-      aApplicationFilters?: Filter[]
-    ): Filter | undefined;
-    /**
      * Groups filters according to their path and combines filters on the same path using "OR" and filters on
      * different paths using "AND", all multi-filters contained are ANDed.
      *
@@ -6065,8 +5840,6 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
 
   import UpdateMethod from "sap/ui/model/odata/UpdateMethod";
 
-  import { Source } from "sap/ui/model/odata/v2/ODataAnnotations";
-
   import Context from "sap/ui/model/Context";
 
   import ODataContextBinding from "sap/ui/model/odata/v2/ODataContextBinding";
@@ -6090,6 +5863,8 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
   import ODataMetaModel from "sap/ui/model/odata/ODataMetaModel";
 
   import Event from "sap/ui/base/Event";
+
+  import { Source } from "sap/ui/model/odata/v2/ODataAnnotations";
 
   /**
    * The error object passed to the retry after callback.
@@ -6322,16 +6097,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
      *
      * @returns A promise that resolves with an array containing information about the initially loaded annotations
      */
-    annotationsLoaded(): Promise<
-      Array<
-        | {
-            source: Source;
-
-            data: any;
-          }
-        | Error
-      >
-    >;
+    annotationsLoaded(): Promise<any>;
     /**
      * Attaches event handler `fnFunction` to the `annotationsFailed` event of this `sap.ui.model.odata.v2.ODataModel`.
      *
@@ -6763,7 +6529,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * A context object for the new binding
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * Map of optional parameters for the binding
        */
@@ -6927,6 +6693,8 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         treeState?: any;
         /**
+         * This parameter is experimental as of version 1.141.0.
+         *
          * Whether the tree state is restored on hierarchy maintenance, such as adding, removing, or deleting a
          * node. This is only supported if the following conditions are met:
          * 	 - The binding has to use {@link sap.ui.model.odata.OperationMode.Server OperationMode.Server}
@@ -7012,7 +6780,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         adjustDeepPath?: Function;
         /**
-         * ID of the change set that this request belongs to
+         * ID of the `ChangeSet` that this request belongs to
          */
         changeSetId?: string;
         /**
@@ -7035,7 +6803,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          * 	 - the HTTP method used for the function import is "POST",
          * 	 - the function import returns a single entity,
          * 	 - the back-end service must support the "Content-ID" header,
-         * 	 - the back end must allow GET requests relative to this content ID outside the change set within the
+         * 	 - the back end must allow GET requests relative to this content ID outside the changeset within the
          *     `$batch` request.  The success and error callback functions are called only once, even if there
          *     are two requests in the `$batch` related to a single call of {@link #callFunction}.
          * 	 - If both requests succeed, the success callback is called with the merged data of the POST and the
@@ -7081,13 +6849,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         batchGroupId?: string;
       }
-    ):
-      | {
-          contextCreated: () => Promise<Context>;
-
-          abort: () => void;
-        }
-      | undefined;
+    ): object;
     /**
      * Whether the canonical requests calculation is switched on, see the `canonicalRequests` parameter of the
      * model constructor.
@@ -7154,7 +6916,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         groupId?: string;
         /**
-         * ID of the change set that this request should belong to
+         * ID of the `ChangeSet` that this request should belong to
          */
         changeSetId?: string;
         /**
@@ -7163,9 +6925,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         refreshAfterChange?: boolean;
       }
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Creates a binding context for the given path.
      *
@@ -7190,7 +6950,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * Binding context
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * Map which contains additional parameters for the binding
        */
@@ -7217,7 +6977,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
        * The function to be called when the context has been created. The parameter of the callback function is
        * the newly created binding context, an instance of {@link sap.ui.model.odata.v2.Context}.
        */
-      fnCallBack?: (p1: Context) => void,
+      fnCallBack?: Function,
       /**
        * Whether to reload data
        */
@@ -7246,7 +7006,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
      * The parameter `expand` is supported since 1.78.0. If this parameter is set, the given navigation properties
      * are expanded automatically with the same $batch request in which the POST request for the creation is
      * contained. Ensure that the batch mode is used and the back-end service supports GET requests relative
-     * to a content ID outside the change set. The success and error callback functions are called only once,
+     * to a content ID outside the changeset. The success and error callback functions are called only once,
      * even if there are two requests in the `$batch` related to a single call of {@link #createEntry}:
      *
      * 	 - a POST request for creating an entity,
@@ -7292,7 +7052,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         batchGroupId?: string;
         /**
-         * The ID of the change set that this request should belong to
+         * The ID of the `ChangeSet` that this request should belong to
          */
         changeSetId?: string;
         /**
@@ -7315,7 +7075,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          * GET request. **Note:** The following prerequisites must be fulfilled:
          * 	 - batch mode must be enabled; see constructor parameter `useBatch`,
          * 	 - the back-end service must support the "Content-ID" header,
-         * 	 - the back end must allow GET requests relative to this content ID outside the change set within the
+         * 	 - the back end must allow GET requests relative to this content ID outside the changeset within the
          *     `$batch` request.
          */
         expand?: string;
@@ -7369,7 +7129,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * Object containing at least all the key properties of the entity type
        */
-      oKeyProperties: Record<string, string>
+      oKeyProperties: object
     ): string;
     /**
      * Deletes a created entry from the request queue and from the model.
@@ -7651,7 +7411,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * The optional context which is used with the `sPath` to retrieve the requested data.
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * This parameter should be set when a URI or custom parameter with a `$expand` system query option was
        * used to retrieve associated entries embedded. If set to `true` then the `getProperty` function returns
@@ -7711,7 +7471,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
      *
      * @returns The header map
      */
-    getHeaders(): Record<string, any>;
+    getHeaders(): object;
     /**
      * Returns the key part for the given the canonical entry URI, model context or data object or `undefined`
      * when the `vValue` can't be interpreted.
@@ -7745,9 +7505,9 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
      * has been resolved!
      *
      *
-     * @returns The meta model for this `ODataModel`, or `undefined` if the model has been destroyed
+     * @returns The meta model for this `ODataModel`
      */
-    getMetaModel(): ODataMetaModel | undefined;
+    getMetaModel(): ODataMetaModel;
     /**
      * Returns a JSON object that is a copy of the entity data referenced by the given `sPath` and `oContext`.
      * It does not load any data and may not return all requested data if it is not available.
@@ -7875,7 +7635,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * The context if available to access the property value
        */
-      oContext?: Context
+      oContext?: object
     ): any;
     /**
      * Returns the pending changes in this model.
@@ -7913,7 +7673,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * Context if available to access the property value
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * **Deprecated as of version 1.41.0**, use {@link #getObject} function with 'select' and 'expand' parameters
        * instead. Whether entities for navigation properties of this property which have been read via `$expand`
@@ -8013,7 +7773,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
        * A function which can be used to restrict invalidation to specific entries, gets the entity key and object
        * as parameters and should return true for entities to invalidate.
        */
-      fnCheckEntry?: (p1: string, p2: object) => boolean
+      fnCheckEntry?: Function
     ): void;
     /**
      * Invalidate all entries of the given entity type in the model data.
@@ -8067,7 +7827,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
      * @returns A promise resolving with `true` if the OData V2 annotation "message-scope-supported" on the
      * `EntityContainer` is set to `true`
      */
-    messageScopeSupported(): Promise<boolean>;
+    messageScopeSupported(): Promise<any>;
     /**
      * Returns a promise for the loaded state of the metadata.
      *
@@ -8105,7 +7865,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
        * loading the annotations fails.
        */
       bRejectOnFailure?: boolean
-    ): Promise<void>;
+    ): Promise<any>;
     /**
      * Trigger a `GET` request to the OData service that was specified in the model constructor.
      *
@@ -8127,7 +7887,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
         /**
          * If specified, `sPath` has to be relative to the path given with the context.
          */
-        context?: Context;
+        context?: object;
         /**
          * A map containing the parameters that will be passed as query strings
          */
@@ -8167,9 +7927,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         updateAggregatedMessages?: boolean;
       }
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Refresh the model.
      *
@@ -8213,19 +7971,17 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * Callback function which is called when the data has been successfully retrieved.
        */
-      fnSuccess?: (p1: object, p2: object) => void,
+      fnSuccess?: Function,
       /**
        * Callback function which is called when the request failed. The handler can have the parameter: oError
        * which contains additional error information.
        */
-      fnError?: (p1: object) => void,
+      fnError?: Function,
       /**
        * Whether the request should be sent asynchronously
        */
       bAsync?: boolean
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Trigger a `DELETE` request to the OData service that was specified in the model constructor.
      *
@@ -8245,7 +8001,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
         /**
          * If specified, `sPath` has to be relative to the path given with the context.
          */
-        context?: Context;
+        context?: object;
         /**
          * A callback function which is called when the data has been successfully retrieved. The handler can have
          * the following parameters: `oData` and `response`.
@@ -8278,7 +8034,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         groupId?: string;
         /**
-         * ID of the change set that this request should belong to
+         * ID of the `ChangeSet` that this request should belong to
          */
         changeSetId?: string;
         /**
@@ -8287,9 +8043,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         refreshAfterChange?: boolean;
       }
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Resets pending changes and aborts corresponding requests.
      *
@@ -8325,14 +8079,14 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
        * Whether to delete the entities created via {@link #createEntry} or {@link #callFunction}; since 1.95.0
        */
       bDeleteCreatedEntities?: boolean
-    ): Promise<void>;
+    ): Promise<any>;
     /**
      * Returns a promise, which will resolve with the security token as soon as it is available.
      *
      *
      * @returns A promise on the security token
      */
-    securityTokenAvailable(): Promise<string>;
+    securityTokenAvailable(): Promise<any>;
     /**
      * Definition of batch groups per entity type for two-way binding changes.
      *
@@ -8418,7 +8172,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
       /**
        * The header name/value map.
        */
-      mHeaders: Record<string, string>
+      mHeaders: object
     ): void;
     /**
      * Sets this model's message scope.
@@ -8576,9 +8330,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         merge?: boolean;
       }
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Trigger a `PUT/MERGE` request to the OData service that was specified in the model constructor.
      *
@@ -8641,7 +8393,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         groupId?: string;
         /**
-         * ID of the change set that this request should belong to
+         * ID of the `ChangeSet` that this request should belong to
          */
         changeSetId?: string;
         /**
@@ -8650,9 +8402,7 @@ declare module "sap/ui/model/odata/v2/ODataModel" {
          */
         refreshAfterChange?: boolean;
       }
-    ): {
-      abort: () => void;
-    };
+    ): object;
     /**
      * Update all bindings.
      */
@@ -10459,15 +10209,14 @@ declare module "sap/ui/test/starter/config" {
    */
   export type CoverageConfiguration = {
     /**
-     * A single module or package name, or a list of such names, that should be instrumented. If not given,
-     * all modules are instrumented. Default is null
+     * List of modules or packages that should be instrumented. If not given, all modules are instrumented.
+     * Default is null
      */
-    only?: string | string[];
+    only?: string[];
     /**
-     * A single module or package name, or a list of such names, that never should be instrumented. Default
-     * is null
+     * List of modules or packages that never should be instrumented. Default is null
      */
-    never?: string | string[];
+    never?: string[];
 
     branchTracking?: boolean;
     /**
@@ -11535,7 +11284,7 @@ declare module "sap/ui/app/Application" {
      * Returns the application root component.
      *
      * @since 1.13.1
-     * @deprecated As of version 1.14. superseded by {@link sap.ui.core.Component}.
+     * @deprecated As of version 1.14.
      *
      * @returns The root component
      */
@@ -11690,8 +11439,6 @@ declare module "sap/ui/app/MockServer" {
 }
 
 declare module "sap/ui/base/DataType" {
-  import { MetadataOptions } from "sap/ui/base/ManagedObject";
-
   /**
    * Represents the type of properties in a `ManagedObject` class.
    *
@@ -11820,7 +11567,7 @@ declare module "sap/ui/base/DataType" {
       /**
        * Metadata of the property
        */
-      oProperty?: MetadataOptions.Property
+      oProperty?: /* was: sap.ui.base.ManagedObject.MetaOptions.Property */ any
     ): DataType | undefined;
     /**
      * Registers an enum under the given name. With version 2.0, registering an enum becomes mandatory when
@@ -12617,8 +12364,8 @@ declare module "sap/ui/base/ManagedObject" {
      * ```
      *
      *
-     * Note that when setting string values, any curly braces and backslashes in those values need to be escaped,
-     * so they are not interpreted as binding expressions. Use {@link #escapeSettingsValue} to do so.
+     * Note that when setting string values, any curly braces in those values need to be escaped, so they are
+     * not interpreted as binding expressions. Use {@link #escapeSettingsValue} to do so.
      *
      * **Note:** As of version 1.120, providing aggregation content via an object literal is deprecated, in
      * case the object's type is given via the property 'Type' as a string, or is derived via the defined type
@@ -12739,8 +12486,8 @@ declare module "sap/ui/base/ManagedObject" {
      * ```
      *
      *
-     * Note that when setting string values, any curly braces and backslashes in those values need to be escaped,
-     * so they are not interpreted as binding expressions. Use {@link #escapeSettingsValue} to do so.
+     * Note that when setting string values, any curly braces in those values need to be escaped, so they are
+     * not interpreted as binding expressions. Use {@link #escapeSettingsValue} to do so.
      *
      * **Note:** As of version 1.120, providing aggregation content via an object literal is deprecated, in
      * case the object's type is given via the property 'Type' as a string, or is derived via the defined type
@@ -12804,46 +12551,17 @@ declare module "sap/ui/base/ManagedObject" {
     );
 
     /**
-     * Escapes the given value so it can be used in the constructor's settings object.
-     *
-     * Use this method when passing static string values that might contain binding syntax characters. Without
-     * escaping, curly braces in strings would be misinterpreted as data binding expressions.
-     *
-     * **Characters that are escaped:**
-     * 	 - `{` (opening curly brace) - binding expression start
-     * 	 - `}` (closing curly brace) - binding expression end
-     * 	 - `\` (backslash) - escape character itself
-     *
-     * Each of the above characters is prefixed with a backslash, e.g. `{foo}` becomes `\{foo\}`.
-     *
-     * **When to use:**
-     * 	 - Static string values containing curly braces that should be displayed literally
-     * 	 - Rendering escaped backslashes (e.g. expecting `\\\\` to result in `\\`)
-     * 	 - User input or external data used as property values in constructors
-     * 	 - JSON content that should not be parsed as bindings
-     *
-     * Example usage:
-     * ```javascript
-     *
-     * new MyControl({
-     *    // Without escaping: "{info}" would be interpreted as a binding to the path "info"
-     *    // With escaping: displays the literal text "{info}"
-     *    text: ManagedObject.escapeSettingsValue("{info}")
-     * });
-     * ```
-     *
-     *
-     * **Note:** This is only needed when setting values via the constructor or {@link #applySettings}. Setter
-     * method calls, e.g. `setText("{info}")` do not interpret binding syntax and thus do not require escaping.
+     * Escapes the given value so it can be used in the constructor's settings object. Should be used when property
+     * values are initialized with static string values which could contain binding characters (curly braces).
      *
      * @since 1.52
      *
-     * @returns The escaped string value, or the original value if not a string
+     * @returns The given value, escaped for usage as static property value in the constructor's settings object
+     * (or unchanged, if not of type string)
      */
     static escapeSettingsValue(
       /**
-       * Value to escape; only strings are escaped, other types (e.g. objects) are returned through unchanged.
-       * Strings nested in objects must be escaped individually.
+       * Value to escape; only needs to be done for string values, but the call will work for all types
        */
       vValue: any
     ): any;
@@ -13518,18 +13236,9 @@ declare module "sap/ui/base/ManagedObject" {
      * Destroys (all) the managed object(s) in the aggregation named `sAggregationName` and empties the aggregation.
      * If the aggregation did contain any object, this ManagedObject is marked as changed.
      *
-     * **Note:** Destroying an aggregation by calling this method (or indirectly via `destroyXYZ`) does
-     * not call the named aggregation mutators (`setXYZ` for a 0..1 aggregation, `removeXYZ` for
-     * a 0..n aggregation) for the aggregated children. Controls that implement side effects in those methods
-     * therefore must also implement similar side effects in their `destroyXYZ` method.
-     *
-     * While this is understood as inconvenient, it was decided (February 2026, after a thorough investigation),
-     * not to change it. Too many existing controls depend on the current behavior, and, even worse, would have
-     * severe problems with a changed behavior.
-     *
      * **Note:** This method is a low-level API as described in the class documentation.
      * Applications or frameworks must not use this method to generically destroy all objects in an aggregation.
-     * Use the concrete method `destroyXYZ` for aggregation 'XYZ' instead.
+     * Use the concrete method destroyXYZ for aggregation 'XYZ' instead.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
@@ -14770,20 +14479,13 @@ declare module "sap/ui/base/ManagedObject" {
      */
     length?: int;
     /**
-     * The initial sort order
+     * The initial sort order (optional)
      */
     sorter?: Sorter | Sorter[];
     /**
-     * The predefined {@link sap.ui.model.FilterType.Application application filters} for this aggregation where
-     * filter values are constants.
+     * The predefined filters for this aggregation (optional)
      */
     filters?: Filter | Filter[];
-    /**
-     * The predefined {@link sap.ui.model.FilterType.ApplicationBound bound application filters} for this aggregation.
-     * Filter values support binding expressions. The aggregation updates its filters whenever a filter value
-     * changes through data binding. Supported since 1.146.0.
-     */
-    boundFilters?: Filter | Filter[];
     /**
      * Name of the key property or a function getting the context as only parameter to calculate a key for entries.
      * This can be used to improve update behaviour in models, where a key is not already available.
@@ -17444,6 +17146,7 @@ declare module "sap/ui/core/library" {
   /**
    * Implementing this interface allows a control to be accessible via access keys.
    *
+   * @since 1.104
    * @experimental As of version 1.104.
    */
   export interface IAccessKeySupport {
@@ -17453,18 +17156,21 @@ declare module "sap/ui/core/library" {
      * Returns a refence to DOM element to be focused during Access key navigation. If not implemented getFocusDomRef()
      * method is used.
      *
+     * @since 1.104
      * @experimental As of version 1.104.
      */
     getAccessKeysFocusTarget?(): void;
     /**
      * If implemented called when access keys feature is enabled and highlighting is over
      *
+     * @since 1.104
      * @experimental As of version 1.104.
      */
     onAccKeysHighlightEnd?(): void;
     /**
      * If implemented called when access keys feature is enabled and highlighting is ongoing
      *
+     * @since 1.104
      * @experimental As of version 1.104.
      */
     onAccKeysHighlightStart?(): void;
@@ -17641,11 +17347,10 @@ declare module "sap/ui/core/library" {
   export type ID = string;
 
   /**
-   * Marker interface for controls that can be used as content of {@link sap.ui.layout.form.Form} or {@link sap.ui.layout.form.SimpleForm}.
+   * Marker interface for controls that can be used as content of `sap.ui.layout.form.Form` or `sap.ui.layout.form.SimpleForm`.
    *
-   * If the control's width must not be adjusted by the {@link sap.ui.layout.form.Form Form} control to meet
-   * the cell's width, the control must implement the {@link sap.ui.core.IFormContent.getFormDoNotAdjustWidth getFormDoNotAdjustWidth }
-   * function and return `true`.
+   * If the control's width must not be adjusted by the `Form` control to meet the cell's width, the control
+   * must implement the `getFormDoNotAdjustWidth` function and return `true`.
    *
    * @since 1.48.0
    */
@@ -17653,18 +17358,17 @@ declare module "sap/ui/core/library" {
     __implements__sap_ui_core_IFormContent: boolean;
 
     /**
-     * Whether a control wants to keep its original width even when used in a {@link sap.ui.layout.form.Form Form}.
+     * Whether a control wants to keep its original width even when used in a `Form`.
      *
-     * In the {@link sap.ui.layout.form.Form Form} control, all content controls are positioned on a grid cell
-     * base. By default, the controls use the full width of the used grid cell. But for some controls (like
-     * image controls), this is not the desired behavior. In this case the control must keep its original width.
+     * In the `Form` control, all content controls are positioned on a grid cell base. By default, the controls
+     * use the full width of the used grid cell. But for some controls (like image controls), this is not the
+     * desired behavior. In this case the control must keep its original width.
      *
      * This is an optional method. When not defined, the width of the control might be adjusted.
      *
      * @since 1.48.0
      *
-     * @returns `true` if the {@link sap.ui.layout.form.Form Form} is not allowed to adjust the width of the
-     * control to use the cell's width
+     * @returns true if the `Form` is not allowed to adjust the width of the control to use the cell's width
      */
     getFormDoNotAdjustWidth?(): boolean;
   }
@@ -17872,7 +17576,7 @@ declare module "sap/ui/core/library" {
   /**
    * Marker interface for controls that can be used as content of {@link sap.ui.layout.form.SemanticFormElement SemanticFormElement}.
    *
-   * If the value-holding property of the control is not `value` or `text`, the name of the value-holding
+   * If the value-holding property of the control is not `valuetext`, the name of the value-holding
    * property must be returned in the {@link sap.ui.core.ISemanticFormContent.getFormValueProperty getFormValueProperty }
    * function.
    *
@@ -17988,18 +17692,6 @@ declare module "sap/ui/core/library" {
      */
     SingleSelect = "undefined",
   }
-  /**
-   * Interface for controls that represent a title.
-   *
-   * This marker interface can be implemented by controls that are semantically suitable to act as a title
-   * or heading inside a toolbar.
-   *
-   * @since 1.144
-   */
-  export interface ITitle {
-    __implements__sap_ui_core_ITitle: boolean;
-  }
-
   /**
    * Marker interface for controls that can be used in `content` aggregation of the `sap.m.Title` control.
    *
@@ -18773,55 +18465,55 @@ declare module "sap/ui/core/CommandExecution" {
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
 
   /**
-   * The CommandExecution registers a shortcut when it is added to the dependent aggregation of a control.
-   * The shortcut information is retrieved from the owner components manifest (`/sap.ui5/commands/<command>`).
-   *
-   * You can use a CommandExecution instead of an event handler in XMLViews by using `cmd:` plus the command
-   * name.
-   *
-   * Example for `sap.m.Button`:
-   *
-   *
-   * ```javascript
-   *
-   * <Button press="cmd:MyCommand" />
-   * ```
-   *
-   *
-   * When the press event is fired, the CommandExecution will be triggered and the `execute` event is fired.
-   *
-   * When using commands, the component will create a model named `$cmd`. The model data provides the enabled
-   * and visible state of all CommandExecutions. With that, action-triggering controls (e.g. a button) can
-   * be bound to the enable/visible property of the CommandExecution to centrally control their state.
-   *
-   * **Note: The usage of the `$cmd` model is restricted to `sap.suite.ui.generic`**
-   *
-   * When binding a button's enabled state to this model, it follows the enabled state of the CommandExecution.
-   * The binding path must be relative like `myCommand/enabled`:
-   *
-   *
-   * ```javascript
-   *
-   * <Button press="cmd:MyCommand" enabled="$cmd>MyCommand/enabled" />
-   * ```
-   *
-   *
-   * A CommandExecution can have three states:
-   * 	 - the CommandExecution is visible and enabled. If the configured shortcut is executed, the configured
-   *     event handler of this CommandExecution is called
-   * 	 - the CommandExecution is visible but not enabled. If the configured shortcut is executed, neither
-   *     the configured event handler of this CommandExecution nor any event handler configured on CommandExecutions
-   *     in the ancestor chain is called
-   * 	 - the CommandExecution is not visible. If the configured shortcut is executed, the configured event
-   *     handler of this CommandExecution is not called, but the event is propagated to its parent, which can
-   *     then handle the event by a configured CommandExecution or propagate the event to its parent, until no
-   *     parent exits anymore and the browser can handle the executed shortcut
-   *
    * @since 1.70
    */
   export default class CommandExecution extends UI5Element {
     /**
      * Creates and initializes a new CommandExecution.
+     *
+     * The CommandExecution registers a shortcut when it is added to the dependent aggregation of a control.
+     * The shortcut information is retrieved from the owner components manifest (`/sap.ui5/commands/<command>`).
+     *
+     * You can use a CommandExecution instead of an event handler in XMLViews by using `cmd:` plus the command
+     * name.
+     *
+     * Example for `sap.m.Button`:
+     *
+     *
+     * ```javascript
+     *
+     * <Button press="cmd:MyCommand" />
+     * ```
+     *
+     *
+     * When the press event is fired, the CommandExecution will be triggered and the `execute` event is fired.
+     *
+     * When using commands, the component will create a model named `$cmd`. The model data provides the enabled
+     * and visible state of all CommandExecutions. With that, action-triggering controls (e.g. a button) can
+     * be bound to the enable/visible property of the CommandExecution to centrally control their state.
+     *
+     * **Note: The usage of the `$cmd` model is restricted to `sap.suite.ui.generic`**
+     *
+     * When binding a button's enabled state to this model, it follows the enabled state of the CommandExecution.
+     * The binding path must be relative like `myCommand/enabled`:
+     *
+     *
+     * ```javascript
+     *
+     * <Button press="cmd:MyCommand" enabled="$cmd>MyCommand/enabled" />
+     * ```
+     *
+     *
+     * A CommandExecution can have three states:
+     * 	 - the CommandExecution is visible and enabled. If the configured shortcut is executed, the configured
+     *     event handler of this CommandExecution is called
+     * 	 - the CommandExecution is visible but not enabled. If the configured shortcut is executed, neither
+     *     the configured event handler of this CommandExecution nor any event handler configured on CommandExecutions
+     *     in the ancestor chain is called
+     * 	 - the CommandExecution is not visible. If the configured shortcut is executed, the configured event
+     *     handler of this CommandExecution is not called, but the event is propagated to its parent, which can
+     *     then handle the event by a configured CommandExecution or propagate the event to its parent, until no
+     *     parent exits anymore and the browser can handle the executed shortcut
      *
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
@@ -20883,7 +20575,7 @@ declare module "sap/ui/core/ComponentMetadata" {
      *
      * The configuration above can be accessed via `sample.Component.getMetadata().getCustomEntry("my.custom.config")`.
      *
-     * @deprecated As of version 1.27.1. without replacement.
+     * @deprecated As of version 1.27.1. Please use the sap.ui.core.ComponentMetadata#getManifestEntry
      *
      * @returns custom Component configuration with the specified key.
      */
@@ -24178,7 +23870,7 @@ declare module "sap/ui/core/Core" {
     /**
      * Returns the registered element for the given ID, if any.
      *
-     * @deprecated As of version 1.1. use `sap.ui.core.Core.prototype.byId` instead!
+     * @deprecated As of version 1.1. use `sap.ui.core.Core.byId` instead!
      *
      * @returns Element for the given ID or `undefined`
      */
@@ -24797,24 +24489,24 @@ declare module "sap/ui/core/Core" {
      * ```
      *
      *
-     * If parts of the theme are at different locations (e.g. because you provide a standard theme like "sap_horizon"
+     * If parts of the theme are at different locations (e.g. because you provide a standard theme like "sap_belize"
      * for a custom control library and this self-made part of the standard theme is at a different location
      * than the UI5 resources), you can also specify for which control libraries the setting should be used,
      * by giving an array with the names of the respective control libraries as second parameter:
      * ```javascript
      *
-     *   sap.ui.getCore().setThemeRoot("sap_horizon", ["my.own.library"], "https://mythemeserver.com/allThemes");
+     *   sap.ui.getCore().setThemeRoot("sap_belize", ["my.own.library"], "https://mythemeserver.com/allThemes");
      * ```
      *
      *
-     * This will cause the Horizon theme to be loaded from the UI5 location for all standard libraries. Resources
+     * This will cause the Belize theme to be loaded from the UI5 location for all standard libraries. Resources
      * for styling the `my.own.library` controls will be loaded from the configured location:
      * ```javascript
      *
-     *   https://sdk.openui5.org/resources/sap/ui/core/themes/sap_horizon/library.css
-     *   https://sdk.openui5.org/resources/sap/ui/layout/themes/sap_horizon/library.css
-     *   https://sdk.openui5.org/resources/sap/m/themes/sap_horizon/library.css
-     *   https://mythemeserver.com/allThemes/my/own/library/themes/sap_horizon/library.css
+     *   https://sdk.openui5.org/resources/sap/ui/core/themes/sap_belize/library.css
+     *   https://sdk.openui5.org/resources/sap/ui/layout/themes/sap_belize/library.css
+     *   https://sdk.openui5.org/resources/sap/m/themes/sap_belize/library.css
+     *   https://mythemeserver.com/allThemes/my/own/library/themes/sap_belize/library.css
      * ```
      *
      *
@@ -24868,24 +24560,24 @@ declare module "sap/ui/core/Core" {
      * ```
      *
      *
-     * If parts of the theme are at different locations (e.g. because you provide a standard theme like "sap_horizon"
+     * If parts of the theme are at different locations (e.g. because you provide a standard theme like "sap_belize"
      * for a custom control library and this self-made part of the standard theme is at a different location
      * than the UI5 resources), you can also specify for which control libraries the setting should be used,
      * by giving an array with the names of the respective control libraries as second parameter:
      * ```javascript
      *
-     *   sap.ui.getCore().setThemeRoot("sap_horizon", ["my.own.library"], "https://mythemeserver.com/allThemes");
+     *   sap.ui.getCore().setThemeRoot("sap_belize", ["my.own.library"], "https://mythemeserver.com/allThemes");
      * ```
      *
      *
-     * This will cause the Horizon theme to be loaded from the UI5 location for all standard libraries. Resources
+     * This will cause the Belize theme to be loaded from the UI5 location for all standard libraries. Resources
      * for styling the `my.own.library` controls will be loaded from the configured location:
      * ```javascript
      *
-     *   https://sdk.openui5.org/resources/sap/ui/core/themes/sap_horizon/library.css
-     *   https://sdk.openui5.org/resources/sap/ui/layout/themes/sap_horizon/library.css
-     *   https://sdk.openui5.org/resources/sap/m/themes/sap_horizon/library.css
-     *   https://mythemeserver.com/allThemes/my/own/library/themes/sap_horizon/library.css
+     *   https://sdk.openui5.org/resources/sap/ui/core/themes/sap_belize/library.css
+     *   https://sdk.openui5.org/resources/sap/ui/layout/themes/sap_belize/library.css
+     *   https://sdk.openui5.org/resources/sap/m/themes/sap_belize/library.css
+     *   https://mythemeserver.com/allThemes/my/own/library/themes/sap_belize/library.css
      * ```
      *
      *
@@ -28039,7 +27731,7 @@ declare module "sap/ui/core/Element" {
       /**
        * The dependent to add; if empty, nothing is inserted
        */
-      oDependent: ManagedObject
+      oDependent: UI5Element
     ): this;
     /**
      * Adds some dragDropConfig to the aggregation {@link #getDragDropConfig dragDropConfig}.
@@ -28423,11 +28115,11 @@ declare module "sap/ui/core/Element" {
      * Gets content of aggregation {@link #getDependents dependents}.
      *
      * Dependents are not rendered, but their databinding context and lifecycle are bound to the aggregating
-     * ManagedObject.
+     * Element.
      *
      * @since 1.19
      */
-    getDependents(): ManagedObject[];
+    getDependents(): UI5Element[];
     /**
      * Returns the best suitable DOM Element that represents this UI5 Element. By default the DOM Element with
      * the same ID as this Element is returned. Subclasses should override this method if the lookup via id
@@ -28600,8 +28292,8 @@ declare module "sap/ui/core/Element" {
       oCustomData: CustomData
     ): int;
     /**
-     * Checks for the provided `sap.ui.base.ManagedObject` in the aggregation {@link #getDependents dependents}.
-     * and returns its index if found or -1 otherwise.
+     * Checks for the provided `sap.ui.core.Element` in the aggregation {@link #getDependents dependents}. and
+     * returns its index if found or -1 otherwise.
      *
      * @since 1.19
      *
@@ -28611,7 +28303,7 @@ declare module "sap/ui/core/Element" {
       /**
        * The dependent whose index is looked for
        */
-      oDependent: ManagedObject
+      oDependent: UI5Element
     ): int;
     /**
      * Checks for the provided `sap.ui.core.dnd.DragDropBase` in the aggregation {@link #getDragDropConfig dragDropConfig}.
@@ -28675,7 +28367,7 @@ declare module "sap/ui/core/Element" {
       /**
        * The dependent to insert; if empty, nothing is inserted
        */
-      oDependent: ManagedObject,
+      oDependent: UI5Element,
       /**
        * The `0`-based index the dependent should be inserted at; for a negative value of `iIndex`, the dependent
        * is inserted at position 0; for a value greater than the current size of the aggregation, the dependent
@@ -28814,7 +28506,7 @@ declare module "sap/ui/core/Element" {
      *
      * @returns An array of the removed elements (might be empty)
      */
-    removeAllDependents(): ManagedObject[];
+    removeAllDependents(): UI5Element[];
     /**
      * Removes all the controls from the aggregation {@link #getDragDropConfig dragDropConfig}.
      *
@@ -28848,8 +28540,8 @@ declare module "sap/ui/core/Element" {
       /**
        * The dependent to remove or its index or id
        */
-      vDependent: int | string | ManagedObject
-    ): ManagedObject | null;
+      vDependent: int | string | UI5Element
+    ): UI5Element | null;
     /**
      * Removes a dragDropConfig from the aggregation {@link #getDragDropConfig dragDropConfig}.
      *
@@ -29152,13 +28844,13 @@ declare module "sap/ui/core/Element" {
 
     /**
      * Dependents are not rendered, but their databinding context and lifecycle are bound to the aggregating
-     * ManagedObject.
+     * Element.
      *
      * @since 1.19
      */
     dependents?:
-      | ManagedObject[]
-      | ManagedObject
+      | UI5Element[]
+      | UI5Element
       | AggregationBindingInfo
       | `{${string}}`;
 
@@ -29619,7 +29311,7 @@ declare module "sap/ui/core/format/DateFormat" {
          * since 1.34.0 contains pattern symbols (e.g. "yMMMd" or "Hms") which will be converted into the pattern
          * in the used locale, which matches the wanted symbols best. The symbols must be in canonical order, that
          * is: Era (G), Year (y/Y), Quarter (q/Q), Month (M/L), Week (w), Day-Of-Week (E/e/c), Day (d), Hour (h/H/k/K/j/J),
-         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See {@link https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems Unicode Locale Data Markup Language (LDML): Elements availableFormats, appendItems}.
+         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See {@link http://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems}
          */
         format?: string;
         /**
@@ -29734,7 +29426,7 @@ declare module "sap/ui/core/format/DateFormat" {
          * since 1.34.0 contains pattern symbols (e.g. "yMMMd" or "Hms") which will be converted into the pattern
          * in the used locale, which matches the wanted symbols best. The symbols must be in canonical order, that
          * is: Era (G), Year (y/Y), Quarter (q/Q), Month (M/L), Week (w), Day-Of-Week (E/e/c), Day (d), Hour (h/H/k/K/j/J),
-         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See {@link https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems Unicode Locale Data Markup Language (LDML): Elements availableFormats, appendItems}.
+         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See http://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
          */
         format?: string;
         /**
@@ -29853,7 +29545,7 @@ declare module "sap/ui/core/format/DateFormat" {
          * A string containing pattern symbols (e.g. "yMMMd" or "Hms") which will be converted into a pattern for
          * the used locale that matches the wanted symbols best. The symbols must be in canonical order, that is:
          * Era (G), Year (y/Y), Quarter (q/Q), Month (M/L), Week (w), Day-Of-Week (E/e/c), Day (d), Hour (h/H/k/K/j/J),
-         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See {@link https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems Unicode Locale Data Markup Language (LDML): Elements availableFormats, appendItems}.
+         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See http://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
          */
         format?: string;
         /**
@@ -29963,7 +29655,7 @@ declare module "sap/ui/core/format/DateFormat" {
          * since 1.34.0 contains pattern symbols (e.g. "yMMMd" or "Hms") which will be converted into the pattern
          * in the used locale, which matches the wanted symbols best. The symbols must be in canonical order, that
          * is: Era (G), Year (y/Y), Quarter (q/Q), Month (M/L), Week (w), Day-Of-Week (E/e/c), Day (d), Hour (h/H/k/K/j/J),
-         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See {@link https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems Unicode Locale Data Markup Language (LDML): Elements availableFormats, appendItems}.
+         * Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x) See http://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
          */
         format?: string;
         /**
@@ -31474,9 +31166,9 @@ declare module "sap/ui/core/Fragment" {
    * which returns the UI control tree defined inside the Fragments. When used within declarative Views, the
    * Fragment content is imported and seamlessly integrated into the View.
    *
-   * Fragments are used similar as sap.ui.core.mvc.View, but Fragments do not have a Controller on their own
-   * (they may know one, though), they are not a Control, they are not part of the UI tree and they have no
-   * representation in HTML. By default, in contrast to declarative Views, they do not do anything to guarantee
+   * Fragments are used similar as sap.ui.core.mvc.Views, but Fragments do not have a Controller on their
+   * own (they may know one, though), they are not a Control, they are not part of the UI tree and they have
+   * no representation in HTML. By default, in contrast to declarative Views, they do not do anything to guarantee
    * ID uniqueness.
    *
    * But like Views they can be defined in several Formats (XML and JavaScript; support for other types can
@@ -31698,16 +31390,12 @@ declare module "sap/ui/core/Fragment" {
     /**
      * Gets current value of property {@link #getType type}.
      *
-     * The Fragment type.
-     *
      *
      * @returns Value of property `type`
      */
     getType(): string;
     /**
      * Sets a new value for property {@link #getType type}.
-     *
-     * The Fragment type.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -31725,9 +31413,6 @@ declare module "sap/ui/core/Fragment" {
    * Describes the settings that can be provided to the Fragment constructor.
    */
   export interface $FragmentSettings extends $ManagedObjectSettings {
-    /**
-     * The Fragment type.
-     */
     type?: string | PropertyBindingInfo;
 
     fragmentName?: string;
@@ -34509,9 +34194,8 @@ declare module "sap/ui/core/Lib" {
      *     is e.g. useful when an application merges the CSS for multiple libraries and already loaded the resulting
      *     stylesheet.
      *
-     *
-     * 	 - If a list of library `dependencies` is specified in the info object, those libraries will be loaded
-     *     synchronously if they haven't been loaded yet.
+     * If a list of library `dependencies` is specified in the info object, those libraries will be loaded
+     * synchronously if they haven't been loaded yet.
      *
      * **Note:** Dependencies between libraries have to be modeled consistently in several places:
      * 	 - Both eager and lazy dependencies have to be modelled in the `.library` file.
@@ -34542,72 +34226,10 @@ declare module "sap/ui/core/Lib" {
      * Library API-Version 2:
      *
      * The Library API Version 2 has been introduced to avoid access to the global namespace when retrieving
-     * enum types. With Library API Version 2 a library must declare its enum types via {@link sap.ui.base.DataType.registerEnum }
-     * as described in the "Defining Enums" section below.
-     *
-     * Library API version 2 is defined as a number (int) in the library's `init()` call:
-     * ```javascript
-     *
-     * var thisLib = Library.init({
-     *     apiVersion: 2,
-     *     name: "my.library",
-     *     ...
-     * });
-     * ```
+     * enum types. With Library API Version 2 a library must declare its enum types via {@link module:sap/ui/base/DataType.registerEnum DataType.registerEnum}.
      *
      *
-     * **Important:** The object returned by `Library.init()` should be used as the return value of the `library.js`
-     * module.
-     *
-     * **Defining Enums**
-     *
-     * Enums that are exposed through a library (not as separate modules) should be defined as properties on
-     * the object returned by `Library.init()`. Each enum must be registered via {@link sap.ui.base.DataType.registerEnum }
-     * to make it available to the framework.
-     *
-     * Example for a simple enum definition:
-     * ```javascript
-     *
-     * // The return value "thisLib" will be used to expose enums
-     * var thisLib = Library.init({
-     *     apiVersion: 2,
-     *     name: "my.library",
-     *     ...
-     * });
-     *
-     * // Note that enum keys and values must match
-     * thisLib.MyEnumType = {
-     *     Small: "Small",
-     *     Medium: "Medium",
-     *     Large: "Large"
-     * };
-     *
-     * // make sure to register the enum and make it know to the framework for later type checks
-     * DataType.registerEnum("my.library.MyEnumType", thisLib.MyEnumType);
-     * ```
-     *
-     *
-     * **Special case: enums in nested namespaces**
-     *
-     * Ensure to create the namespace first and then define the enum:
-     *
-     *
-     * ```javascript
-     *
-     * thisLib.cards = thisLib.cards || {};
-     *
-     * thisLib.cards.HeaderPosition = {
-     *     Top: "Top",
-     *     Bottom: "Bottom"
-     * };
-     *
-     * DataType.registerEnum("my.library.cards.HeaderPosition", thisLib.cards.HeaderPosition);
-     * ```
-     *
-     *
-     *
-     * @returns Returns an object with the exports of the library (enums, helpers, ...). This object should
-     * be used as the return value of the `library.js` module from which `Library.init` is called.
+     * @returns Returns the library namespace, based on the given library name.
      */
     static init(
       /**
@@ -35543,7 +35165,7 @@ declare module "sap/ui/core/LocaleData" {
      * that is: Era (G), Year (y/Y), Quarter (q/Q), Month (M/L), Week (w/W), Day-Of-Week (E/e/c), Day (d/D),
      * Hour (h/H/k/K/), Minute (m), Second (s), Timezone (z/Z/v/V/O/X/x)
      *
-     * See {@link https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems Unicode - Available Formats}
+     * See https://unicode.org/reports/tr35/tr35-dates.html#availableFormats_appendItems
      *
      * @since 1.46
      *
@@ -35557,12 +35179,11 @@ declare module "sap/ui/core/LocaleData" {
       sSkeleton: string,
       /**
        * is either a string which represents the symbol matching the greatest difference in the two dates to format
-       * or an object which contains key-value pairs. The value is always `true`. The key is one of the date field
-       * symbol groups whose value are different between the two dates. The key can only be set with: `'Era',
-       * 'Year', 'Quarter', 'Month', 'Week', 'Day', 'DayPeriod', 'Hour','Minute', 'Second'`. For more information,
-       * see {@link https://unicode.org/reports/tr35/tr35-dates.html#element-intervalformats Unicode - Element intervalFormats}.
+       * or an object which contains key-value pairs. The value is always true. The key is one of the date field
+       * symbol groups whose value are different between the two dates. The key can only be set with 'Year', 'Quarter',
+       * 'Month', 'Week', 'Day', 'DayPeriod', 'Hour', 'Minute', or 'Second'.
        */
-      vGreatestDiff: DateFieldGroupsDifference | string,
+      vGreatestDiff: object | string,
       /**
        * the type of calendar. If it's not set, it falls back to the calendar type either set in configuration
        * or calculated from locale.
@@ -36339,54 +35960,6 @@ declare module "sap/ui/core/LocaleData" {
      */
     getWeekendStart(): int;
   }
-  /**
-   * Type which describes the difference in the date field groups of the two dates of an date time interval.
-   * The keys are the names of the date field symbol groups. If one of them is set, the value should be set
-   * to `true`.
-   */
-  export type DateFieldGroupsDifference = {
-    /**
-     * The era date field symbol group
-     */
-    Era?: boolean;
-    /**
-     * The year date field symbol group
-     */
-    Year?: boolean;
-    /**
-     * The quarter date field symbol group
-     */
-    Quarter?: boolean;
-    /**
-     * The month date field symbol group
-     */
-    Month?: boolean;
-    /**
-     * The week date field symbol group
-     */
-    Week?: boolean;
-    /**
-     * The day date field symbol group
-     */
-    Day?: boolean;
-    /**
-     * The day period date field symbol group
-     */
-    DayPeriod?: boolean;
-    /**
-     * The hour date field symbol group
-     */
-    Hour?: boolean;
-    /**
-     * The minute date field symbol group
-     */
-    Minute?: boolean;
-    /**
-     * The second date field symbol group
-     */
-    Second?: boolean;
-  };
-
   /**
    * A relative time pattern.
    */
@@ -37362,6 +36935,15 @@ declare module "sap/ui/core/message/MessageManager" {
     constructor();
 
     /**
+     * Add messages to Messaging
+     */
+    static addMessages(
+      /**
+       * Array of sap.ui.core.message.Message or single sap.ui.core.message.Message
+       */
+      vMessages: Message | Message[]
+    ): void;
+    /**
      * Creates a new subclass of class sap.ui.core.message.MessageManager with name `sClassName` and enriches
      * it with the information contained in `oClassInfo`.
      *
@@ -37386,6 +36968,13 @@ declare module "sap/ui/core/message/MessageManager" {
       FNMetaImpl?: Function
     ): Function;
     /**
+     * Get the MessageModel
+     *
+     *
+     * @returns oMessageModel The Message Model
+     */
+    static getMessageModel(): MessageModel;
+    /**
      * Returns a metadata object for class sap.ui.core.message.MessageManager.
      *
      *
@@ -37393,25 +36982,9 @@ declare module "sap/ui/core/message/MessageManager" {
      */
     static getMetadata(): Metadata;
     /**
-     * Add messages to Messaging
-     */
-    addMessages(
-      /**
-       * Array of `Message` or single `Message`
-       */
-      vMessages: Message | Message[]
-    ): void;
-    /**
-     * Get the MessageModel
-     *
-     *
-     * @returns oMessageModel The Message Model
-     */
-    getMessageModel(): MessageModel;
-    /**
      * Register MessageProcessor
      */
-    registerMessageProcessor(
+    static registerMessageProcessor(
       /**
        * The MessageProcessor
        */
@@ -37423,7 +36996,7 @@ declare module "sap/ui/core/message/MessageManager" {
      * ManagedObjects, the Messaging attaches to these events and creates a `sap.ui.core.message.Message` (bHandleValidation=true)
      * for each of these errors and cancels the event bubbling.
      */
-    registerObject(
+    static registerObject(
       /**
        * The sap.ui.base.ManagedObject
        */
@@ -37437,11 +37010,11 @@ declare module "sap/ui/core/message/MessageManager" {
     /**
      * Remove all messages
      */
-    removeAllMessages(): void;
+    static removeAllMessages(): void;
     /**
      * Remove given Messages
      */
-    removeMessages(
+    static removeMessages(
       /**
        * The message(s) to be removed.
        */
@@ -37450,7 +37023,7 @@ declare module "sap/ui/core/message/MessageManager" {
     /**
      * Deregister MessageProcessor
      */
-    unregisterMessageProcessor(
+    static unregisterMessageProcessor(
       /**
        * The MessageProcessor
        */
@@ -37459,7 +37032,7 @@ declare module "sap/ui/core/message/MessageManager" {
     /**
      * Unregister ManagedObject
      */
-    unregisterObject(
+    static unregisterObject(
       /**
        * The sap.ui.base.ManagedObject
        */
@@ -37470,7 +37043,7 @@ declare module "sap/ui/core/message/MessageManager" {
      *
      * The old ones will be removed, the new ones will be added.
      */
-    updateMessages(
+    static updateMessages(
       /**
        * Array of old messages to be removed
        */
@@ -39038,15 +38611,15 @@ declare module "sap/ui/core/mvc/View" {
        */
       sViewType: string,
       /**
-       * Deprecated as of version 1.145, because this parameter is only applicable to sync views and is no longer
-       * used. Declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be
-       * executed also for sync views. Please be aware that any kind of async processing (like Promises, XHR,
-       * etc) may break the view initialization and lead to unexpected results.
+       * declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be executed
+       * also for sync views. Please be aware that any kind of async processing (like Promises, XHR, etc) may
+       * break the view initialization and lead to unexpected results.
        */
       bSyncSupport: boolean,
       /**
        * on-demand preprocessor which enables developers to quickly activate the preprocessor for a view, by setting
-       * `preprocessors : { xml }`, for example. There can only be one on-demand preprocessor per content type.
+       * `preprocessors : { xml }`, for example. This should be false except for very special cases. There can
+       * only be one on-demand preprocessor per content type.
        */
       bOnDemand?: boolean,
       /**
@@ -40046,8 +39619,7 @@ declare module "sap/ui/core/mvc/ViewType" {
     /**
      * JS View
      *
-     * @deprecated As of version 1.90. Consider using {@link sap.ui.core.mvx.XMLView XMLViews} or "typed views"
-     * (view classes written in JavaScript) instead.
+     * @deprecated As of version 1.90.
      */
     JS = "JS",
     /**
@@ -40060,8 +39632,7 @@ declare module "sap/ui/core/mvc/ViewType" {
     /**
      * Template View
      *
-     * @deprecated As of version 1.56. Consider using {@link sap.ui.core.mvx.XMLView XMLViews} or "typed views"
-     * (view classes written in JavaScript) instead.
+     * @deprecated As of version 1.56.
      */
     Template = "Template",
     /**
@@ -40301,10 +39872,9 @@ declare module "sap/ui/core/mvc/XMLView" {
        */
       sViewType: string,
       /**
-       * Deprecated as of version 1.145, because this parameter is only applicable to sync views and is no longer
-       * used. Declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be
-       * executed also for sync views. Please be aware that any kind of async processing (like Promises, XHR,
-       * etc) may break the view initialization and lead to unexpected results.
+       * declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be executed
+       * also for sync views. Please be aware that any kind of async processing (like Promises, XHR, etc) may
+       * break the view initialization and lead to unexpected results.
        */
       bSyncSupport: boolean,
       /**
@@ -40347,10 +39917,9 @@ declare module "sap/ui/core/mvc/XMLView" {
         | string
         | ((p1: Object, p2: Preprocessor.ViewInfo, p3: object) => void),
       /**
-       * Deprecated as of version 1.145, because this parameter is only applicable to sync views and is no longer
-       * used. Declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be
-       * executed also for sync views. Please be aware that any kind of async processing (like Promises, XHR,
-       * etc) may break the view initialization and lead to unexpected results.
+       * declares if the vPreprocessor ensures safe sync processing. This means the preprocessor will be executed
+       * also for sync views. Please be aware that any kind of async processing (like Promises, XHR, etc) may
+       * break the view initialization and lead to unexpected results.
        */
       bSyncSupport: boolean,
       /**
@@ -40704,9 +40273,6 @@ declare module "sap/ui/core/Popup" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.core.Popup` itself.
      *
-     * Fired when the popup has completely closed (after any animation).
-     *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40731,9 +40297,6 @@ declare module "sap/ui/core/Popup" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.core.Popup` itself.
      *
-     * Fired when the popup has completely closed (after any animation).
-     *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40753,9 +40316,6 @@ declare module "sap/ui/core/Popup" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.core.Popup` itself.
      *
-     * Fired when the popup has completely opened (after any animation).
-     *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40780,9 +40340,6 @@ declare module "sap/ui/core/Popup" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.core.Popup` itself.
      *
-     * Fired when the popup has completely opened (after any animation).
-     *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40820,7 +40377,6 @@ declare module "sap/ui/core/Popup" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40839,7 +40395,6 @@ declare module "sap/ui/core/Popup" {
      *
      * The passed function and listener object must match the ones used for event registration.
      *
-     * @since 1.2
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -40861,7 +40416,6 @@ declare module "sap/ui/core/Popup" {
     /**
      * Fires event {@link #event:closed closed} to attached listeners.
      *
-     * @since 1.2
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -40875,7 +40429,6 @@ declare module "sap/ui/core/Popup" {
     /**
      * Fires event {@link #event:opened opened} to attached listeners.
      *
-     * @since 1.2
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -41231,65 +40784,34 @@ declare module "sap/ui/core/Popup" {
    * This enum is part of the 'sap/ui/core/Popup' module export and must be accessed by the property 'Dock'.
    */
   enum Dock {
-    /**
-     * Docks the popup at the begin of the reference element, at the bottom.
-     */
     BeginBottom = "BeginBottom",
-    /**
-     * Docks the popup at the begin of the reference element, vertically centered.
-     */
+
     BeginCenter = "BeginCenter",
-    /**
-     * Docks the popup at the begin of the reference element, at the top.
-     */
+
     BeginTop = "BeginTop",
-    /**
-     * Docks the popup horizontally centered to the reference element, at the bottom.
-     */
+
     CenterBottom = "CenterBottom",
-    /**
-     * Docks the popup horizontally and vertically centered to the reference element.
-     */
+
     CenterCenter = "CenterCenter",
-    /**
-     * Docks the popup horizontally centered to the reference element, at the top.
-     */
+
     CenterTop = "CenterTop",
-    /**
-     * Docks the popup at the end of the reference element, at the bottom.
-     */
+
     EndBottom = "EndBottom",
-    /**
-     * Docks the popup at the end of the reference element, vertically centered.
-     */
+
     EndCenter = "EndCenter",
-    /**
-     * Docks the popup at the end of the reference element, at the top.
-     */
+
     EndTop = "EndTop",
-    /**
-     * Docks the popup at the left side of the reference element, at the bottom.
-     */
+
     LeftBottom = "LeftBottom",
-    /**
-     * Docks the popup at the left side of the reference element, vertically centered.
-     */
+
     LeftCenter = "LeftCenter",
-    /**
-     * Docks the popup at the left side of the reference element, at the top.
-     */
+
     LeftTop = "LeftTop",
-    /**
-     * Docks the popup at the right side of the reference element, at the bottom.
-     */
+
     RightBottom = "RightBottom",
-    /**
-     * Docks the popup at the right side of the reference element, vertically centered.
-     */
+
     RightCenter = "RightCenter",
-    /**
-     * Docks the popup at the right side of the reference element, at the top.
-     */
+
     RightTop = "RightTop",
   }
 
@@ -41312,18 +40834,8 @@ declare module "sap/ui/core/Popup" {
    * Describes the settings that can be provided to the Popup constructor.
    */
   export interface $PopupSettings extends $ManagedObjectSettings {
-    /**
-     * Fired when the popup has completely opened (after any animation).
-     *
-     * @since 1.2
-     */
     opened?: (oEvent: Event) => void;
 
-    /**
-     * Fired when the popup has completely closed (after any animation).
-     *
-     * @since 1.2
-     */
     closed?: (oEvent: Event) => void;
   }
 
@@ -41555,8 +41067,7 @@ declare module "sap/ui/core/RenderManager" {
   /**
    * A class that handles the rendering of controls.
    *
-   * For the default rendering task of UI5, a shared RenderManager is created and owned by the framework.
-   *
+   * For the default rendering task of UI5, a shared RenderManager is created and owned by `sap.ui.core.Core`.
    * Controls or other code that want to render controls outside the default rendering task can create a private
    * instance of RenderManager by calling the {@link sap.ui.core.Core#createRenderManager sap.ui.getCore().createRenderManager() }
    * method. When such a private instance is no longer needed, it should be {@link #destroy destroyed}.
@@ -42238,59 +41749,6 @@ declare module "sap/ui/core/RenderManager" {
        */
       oTargetDomNode: Element
     ): void;
-    /**
-     * Executes a rendering callback and flushes the result into the provided DOM node.
-     *
-     * The rendering callback receives a RenderManager instance with the semantic rendering API implementation
-     * (DOM interface methods like `openStart`, `attr`, `openEnd`, `text`, `close`, etc.).
-     *
-     * This method combines rendering and flushing in a single call, automatically handling non-HTML namespaces
-     * (e.g., SVG, MathML) by detecting the namespace of the target DOM node.
-     *
-     * **Difference from calling render() then flush() separately:** When rendering into a non-HTML namespace
-     * context (e.g., SVG or MathML elements), this method automatically detects the target node's namespace
-     * and applies it as a fallback namespace for the rendering operation. This ensures that elements created
-     * without an explicit parent element (such as when rendering into a DocumentFragment initially) inherit
-     * the correct namespace.
-     *
-     * This function must not be called within control renderers.
-     *
-     * Usage:
-     * ```javascript
-     *
-     *   const oRM = new RenderManager().getInterface();
-     *
-     *   // assume that oSvgContainer is already part of the DOM and we want to render a circle into it
-     *   oRM.renderAndFlush(function(oRM) {
-     *     oRM.openStart("circle").attr("cx", "50").attr("cy", "50").attr("r", "40");
-     *     oRM.openEnd();
-     *     oRM.close("circle");
-     *   }, oSvgContainer);
-     *
-     *   oRM.destroy();
-     * ```
-     *
-     *
-     * @since 1.147
-     *
-     * @returns Reference to `this` to allow method chaining
-     */
-    renderAndFlush(
-      /**
-       * Rendering callback that receives a RenderManager instance with the semantic rendering API implementation
-       * (DOM interface methods like `openStart`, `attr`, `openEnd`, `text`, `close`, etc.)
-       */
-      fnRender: (p1: RenderManager) => void,
-      /**
-       * Node in the DOM where the result should be flushed into
-       */
-      oTargetDomNode: Element,
-      /**
-       * Determines whether the buffer of the target DOM node is expanded (`true`) or replaced (`false`), or the
-       * new entry is inserted at a specific position (value of type `int`)
-       */
-      vInsert?: boolean | int
-    ): this;
     /**
      * Turns the given control into its HTML representation and appends it to the rendering buffer.
      *
@@ -43640,6 +43098,34 @@ declare module "sap/ui/core/routing/Target" {
      */
     static getMetadata(): Metadata;
     /**
+     * This function is called between the target view is loaded and the view is added to the container.
+     *
+     * This function can be used for applying modification on the view or the container to make the rerendering
+     * occur together with the later aggregation change.
+     *
+     * @since 1.46.1
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     */
+    _beforePlacingViewIntoContainer(
+      /**
+       * the object containing the arguments
+       */
+      mArguments: {
+        /**
+         * the container where the view will be added
+         */
+        container: Control;
+        /**
+         * the view which will be added to the container
+         */
+        view: Control;
+        /**
+         * the data passed from {@link sap.ui.core.routing.Target#display} method
+         */
+        data?: object;
+      }
+    ): void;
+    /**
      * Attaches event handler `fnFunction` to the {@link #event:display display} event of this `sap.ui.core.routing.Target`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -43682,37 +43168,6 @@ declare module "sap/ui/core/routing/Target" {
        */
       oListener?: object
     ): this;
-    /**
-     * This function is called between the target view is loaded and the view is added to the container.
-     *
-     * This function can be used for applying modification on the view or the container to make the rerendering
-     * occur together with the later aggregation change.
-     *
-     * **Note:** This function was previously named `_beforePlacingViewIntoContainer` (with a leading underscore)
-     * and has been renamed to be protected instead of private.
-     *
-     * @since 1.46.1
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    beforePlacingViewIntoContainer(
-      /**
-       * the object containing the arguments
-       */
-      mArguments: {
-        /**
-         * the container where the view will be added
-         */
-        container: Control;
-        /**
-         * the view which will be added to the container
-         */
-        view: Control;
-        /**
-         * the data passed from {@link sap.ui.core.routing.Target#display} method
-         */
-        data?: object;
-      }
-    ): void;
     /**
      * Destroys the target, will be called by {@link sap.m.routing.Targets} don't call this directly.
      *
@@ -47378,6 +46833,8 @@ declare module "sap/ui/core/support/RuleEngineOpaExtension" {
 }
 
 declare module "sap/ui/core/theming/Parameters" {
+  import UI5Element from "sap/ui/core/Element";
+
   /**
    * A helper used for (read-only) access to CSS parameters at runtime.
    */
@@ -47414,7 +46871,7 @@ declare module "sap/ui/core/theming/Parameters" {
     get(
       /**
        * the (array with) CSS parameter name(s) or an object containing the (array with) CSS parameter name(s),
-       * and a callback for async retrieval of parameters.
+       * the scopeElement and a callback for async retrieval of parameters.
        */
       vName:
         | string
@@ -47425,11 +46882,21 @@ declare module "sap/ui/core/theming/Parameters" {
              */
             name: string | string[];
             /**
+             * Element / control instance to take into account when looking for a parameter value. This can make a difference
+             * when a parameter value is overridden in a theme scope set via a CSS class.
+             */
+            scopeElement?: UI5Element;
+            /**
              * If given, the callback is only executed in case there are still parameters pending and one or more of
              * the requested parameters is missing.
              */
             callback?: (p1: Value) => void;
-          }
+          },
+      /**
+       * Element / control instance to take into account when looking for a parameter value. This can make a difference
+       * when a parameter value is overridden in a theme scope set via a CSS class.
+       */
+      oElement?: UI5Element
     ): Value;
     /**
      * Resets the CSS parameters which finally will reload the parameters the next time they are queried via
@@ -50496,7 +49963,7 @@ declare module "sap/ui/core/UIComponent" {
    *             "controlId": "App",
    *             "controlAggregation": "pages",
    *             "viewNamespace": "myApplication.namespace",
-   *             // If you are using the mobile library, you have to use an sap.m.routing.Router, to get support for
+   *             // If you are using the mobile library, you have to use an sap.m.Router, to get support for
    *             // the controls sap.m.App, sap.m.SplitApp, sap.m.NavContainer and sap.m.SplitContainer.
    *             "routerClass": "sap.m.routing.Router",
    *             // What happens if no route matches the hash?
@@ -52197,29 +51664,16 @@ declare module "sap/ui/core/util/MockServer" {
    * 'HTTPMETHOD'.
    */
   enum HTTPMETHOD {
-    /**
-     * HTTP DELETE method.
-     */
     DELETE = "DELETE",
-    /**
-     * HTTP GET method.
-     */
+
     GET = "GET",
-    /**
-     * HTTP MERGE method.
-     */
+
     MERGE = "MERGE",
-    /**
-     * HTTP PATCH method.
-     */
+
     PATCH = "PATCH",
-    /**
-     * HTTP POST method.
-     */
+
     POST = "POST",
-    /**
-     * HTTP PUT method.
-     */
+
     PUT = "PUT",
   }
 
@@ -53303,9 +52757,6 @@ declare module "sap/ui/core/ws/SapPcpWebSocket" {
    * 'SUPPORTED_PROTOCOLS'.
    */
   enum SUPPORTED_PROTOCOLS {
-    /**
-     * Protocol v10.pcp.sap.com
-     */
     v10 = "v10.pcp.sap.com",
   }
   /**
@@ -53966,144 +53417,7 @@ declare module "sap/ui/core/XMLComposite" {
      * 	sap.ui.core.Fragment
      * 	{@link https://ui5.sap.com/#/topic/b83a4dcb7d0e46969027345b8d32fd44 XML Composite Controls}
      */
-    constructor(
-      /**
-       * Initial settings for the new control
-       */
-      mSettings?: $XMLCompositeSettings
-    );
-    /**
-     * XMLComposite is the base class for composite controls that use a XML fragment representation for their
-     * visual parts. From a user perspective such controls appear as any other control, but internally the rendering
-     * part is added as a fragment. The fragment that is used should appear in the same folder as the control's
-     * JS implementation with the file extension `.control.xml`. The fragment's content can access the interface
-     * data from the XMLComposite control via bindings. Currently only aggregations and properties can be used
-     * with bindings inside a fragment. The exposed model that is used for internal bindings in the fragment
-     * has the default name `$this`. The name will always start with an `$`. The metadata of the derived control
-     * can define the alias with its metadata. A code example can be found below.
-     *
-     * As XMLComposites compose other controls, they are only invalidated and re-rendered if explicitly defined.
-     * Additional metadata for invalidation can be given for properties and aggregation. The default invalidation
-     * is `"none"`. Setting invalidate to `true` for properties and aggregations sets the complete XMLComposite
-     * to invalidate and rerender.
-     *
-     * Example:
-     * ```javascript
-     *
-     * XMLComposite.extend("sap.mylib.MyXMLComposite", {
-     *   metadata : {
-     *     library: "sap.mylib",
-     *     properties : {
-     *       text: { //changing this property will not re-render the XMLComposite
-     *          type: "string",
-     *          defaultValue: ""
-     *       },
-     *       title: { //changing this property will re-render the XMLComposite as it defines invalidate: true
-     *          type: "string",
-     *          defaultValue: "",
-     *          invalidate: true
-     *       },
-     *       value: { //changing this property will re-render the XMLComposite as it defines invalidate: true
-     *          type: "string",
-     *          defaultValue: "",
-     *          invalidate: true
-     *       }
-     *     },
-     *     defaultProperty : "text",
-     *     aggregations : {
-     *       items : {
-     *          type: "sap.ui.core.Control",
-     *          invalidate: true
-     *       },
-     *       header : {
-     *          type: "sap.mylib.FancyHeader",
-     *          multiple : false
-     *       }
-     *     },
-     *     defaultAggregation : "items"
-     *     events: {
-     *       outerEvent : {
-     *         parameters : {
-     *           opener : "sap.ui.core.Control"
-     *         }
-     *       }
-     *     }
-     *   },
-     *   //alias defaults to "this"
-     *   alias: "mycontrolroot" //inner bindings will use model name $mycontrolroot
-     *   //fragment defaults to {control name}.control.xml in this case sap.mylib.MyXMLComposite.control.xml
-     *   fragment: "sap.mylib.MyXMLCompositeOther.control.xml" //the name of the fragment
-     * });
-     * ```
-     *
-     *
-     * Internally the XMLComposite instantiates and initializes the given fragment and stores the resulting
-     * control in a hidden aggregation named `_content`. The fragment should only include one root element.
-     *
-     * Bindings of inner controls to the interface of the XMLComposite can be done with normal binding syntax.
-     * Here properties are used as property bindings and aggregations are used as list bindings. Currently it
-     * is not possible to bind associations in a fragment.
-     *
-     * Example:
-     * ```javascript
-     *
-     *    <core:FragmentDefinition xmlns:m="sap.m" xmlns:core="sap.ui.core">
-     *       <m:Text text="{$this>text}" visible="{= ${$this>text} !== ""}" />
-     *    </core:FragmentDefinition>
-     * ```
-     *
-     * ```javascript
-     *
-     *    <core:FragmentDefinition xmlns:m="sap.m" xmlns:core="sap.ui.core">
-     *       <m:VBox items="{path:"$this>texts", filters:{path:"text", operator:"Contains", value1:"Text"}, sorter:{path:"text", descending:true}}">
-     *           <m:Text text="{$this>text}" />
-     *       </m:VBox>
-     *    </core:FragmentDefinition>
-     * ```
-     *
-     * ```javascript
-     *
-     *    <core:FragmentDefinition xmlns:m="sap.m" xmlns:core="sap.ui.core">
-     *       <m:Button text="Press Me" press="handlePress"/>
-     *    </core:FragmentDefinition>
-     * ```
-     *
-     *
-     * All events handled within the fragment will be dispatched to the XMLComposite control. It is recommended
-     * to follow this paradigm to allow reuse of a XMLComposite without any dependency to controller code of
-     * the current embedding view.
-     *
-     *
-     * ```javascript
-     *
-     *    MyXMLComposite.prototype.handlePress = function() {
-     *        this.fireOuterEvent(); // passing on the event to the outer view
-     *    }
-     * ```
-     *
-     *
-     * **Note:** {@link https://ui5.sap.com/#/topic/b11d853a8e784db6b2d210ef57b0f7d7 Requiring modules in XML }
-     * will result in side effects that might cause the XMLComposite to not work properly. We suggest you require
-     * the needed modules inside the JavaScript coding of the class extending the XMLComposite.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     * See:
-     * 	sap.ui.core.Control
-     * 	sap.ui.core.Fragment
-     * 	{@link https://ui5.sap.com/#/topic/b83a4dcb7d0e46969027345b8d32fd44 XML Composite Controls}
-     */
-    constructor(
-      /**
-       * ID for the new control, generated automatically if no ID is given
-       */
-      sId?: string,
-      /**
-       * Initial settings for the new control
-       */
-      mSettings?: $XMLCompositeSettings
-    );
+    constructor();
 
     /**
      * Creates a new subclass of class sap.ui.core.XMLComposite with name `sClassName` and enriches it with
@@ -54469,7 +53783,7 @@ declare module "sap/ui/Device" {
      * have the possibility to customize the user agent, and to explicitly add this information.
      *
      * @since 1.31.0
-     * @deprecated As of version 1.98. without replacement, refer to the above note.
+     * @deprecated As of version 1.98.
      */
     export const webview: boolean;
 
@@ -55596,13 +54910,6 @@ declare module "sap/ui/model/analytics/AnalyticalBinding" {
      */
     hasMeasures(): boolean;
     /**
-     * Initialize binding. Fires a change if data is already available ($expand) or a refresh. If metadata is
-     * not yet available, do nothing, method will be called again when metadata is loaded.
-     *
-     * The ODataModel will call this on all bindings as soon as the metadata was loaded
-     */
-    initialize(): void;
-    /**
      * Determines if a given name refers to a measure property
      *
      *
@@ -55759,8 +55066,6 @@ declare module "sap/ui/model/analytics/BatchResponseCollector" {
    *
    * Also handles clean-up after all responses (either success or error) have been collected. Instantiated
    * in AnalyticalBinding.prototype._executeBatchRequest()
-   *
-   * @deprecated As of version 1.144.0. will be replaced by OData V4 data aggregation, see {@link topic:7d914317c0b64c23824bf932cc8a4ae1 Extension for Data Aggregation}
    */
   export default class BatchResponseCollector {
     /**
@@ -58273,7 +57578,7 @@ declare module "sap/ui/model/Binding" {
       /**
        * The model instance to compare against
        */
-      oModel: Model
+      oModel: object
     ): boolean;
   }
   /**
@@ -58641,9 +57946,7 @@ declare module "sap/ui/model/ClientListBinding" {
       aFilters?: Filter[] | Filter,
       /**
        * The type of the filter to replace; if no type is given, all filters previously configured with type {@link sap.ui.model.FilterType.Application }
-       * are cleared, and the given filters are used as filters of type {@link sap.ui.model.FilterType.Control}.
-       * Since 1.146.0, you may use {@link sap.ui.model.FilterType.ApplicationBound} to set bound application
-       * filters.
+       * are cleared, and the given filters are used as filters of type {@link sap.ui.model.FilterType.Control}
        */
       sFilterType?: FilterType | keyof typeof FilterType
     ): this;
@@ -58685,10 +57988,6 @@ declare module "sap/ui/model/ClientListBinding" {
 
 declare module "sap/ui/model/ClientModel" {
   import Model from "sap/ui/model/Model";
-
-  import Context from "sap/ui/model/Context";
-
-  import ClientContextBinding from "sap/ui/model/ClientContextBinding";
 
   import PropertyBinding from "sap/ui/model/PropertyBinding";
 
@@ -58740,26 +58039,6 @@ declare module "sap/ui/model/ClientModel" {
      */
     static getMetadata(): Metadata;
     /**
-     * Creates a `sap.ui.model.ClientContextBinding`.
-     *
-     *
-     * @returns The newly created `ClientContextBinding`
-     */
-    bindContext(
-      /**
-       * The path pointing to the property that should be bound
-       */
-      sPath: string,
-      /**
-       * The context object for this databinding
-       */
-      oContext?: Context,
-      /**
-       * Additional model-specific parameters
-       */
-      mParameters?: object
-    ): ClientContextBinding;
-    /**
      * Creates a new property binding for this model.
      * See:
      * 	sap.ui.model.Model#bindProperty
@@ -58777,20 +58056,20 @@ declare module "sap/ui/model/ClientModel" {
       /**
        * A context object for the new binding
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * Map of optional parameters for the binding
        */
       mParameters?: {
         /**
-         * Whether this binding ignores model messages instead of propagating them to the control. Supported since
-         * 1.119.0. Some composite types like {@link sap.ui.model.type.Currency} automatically ignore model messages
-         * for some of their parts, depending on their format options. Setting this parameter to `true` or `false`
-         * overrules the automatism of the type.
+         * Whether this binding does not propagate model messages to the control; supported since 1.119.0. Some
+         * composite types like {@link sap.ui.model.type.Currency} automatically ignore model messages for some
+         * of their parts depending on their format options; setting this parameter to `true` or `false` overrules
+         * the automatism of the type.
          *
-         * **Example:** A binding for a currency code is used in a composite binding for rendering the proper number
-         * of decimals, but the currency code itself is not displayed in the attached control. In this case, messages
-         * for the currency code aren't displayed at that control, only messages for the amount.
+         * For example, a binding for a currency code is used in a composite binding for rendering the proper number
+         * of decimals, but the currency code is not displayed in the attached control. In that case, messages for
+         * the currency code shall not be displayed at that control, only messages for the amount.
          */
         ignoreMessages?: boolean;
       }
@@ -59042,9 +58321,7 @@ declare module "sap/ui/model/ClientTreeBinding" {
       aFilters?: Filter[] | Filter,
       /**
        * The type of the filter to replace; if no type is given, all filters previously configured with type {@link sap.ui.model.FilterType.Application }
-       * are cleared, and the given filters are used as filters of type {@link sap.ui.model.FilterType.Control}.
-       * Since 1.146.0, you may use {@link sap.ui.model.FilterType.ApplicationBound} to set bound application
-       * filters.
+       * are cleared, and the given filters are used as filters of type {@link sap.ui.model.FilterType.Control}
        */
       sFilterType?: FilterType | keyof typeof FilterType
     ): this;
@@ -59905,23 +59182,22 @@ declare module "sap/ui/model/Context" {
      */
     getModel(): Model;
     /**
-     * Gets the (model-dependent) object the context points to, or the object with the given relative binding
-     * path.
+     * Gets the (model dependent) object the context points to or the object with the given relative binding
+     * path
      *
      *
      * @returns the context object
      */
     getObject(
       /**
-       * the binding path as a string, or if an object is provided, it is treated as additional parameters (same
-       * as `mParameters`)
+       * the binding path
        */
-      vPath?: string | object,
+      sPath?: string,
       /**
-       * additional model-specific parameters
+       * additional model specific parameters (optional)
        */
       mParameters?: object
-    ): any;
+    ): object;
     /**
      * Getter for path of the context itself or a subpath
      *
@@ -59974,7 +59250,7 @@ declare module "sap/ui/model/ContextBinding" {
 
       mParameters?: object,
       /**
-       * **Deprecated as of version 1.144.0** - unused
+       * object defining event handlers
        */
       oEvents?: object
     );
@@ -60132,18 +59408,9 @@ declare module "sap/ui/model/DataState" {
      * map only contains the changed properties.
      *
      *
-     * @returns The changed properties and messages of the data state. Changed messages are located in the `messages`
-     * property. They share the same object structure as the changed properties, but the values in this structure
-     * are of type {@link sap.ui.core.message.Message}.
+     * @returns The changed properties of the data state
      */
-    getChanges(): Record<
-      string,
-      {
-        oldValue: any;
-
-        value: any;
-      }
-    >;
+    getChanges(): object;
     /**
      * Returns the array of this data state's current control messages.
      *
@@ -60724,20 +59991,9 @@ declare module "sap/ui/model/FilterType" {
    */
   enum FilterType {
     /**
-     * Filters which are provided by the application and have constant values. Filters defined via the property
-     * `filters` in {@link sap.ui.base.ManagedObject.AggregationBindingInfo} have this type. Filters of this
-     * type are called "unbound application filters".
+     * Filters which are provided by the application.
      */
     Application = "Application",
-    /**
-     * Filters provided by the application that may have values which are binding expressions. Filters defined
-     * via the property `boundFilters` in {@link sap.ui.base.ManagedObject.AggregationBindingInfo} have this
-     * type. Filters of this type are called "bound application filters". When a filter value changes through
-     * data binding, the aggregation binding that uses this filter is filtered automatically.
-     *
-     * @since 1.146.0
-     */
-    ApplicationBound = "ApplicationBound",
     /**
      * Filters which are set by a control itself.
      *
@@ -60773,21 +60029,7 @@ declare module "sap/ui/model/FormatException" {
 declare module "sap/ui/model/json/JSONListBinding" {
   import ClientListBinding from "sap/ui/model/ClientListBinding";
 
-  /**
-   * List binding implementation for JSON model.
-   *
-   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
-   */
-  export default class JSONListBinding extends ClientListBinding {
-    /**
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    protected constructor();
-  }
-}
-
-declare module "sap/ui/model/json/JSONModel" {
-  import ClientModel from "sap/ui/model/ClientModel";
+  import JSONModel from "sap/ui/model/json/JSONModel";
 
   import Context from "sap/ui/model/Context";
 
@@ -60795,13 +60037,57 @@ declare module "sap/ui/model/json/JSONModel" {
 
   import Filter from "sap/ui/model/Filter";
 
-  import JSONListBinding from "sap/ui/model/json/JSONListBinding";
+  /**
+   * List binding implementation for JSON format.
+   *
+   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
+   */
+  export default class JSONListBinding extends ClientListBinding {
+    /**
+     * Creates a new JSONListBinding.
+     *
+     * This constructor should only be called by subclasses or model implementations, not by application or
+     * control code. Such code should use {@link sap.ui.model.json.JSONModel#bindList JSONModel#bindList} on
+     * the corresponding model instance instead.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     */
+    protected constructor(
+      /**
+       * Model instance that this binding is created for and that it belongs to
+       */
+      oModel: JSONModel,
+      /**
+       * Binding path to be used for this binding
+       */
+      sPath: string,
+      /**
+       * Binding context relative to which a relative binding path will be resolved
+       */
+      oContext: Context,
+      /**
+       * The sorters used initially; call {@link #sort} to replace them
+       */
+      aSorters?: Sorter[] | Sorter,
+      /**
+       * The filters to be used initially with type {@link sap.ui.model.FilterType.Application}; call {@link #filter }
+       * to replace them
+       */
+      aFilters?: Filter[] | Filter,
+      /**
+       * Map of optional parameters as defined by subclasses; this class does not introduce any own parameters
+       */
+      mParameters?: object
+    );
+  }
+}
 
-  import JSONPropertyBinding from "sap/ui/model/json/JSONPropertyBinding";
-
-  import JSONTreeBinding from "sap/ui/model/json/JSONTreeBinding";
+declare module "sap/ui/model/json/JSONModel" {
+  import ClientModel from "sap/ui/model/ClientModel";
 
   import Metadata from "sap/ui/base/Metadata";
+
+  import Context from "sap/ui/model/Context";
 
   /**
    * Model implementation for the JSON format.
@@ -60864,155 +60150,16 @@ declare module "sap/ui/model/json/JSONModel" {
      */
     static getMetadata(): Metadata;
     /**
-     * Returns the value of the property for the given `sPath` and `oContext`.
-     *
-     * @deprecated As of version 1.145.0. use {@link #getProperty} instead
-     *
-     * @returns The value for the given `sPath` and `oContext`. If the property path derived from the given
-     * `sPath` and `oContext` is absolute (starts with a "/") but does not lead to a property in the data structure,
-     * `undefined` is returned. If the property `sPath` is not absolute, `null` is returned.
-     */
-    static getObject(
-      /**
-       * The path to the object you want to read
-       */
-      sPath: string,
-      /**
-       * The context that resolves the path
-       */
-      oContext?: Context
-    ): any | null | undefined;
-    /**
-     * Returns the original value for the property with the given `sPath` and `oContext`.
-     *
-     * @deprecated As of version 1.145.0. use {@link #getProperty} instead
-     *
-     * @returns The value of the property for the given `sPath` and `oContext`. If the property path derived
-     * from the given `sPath` and `oContext` is absolute (starts with a "/") but does not lead to a property
-     * in the data structure, `undefined` is returned. If the property `sPath` is not absolute, `null` is returned.
-     */
-    static getOriginalProperty(
-      /**
-       * The path/name of the property
-       */
-      sPath: string,
-      /**
-       * Context for accessing the property value
-       */
-      oContext?: Context
-    ): any | null | undefined;
-    /**
-     * Creates a new {@link sap.ui.model.json.JSONListBinding}.
-     *
-     *
-     * @returns The newly created JSONListBinding
-     */
-    bindList(
-      /**
-       * The path to the list or array to bind
-       */
-      sPath: string,
-      /**
-       * The context for the binding. This is mandatory when a relative binding path is provided.
-       */
-      oContext?: Context,
-      /**
-       * The sorters used initially. To replace them, call {@link sap.ui.model.ListBinding#sort}.
-       */
-      aSorters?: Sorter[] | Sorter,
-      /**
-       * The filters initially used with type {@link sap.ui.model.FilterType.Application}. To replace them, call
-       * {@link sap.ui.model.ListBinding#filter}.
-       */
-      aFilters?: Filter[] | Filter,
-      /**
-       * Map of optional parameters as defined by subclasses. This class does not introduce any own parameters.
-       */
-      mParameters?: Record<string, any>
-    ): JSONListBinding;
-    /**
-     * Creates a new {@link sap.ui.model.json.JSONPropertyBinding}.
-     *
-     *
-     * @returns The newly created JSONPropertyBinding
-     */
-    bindProperty(
-      /**
-       * The path to the property to bind
-       */
-      sPath: string,
-      /**
-       * The context for the binding. This is mandatory when a relative binding path is provided.
-       */
-      oContext?: Context,
-      /**
-       * Additional model-specific parameters
-       */
-      mParameters?: {
-        /**
-         * Whether this binding ignores model messages instead of propagating them to the control. Supported since
-         * 1.119.0. Some composite types like {@link sap.ui.model.type.Currency} automatically ignore model messages
-         * for some of their parts, depending on their format options. Setting this parameter to `true` or `false`
-         * overrules the automatism of the type.
-         *
-         * **Example:** A binding for a currency code is used in a composite binding for rendering the proper number
-         * of decimals, but the currency code itself is not displayed in the attached control. In this case, messages
-         * for the currency code aren't displayed at that control, only messages for the amount.
-         */
-        ignoreMessages?: boolean;
-      }
-    ): JSONPropertyBinding;
-    /**
-     * Creates a new {@link sap.ui.model.json.JSONTreeBinding}. The bound data can contain JSON objects and
-     * arrays. Both are used to build the tree structure.
-     *
-     *
-     * @returns The newly created JSONTreeBinding
-     */
-    bindTree(
-      /**
-       * The path pointing to the tree or array that is bound
-       */
-      sPath: string,
-      /**
-       * The context for the binding. This is mandatory when a relative binding path is provided.
-       */
-      oContext?: Context,
-      /**
-       * The filters initially used with type {@link sap.ui.model.FilterType.Application}. To replace them, call
-       * {@link sap.ui.model.TreeBinding#filter}.
-       */
-      aFilters?: Filter[] | Filter,
-      /**
-       * Additional model-specific parameters
-       */
-      mParameters?: {
-        /**
-         * Keys of arrays to be used for building the tree structure. If not specified, all arrays and objects in
-         * the bound data are used. Note: For arrays nested within other arrays with different names, add both array
-         * names to `arrayNames`. To include a nested array in the hierarchy, you must list the names of all containing
-         * arrays. If an array name is missing from the list, its child arrays are also excluded from the hierarchy,
-         * even if you add them to `arrayNames`. If this parameter is set, all other objects and arrays in the bound
-         * data are ignored.
-         */
-        arrayNames?: string[];
-      },
-      /**
-       * The sorters used initially. To replace them, call {@link sap.ui.model.TreeBinding#sort}.
-       */
-      aSorters?: Sorter[] | Sorter
-    ): JSONTreeBinding;
-    /**
      * Returns a Promise of the current data-loading state. Every currently running {@link sap.ui.model.json.JSONModel#loadData }
      * call is respected by the returned Promise. This also includes a potential loadData call from the JSONModel's
      * constructor in case a URL was given. The data-loaded Promise will resolve once all running requests have
-     * finished. Only requests, which have been queued up to the point of calling this function will be respected
+     * finished. Only request, which have been queued up to the point of calling this function will be respected
      * by the returned Promise.
      *
      *
      * @returns a Promise, which resolves if all pending data-loading requests have finished
      */
-    dataLoaded(): Promise<undefined>;
+    dataLoaded(): Promise<any>;
     /**
      * Serializes the current JSON data of the model into a string.
      *
@@ -61021,7 +60168,7 @@ declare module "sap/ui/model/json/JSONModel" {
      */
     getJSON(): string;
     /**
-     * Returns the value for the given `sPath` and `oContext`.
+     * Returns the value for the property with the given path and context.
      *
      *
      * @returns The value of the property. If the property is not found, `null` or `undefined` is returned.
@@ -61403,18 +60550,45 @@ declare module "sap/ui/model/json/TypedJSONContext" {
 declare module "sap/ui/model/json/JSONPropertyBinding" {
   import ClientPropertyBinding from "sap/ui/model/ClientPropertyBinding";
 
+  import JSONModel from "sap/ui/model/json/JSONModel";
+
+  import Context from "sap/ui/model/Context";
+
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * Property binding implementation for JSON model.
+   * Property binding implementation for JSON format.
    *
    * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    */
   export default class JSONPropertyBinding extends ClientPropertyBinding {
     /**
+     * Creates a new JSONListBinding.
+     *
+     * This constructor should only be called by subclasses or model implementations, not by application or
+     * control code. Such code should use {@link sap.ui.model.json.JSONModel#bindProperty JSONModel#bindProperty }
+     * on the corresponding model instance instead.
+     *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
-    protected constructor();
+    protected constructor(
+      /**
+       * Model instance that this binding is created for and that it belongs to
+       */
+      oModel: JSONModel,
+      /**
+       * Binding path to be used for this binding
+       */
+      sPath: string,
+      /**
+       * Binding context relative to which a relative binding path will be resolved
+       */
+      oContext: Context,
+      /**
+       * Map of optional parameters as defined by subclasses; this class does not introduce any own parameters
+       */
+      mParameters?: object
+    );
 
     /**
      * Creates a new subclass of class sap.ui.model.json.JSONPropertyBinding with name `sClassName` and enriches
@@ -61455,16 +60629,66 @@ declare module "sap/ui/model/json/JSONPropertyBinding" {
 declare module "sap/ui/model/json/JSONTreeBinding" {
   import ClientTreeBinding from "sap/ui/model/ClientTreeBinding";
 
+  import JSONModel from "sap/ui/model/json/JSONModel";
+
+  import Filter from "sap/ui/model/Filter";
+
+  import Sorter from "sap/ui/model/Sorter";
+
   /**
-   * Tree binding implementation for JSON model. See {@link sap.ui.model.json.JSONModel#bindTree}
+   * Tree binding implementation for JSON format.
+   *
+   * The bound data can contain JSON objects and arrays. Both will be used to build the tree structure. You
+   * can optionally define a set of arrays to be used for the tree structure in the parameter `arrayNames`.
+   * If this parameter is set, all other objects and arrays will be ignored.
    *
    * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
    */
   export default class JSONTreeBinding extends ClientTreeBinding {
     /**
+     * Creates a new JSONListBinding.
+     *
+     * This constructor should only be called by subclasses or model implementations, not by application or
+     * control code. Such code should use {@link sap.ui.model.json.JSONModel#bindTree JSONModel#bindTree} on
+     * the corresponding model instance instead.
+     *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
-    protected constructor();
+    protected constructor(
+      /**
+       * Model instance that this binding is created for and that it belongs to
+       */
+      oModel: JSONModel,
+      /**
+       * Path pointing to the tree or array that should be bound
+       */
+      sPath: string,
+      /**
+       * Context object for this binding, mandatory when a relative binding path is given
+       */
+      oContext?: object,
+      /**
+       * The filters to be used initially with type {@link sap.ui.model.FilterType.Application}; call {@link #filter }
+       * to replace them
+       */
+      aFilters?: Filter[] | Filter,
+      /**
+       * Additional model-specific parameters
+       */
+      mParameters?: {
+        /**
+         * Keys of arrays to be used for building the tree structure. If not specified, all arrays and objects in
+         * the bound data will be used. Note that for arrays nested inside differently named arrays, you need to
+         * add both to `arrayNames`. You always have to add the complete parent chain. If any array is ignored,
+         * its child arrays will be ignored as well even if they have been added to `arrayNames`.
+         */
+        arrayNames?: string[];
+      },
+      /**
+       * The sorters used initially; call {@link #sort} to replace them
+       */
+      aSorters?: Sorter[] | Sorter
+    );
   }
 }
 
@@ -61596,26 +60820,6 @@ declare module "sap/ui/model/ListBinding" {
       oListener?: object
     ): void;
     /**
-     * Computes the binding's application filters by replacing application filters of the given type with the
-     * given new filters. Subclasses call this method from their filter method implementation.
-     *
-     * @since 1.146.0
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns The new application filters
-     */
-    computeApplicationFilters(
-      /**
-       * The new filters for the given filter type
-       */
-      vFilter?: Filter[] | Filter,
-      /**
-       * The type of the application filters to replace
-       */
-      sFilterType?: /* was: sap.ui.model.FilterType.Application */
-      any | /* was: sap.ui.model.FilterType.ApplicationBound */ any
-    ): Filter[] | Filter | undefined;
-    /**
      * Detaches event handler `fnFunction` from the {@link #event:filter filter} event of this `sap.ui.model.ListBinding`.
      *
      * @deprecated As of version 1.11. use the `change` event.
@@ -61727,9 +60931,7 @@ declare module "sap/ui/model/ListBinding" {
        */
       aFilters?: Filter[] | Filter,
       /**
-       * The type of filter to replace. If no type is specified, the behavior depends on the model implementation.
-       * Since 1.146.0, you can use `sap.ui.model.FilterType.ApplicationBound` to replace bound application filters
-       * if the model implementation supports it.
+       * The type of the filter to replace; if no type is given, the behavior depends on the model implementation
        */
       sFilterType?: FilterType | keyof typeof FilterType
     ): this;
@@ -62446,9 +61648,9 @@ declare module "sap/ui/model/Model" {
        */
       mParameters?: object,
       /**
-       * **Deprecated as of version 1.144.0** - unused
+       * Event handlers can be passed to the binding ({change:myHandler})
        */
-      oEvents?: Record<string, Function>
+      oEvents?: object
     ): ContextBinding;
     /**
      *
@@ -62773,19 +61975,16 @@ declare module "sap/ui/model/Model" {
      */
     getMetaModel(): MetaModel | undefined;
     /**
-     * Returns the value of the property for the given `sPath` and `oContext`.
      *
-     *
-     * @returns The the value of the property for the given path/context or `undefined` if data could not be
-     * found
+     * @returns The value for the given path/context or `undefined` if data could not be found
      */
     getObject(
       /**
-       * The path to the object you want to read
+       * Path to where to read the object
        */
       sPath: string,
       /**
-       * The context that resolves the path
+       * Context with which the path should be resolved
        */
       oContext?: Context,
       /**
@@ -62799,31 +61998,29 @@ declare module "sap/ui/model/Model" {
      * The original value is the value that was last responded by a server if using a server model implementation.
      *
      *
-     * @returns The value of the property
+     * @returns vValue The value of the property
      */
     getOriginalProperty(
       /**
-       * The path/name of the property
+       * Path/name of the property
        */
       sPath: string,
       /**
-       * Context for accessing the property value
+       * Context if available to access the property value
        */
       oContext?: Context
     ): any;
     /**
-     * Returns the value of the property for the given `sPath` and `oContext`.
      *
-     *
-     * @returns The value of the addressed property
+     * @returns Value of the addressed property
      */
     getProperty(
       /**
-       * The path to the attribute value you want to read
+       * The path to where to read the attribute value
        */
       sPath: string,
       /**
-       * The context that resolves the path
+       * The context with which the path should be resolved
        */
       oContext?: Context
     ): any;
@@ -63033,7 +62230,7 @@ declare module "sap/ui/model/Model" {
     /**
      * HTTP status code returned by the request (if available)
      */
-    statusCode?: string | number;
+    statusCode?: string;
 
     /**
      * The status as a text, details not specified, intended only for diagnosis output
@@ -63491,10 +62688,10 @@ declare module "sap/ui/model/odata/CountMode" {
   /**
    * Different modes for retrieving the count of collections.
    * See:
-   * 	sap.ui.model.odata.ODataModel#bindList
-   * 	sap.ui.model.odata.ODataModel#constructor
-   * 	sap.ui.model.odata.v2.ODataModel#bindList
-   * 	sap.ui.model.odata.v2.ODataModel#constructor
+   * 	sap.ui.model.ODataModel#bindList
+   * 	sap.ui.model.ODataModel#constructor
+   * 	sap.ui.model.v2.ODataModel#bindList
+   * 	sap.ui.model.v2.ODataModel#constructor
    */
   enum CountMode {
     /**
@@ -63607,7 +62804,7 @@ declare module "sap/ui/model/odata/MessageScope" {
   /**
    * Different scopes for retrieving messages from a service consumed via a {@link sap.ui.model.odata.v2.ODataModel}.
    * See:
-   * 	sap.ui.model.odata.v2.ODataModel#constructor
+   * 	sap.ui.model.ODataModel#constructor
    */
   enum MessageScope {
     /**
@@ -64305,25 +63502,19 @@ declare module "sap/ui/model/odata/ODataMessageParser" {
       /**
        * The response from the server containing body and headers
        */
-      oResponse: {
-        statusCode: number;
-
-        headers: Record<string, string>;
-
-        body: string;
-      },
+      oResponse: object,
       /**
        * The original request that lead to this response
        */
-      oRequest: Request,
+      oRequest: object,
       /**
-       * A map with the keys of the entities requested from the back end mapped to true
+       * A map with the keys of the entities requested from the back-end mapped to true
        */
-      mGetEntities?: Record<string, true>,
+      mGetEntities?: object,
       /**
-       * A map with the keys of the entities changed in the back end mapped to true
+       * A map with the keys of the entities changed in the back-end mapped to true
        */
-      mChangeEntities?: Record<string, true>,
+      mChangeEntities?: object,
       /**
        * Whether the used OData service supports the message scope {@link sap.ui.model.odata.MessageScope.BusinessObject}
        */
@@ -64342,45 +63533,6 @@ declare module "sap/ui/model/odata/ODataMessageParser" {
       sFieldName: string
     ): this;
   }
-
-  export type Request = {
-    /**
-     * The HTTP method used for this request
-     */
-    method: string;
-    /**
-     * The request URI of this request
-     */
-    requestUri: string;
-    /**
-     * The headers of this request
-     */
-    headers: Record<string, string>;
-    /**
-     * Entity key for created entities
-     */
-    key?: string;
-    /**
-     * Flag indicating if an entity was created
-     */
-    created?: boolean;
-    /**
-     * Deep path for nested entities
-     */
-    deepPath?: string;
-    /**
-     * Metadata for function imports
-     */
-    functionMetadata?: object;
-    /**
-     * Target for function imports
-     */
-    functionTarget?: string;
-    /**
-     * Flag for updating aggregated messages
-     */
-    updateAggregatedMessages?: boolean;
-  };
 }
 
 declare module "sap/ui/model/odata/ODataMetadata" {
@@ -64898,8 +64050,8 @@ declare module "sap/ui/model/odata/ODataMetaModel" {
     static getMetadata(): Metadata;
     /**
      * Gets the metadata context for the given function import and parameter name. The result can be used with
-     * {@link sap.ui.model.odata.ODataMetaModel#getODataValueLists} to request the metadata for the value lists
-     * for that function import parameter.
+     * {@link sap.ui.model.ODataMetaModel#getODataValueLists} to request the metadata for the value lists for
+     * that function import parameter.
      *
      * @since 1.129.0
      *
@@ -65138,7 +64290,7 @@ declare module "sap/ui/model/odata/ODataMetaModel" {
      *
      * @returns a Promise
      */
-    loaded(): Promise<void>;
+    loaded(): Promise<any>;
     /**
      * Refresh not supported by OData meta model!
      */
@@ -66134,7 +65286,7 @@ declare module "sap/ui/model/odata/ODataModel" {
     /**
      * Appends the change batch operations to the end of the batch stack. Only `PUTPOST` or `DELETE`
      * batch operations should be included in the specified array. The operations in the array will be included
-     * in a single change set. To embed change operations in different change sets call this method with the
+     * in a single changeset. To embed change operations in different change sets call this method with the
      * corresponding change operations again. If an illegal batch operation is added to the change set nothing
      * will be performed and false will be returned.
      *
@@ -67483,7 +66635,7 @@ declare module "sap/ui/model/odata/ODataUtils" {
        * the EDM type
        */
       sEdmType: string
-    ): (p1: any, p2: any) => int;
+    ): Function;
     /**
      * Adds an origin to the given service URL. If an origin is already present, it will only be replaced if
      * the parameters object contains the flag "force: true". In case the URL already contains URL parameters,
@@ -67610,9 +66762,8 @@ declare module "sap/ui/model/odata/type/Boolean" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Boolean`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Boolean`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `boolean`.
@@ -67696,7 +66847,7 @@ declare module "sap/ui/model/odata/type/Boolean" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Boolean";
+    getName(): string;
     /**
      * Parses the given value from the given type to a boolean.
      *
@@ -67733,9 +66884,8 @@ declare module "sap/ui/model/odata/type/Byte" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * This class represents the OData primitive type `Edm.Byte`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Byte`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -67806,7 +66956,7 @@ declare module "sap/ui/model/odata/type/Byte" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Byte";
+    getName(): string;
     /**
      * Returns the type's supported range as object with properties `minimum` and `maximum`.
      *
@@ -67814,11 +66964,7 @@ declare module "sap/ui/model/odata/type/Byte" {
      *
      * @returns the range
      */
-    getRange(): {
-      minimum: number;
-
-      maximum: number;
-    };
+    getRange(): object;
   }
 }
 
@@ -67971,7 +67117,7 @@ declare module "sap/ui/model/odata/type/Currency" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.Currency";
+    getName(): string;
     /**
      * Parses the given string value to an array containing amount and currency.
      * See:
@@ -68039,7 +67185,7 @@ declare module "sap/ui/model/odata/type/Date" {
     /**
      * Constructor for an OData primitive type `Edm.Date`.
      * See:
-     * 	https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/odata-csdl-xml-v4.01.html#_Toc38530338
+     * 	http://docs.oasis-open.org/odata/odata/v4.0/odata-v4.0-part3-csdl.html
      */
     constructor(
       /**
@@ -68129,7 +67275,7 @@ declare module "sap/ui/model/odata/type/Date" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Date";
+    getName(): string;
     /**
      * Parses the given value to a date.
      *
@@ -68266,7 +67412,7 @@ declare module "sap/ui/model/odata/type/DateTime" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.DateTime";
+    getName(): string;
   }
 }
 
@@ -68415,9 +67561,8 @@ declare module "sap/ui/model/odata/type/DateTimeOffset" {
   import ParseException from "sap/ui/model/ParseException";
 
   /**
-   * This class represents the OData primitive type `Edm.DateTimeOffset`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.DateTimeOffset`.
    *
    * In {@link sap.ui.model.odata.v2.ODataModel} this type is represented as a `Date` instance in local time.
    * In {@link sap.ui.model.odata.v4.ODataModel} this type is represented as a `string` like "1970-12-31T23:59:58Z".
@@ -68545,7 +67690,7 @@ declare module "sap/ui/model/odata/type/DateTimeOffset" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.DateTimeOffset";
+    getName(): string;
     /**
      * Parses the given value to a `Date` instance (OData V2) or a string like "1970-12-31T23:59:58Z" (OData
      * V4), depending on the model's OData version.
@@ -68679,7 +67824,7 @@ declare module "sap/ui/model/odata/type/DateTimeWithTimezone" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.DateTimeWithTimezone";
+    getName(): string;
     /**
      * Gets an array of indices that determine which parts of this type shall not propagate their model messages
      * to the attached control. Prerequisite is that the corresponding binding supports this feature, see {@link sap.ui.model.Binding#supportsIgnoreMessages}.
@@ -68756,9 +67901,8 @@ declare module "sap/ui/model/odata/type/Decimal" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Decimal`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Decimal`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `string`.
@@ -68897,7 +68041,7 @@ declare module "sap/ui/model/odata/type/Decimal" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Decimal";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to a decimal in `string` representation.
      *
@@ -68943,9 +68087,8 @@ declare module "sap/ui/model/odata/type/Double" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Double`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Double`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -69039,7 +68182,7 @@ declare module "sap/ui/model/odata/type/Double" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Double";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to an Edm.Double in `number` representation.
      *
@@ -69088,9 +68231,8 @@ declare module "sap/ui/model/odata/type/Guid" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Guid`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Guid`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `string`.
@@ -69172,7 +68314,7 @@ declare module "sap/ui/model/odata/type/Guid" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Guid";
+    getName(): string;
     /**
      * Parses the given value to a GUID.
      *
@@ -69214,10 +68356,8 @@ declare module "sap/ui/model/odata/type/Int" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This is an abstract base class for integer-based OData primitive types like `Edm.Int16` or `Edm.Int32`,
-   * see
-   * type definitions for OData V4.01 or
-   * type definitions for OData V2.
+   * This is an abstract base class for integer-based
+   * OData primitive types like `Edm.Int16` or `Edm.Int32`.
    *
    * @since 1.27.0
    */
@@ -69335,9 +68475,8 @@ declare module "sap/ui/model/odata/type/Int16" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * This class represents the OData primitive type `Edm.Int16`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Int16`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -69409,7 +68548,7 @@ declare module "sap/ui/model/odata/type/Int16" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Int16";
+    getName(): string;
     /**
      * Returns the type's supported range as object with properties `minimum` and `maximum`.
      *
@@ -69417,11 +68556,7 @@ declare module "sap/ui/model/odata/type/Int16" {
      *
      * @returns the range
      */
-    getRange(): {
-      minimum: number;
-
-      maximum: number;
-    };
+    getRange(): object;
   }
 }
 
@@ -69431,9 +68566,8 @@ declare module "sap/ui/model/odata/type/Int32" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * This class represents the OData primitive type `Edm.Int32`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Int32`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -69505,7 +68639,7 @@ declare module "sap/ui/model/odata/type/Int32" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Int32";
+    getName(): string;
     /**
      * Returns the type's supported range as object with properties `minimum` and `maximum`.
      *
@@ -69513,11 +68647,7 @@ declare module "sap/ui/model/odata/type/Int32" {
      *
      * @returns the range
      */
-    getRange(): {
-      minimum: number;
-
-      maximum: number;
-    };
+    getRange(): object;
   }
 }
 
@@ -69533,9 +68663,8 @@ declare module "sap/ui/model/odata/type/Int64" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Int64`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Int64`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `string`.
@@ -69637,7 +68766,7 @@ declare module "sap/ui/model/odata/type/Int64" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Int64";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to an Int64 in `string` representation.
      *
@@ -69677,8 +68806,8 @@ declare module "sap/ui/model/odata/type/ODataType" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * This class is an abstract base class for all OData primitive types (see {@link https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/odata-csdl-xml-v4.01.html#_Toc38530338 OData V4.01 Edm Types }
-   * and {@link https://www.odata.org/documentation/odata-version-2-0/overview#AbstractTypeSystem OData V2 Edm Types}).
+   * This class is an abstract base class for all OData primitive types (see {@link http://docs.oasis-open.org/odata/odata/v4.0/errata02/os/complete/part3-csdl/odata-v4.0-errata02-os-part3-csdl-complete.html#_The_edm:Documentation_Element OData V4 Edm Types }
+   * and {@link http://www.odata.org/documentation/odata-version-2-0/overview#AbstractTypeSystem OData V2 Edm Types}).
    * All subtypes implement the interface of {@link sap.ui.model.SimpleType}. That means they implement next
    * to the constructor:
    * 	 - {@link sap.ui.model.Type#getName getName}
@@ -69845,7 +68974,7 @@ declare module "sap/ui/model/odata/type/Raw" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.Raw";
+    getName(): string;
     /**
      * Method not supported
      * See:
@@ -69871,9 +69000,8 @@ declare module "sap/ui/model/odata/type/SByte" {
   import Metadata from "sap/ui/base/Metadata";
 
   /**
-   * This class represents the OData primitive type `Edm.SByte`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.SByte`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -69944,7 +69072,7 @@ declare module "sap/ui/model/odata/type/SByte" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.SByte";
+    getName(): string;
     /**
      * Returns the type's supported range as object with properties `minimum` and `maximum`.
      *
@@ -69952,11 +69080,7 @@ declare module "sap/ui/model/odata/type/SByte" {
      *
      * @returns the range
      */
-    getRange(): {
-      minimum: number;
-
-      maximum: number;
-    };
+    getRange(): object;
   }
 }
 
@@ -69972,9 +69096,8 @@ declare module "sap/ui/model/odata/type/Single" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.Single`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.Single`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `number`.
@@ -70067,7 +69190,7 @@ declare module "sap/ui/model/odata/type/Single" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Single";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to an Edm.Single in `number` representation.
      *
@@ -70116,7 +69239,7 @@ declare module "sap/ui/model/odata/type/Stream" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData V4 primitive type {@link https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/odata-csdl-xml-v4.01.html#_Toc38530338 `Edm.Stream`}.
+   * This class represents the OData V4 primitive type {@link http://docs.oasis-open.org/odata/odata/v4.0/errata02/os/complete/part3-csdl/odata-v4.0-errata02-os-part3-csdl-complete.html#_The_edm:Documentation_Element `Edm.Stream`}.
    * The values for stream properties do not appear in the entity payload. Instead, the values are read or
    * written through URLs.
    *
@@ -70204,7 +69327,7 @@ declare module "sap/ui/model/odata/type/Stream" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.Stream";
+    getName(): string;
     /**
      * Method not supported
      * See:
@@ -70236,9 +69359,8 @@ declare module "sap/ui/model/odata/type/String" {
   import ValidateException from "sap/ui/model/ValidateException";
 
   /**
-   * This class represents the OData primitive type `Edm.String`, see
-   * type definition for OData V4.01 or
-   * type definition for OData V2.
+   * This class represents the OData primitive type
+   * `Edm.String`.
    *
    * In both {@link sap.ui.model.odata.v2.ODataModel} and {@link sap.ui.model.odata.v4.ODataModel} this type
    * is represented as a `string`.
@@ -70349,7 +69471,7 @@ declare module "sap/ui/model/odata/type/String" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.String";
+    getName(): string;
     /**
      * Parses the given value which is expected to be of the given type to a string. If `isDigitSequence` constraint
      * of this type is set to `true` and the parsed string is a sequence of digits, then the parsed string is
@@ -70499,7 +69621,7 @@ declare module "sap/ui/model/odata/type/Time" {
        */
       oDate: Date | UI5Date | null
     ): {
-      __edmType: "Edm.Time";
+      __edmType: string;
 
       ms: int;
     } | null;
@@ -70509,7 +69631,7 @@ declare module "sap/ui/model/odata/type/Time" {
      *
      * @returns the type's name
      */
-    getName(): "sap.ui.model.odata.type.Time";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to a time object.
      *
@@ -70526,11 +69648,7 @@ declare module "sap/ui/model/odata/type/Time" {
        * See {@link sap.ui.model.odata.type} for more information.
        */
       sSourceType: string
-    ): {
-      __edmType: "Edm.Time";
-
-      ms: int;
-    };
+    ): object;
     /**
      * Validates whether the given value in model representation is valid and meets the defined constraints.
      */
@@ -70538,11 +69656,7 @@ declare module "sap/ui/model/odata/type/Time" {
       /**
        * the value to be validated
        */
-      oValue: {
-        __edmType: "Edm.Time";
-
-        ms: int;
-      }
+      oValue: object
     ): void;
   }
 }
@@ -70561,7 +69675,7 @@ declare module "sap/ui/model/odata/type/TimeOfDay" {
   import ParseException from "sap/ui/model/ParseException";
 
   /**
-   * This class represents the OData V4 primitive type {@link https://docs.oasis-open.org/odata/odata-csdl-xml/v4.01/odata-csdl-xml-v4.01.html#_Toc38530338 `Edm.TimeOfDay`}.
+   * This class represents the OData V4 primitive type {@link http://docs.oasis-open.org/odata/odata/v4.0/errata02/os/complete/part3-csdl/odata-v4.0-errata02-os-part3-csdl-complete.html#_The_edm:Documentation_Element `Edm.TimeOfDay`}.
    * In {@link sap.ui.model.odata.v4.ODataModel} this type is represented as a `string`.
    *
    * @since 1.37.0
@@ -70662,7 +69776,7 @@ declare module "sap/ui/model/odata/type/TimeOfDay" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.TimeOfDay";
+    getName(): string;
     /**
      * Parses the given value, which is expected to be of the given type, to a string with an OData V4 Edm.TimeOfDay
      * value.
@@ -70851,7 +69965,7 @@ declare module "sap/ui/model/odata/type/Unit" {
      *
      * @returns The type's name
      */
-    getName(): "sap.ui.model.odata.type.Unit";
+    getName(): string;
     /**
      * Parses the given string value to an array containing measure and unit.
      * See:
@@ -71054,8 +70168,8 @@ declare module "sap/ui/model/odata/v2/Context" {
          */
         groupId?: string;
         /**
-         * ID of the change set that this request should belong to. If not provided, the `changeSetId` defined for
-         * the type of the entity to be deleted is used.
+         * ID of the `ChangeSet` that this request should belong to. If not provided, the `changeSetId` defined
+         * for the type of the entity to be deleted is used.
          */
         changeSetId?: string;
         /**
@@ -71106,8 +70220,6 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
   import ODataMetadata from "sap/ui/model/odata/ODataMetadata";
 
   import Metadata from "sap/ui/base/Metadata";
-
-  import Event from "sap/ui/base/Event";
 
   /**
    * Annotation loader for OData V2 services
@@ -71207,16 +70319,7 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
        * containing a URL or an object of type {@link sap.ui.model.odata.v2.ODataAnnotations.Source}.
        */
       vSource: string | string[] | Source | Source[]
-    ): Promise<
-      Array<
-        | {
-            source: Source;
-
-            data: any;
-          }
-        | Error
-      >
-    >;
+    ): Promise<any>;
     /**
      * Attaches the given callback to the `allFailed` event.
      *
@@ -71659,7 +70762,7 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
      *
      * @returns A promise that resolves after the last added sources have been processed
      */
-    loaded(): Promise<void>;
+    loaded(): Promise<any>;
     /**
      * Set custom headers which are provided in a key/value map. These headers are used for all requests. The
      * "Accept-Language" header cannot be modified and is set using the core's language setting.
@@ -71691,8 +70794,8 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
    */
   export type failedParameters = {
     /**
-     * An array of Errors, see {@link sap.ui.model.odata.v2.ODataAnnotations#error} that occurred while loading
-     * a group of annotations
+     * An array of Errors, see {@link sap.ui.model.v2.ODataAnnotations#error} that occurred while loading a
+     * group of annotations
      */
     result: Error[];
   };
@@ -71702,7 +70805,7 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
    */
   export type loadedParameters = {
     /**
-     * An array of results and Errors (see {@link sap.ui.model.odata.v2.ODataAnnotations#success} and {@link sap.ui.model.odata.v2.ODataAnnotations#error})
+     * An array of results and Errors (see {@link sap.ui.model.v2.ODataAnnotations#success} and {@link sap.ui.model.v2.ODataAnnotations#error})
      * that occurred while loading a group of annotations
      */
     result: Source[] | Error[] | any;
@@ -71744,58 +70847,6 @@ declare module "sap/ui/model/odata/v2/ODataAnnotations" {
      */
     result: Source;
   };
-
-  /**
-   * Parameters of the ODataAnnotations#error event.
-   */
-  export interface ODataAnnotations$ErrorEventParameters {}
-
-  /**
-   * Event object of the ODataAnnotations#error event.
-   */
-  export type ODataAnnotations$ErrorEvent = Event<
-    ODataAnnotations$ErrorEventParameters,
-    ODataAnnotations
-  >;
-
-  /**
-   * Parameters of the ODataAnnotations#failed event.
-   */
-  export interface ODataAnnotations$FailedEventParameters {}
-
-  /**
-   * Event object of the ODataAnnotations#failed event.
-   */
-  export type ODataAnnotations$FailedEvent = Event<
-    ODataAnnotations$FailedEventParameters,
-    ODataAnnotations
-  >;
-
-  /**
-   * Parameters of the ODataAnnotations#loaded event.
-   */
-  export interface ODataAnnotations$LoadedEventParameters {}
-
-  /**
-   * Event object of the ODataAnnotations#loaded event.
-   */
-  export type ODataAnnotations$LoadedEvent = Event<
-    ODataAnnotations$LoadedEventParameters,
-    ODataAnnotations
-  >;
-
-  /**
-   * Parameters of the ODataAnnotations#success event.
-   */
-  export interface ODataAnnotations$SuccessEventParameters {}
-
-  /**
-   * Event object of the ODataAnnotations#success event.
-   */
-  export type ODataAnnotations$SuccessEvent = Event<
-    ODataAnnotations$SuccessEventParameters,
-    ODataAnnotations
-  >;
 }
 
 declare module "sap/ui/model/odata/v2/ODataContextBinding" {
@@ -72132,7 +71183,7 @@ declare module "sap/ui/model/odata/v2/ODataListBinding" {
        */
       mParameters?: {
         /**
-         * The ID of the change set that this request should belong to
+         * The ID of the `ChangeSet` that this request should belong to
          */
         changeSetId?: string;
         /**
@@ -72407,9 +71458,9 @@ declare module "sap/ui/model/odata/v2/ODataTreeBinding" {
 
   import FilterType from "sap/ui/model/FilterType";
 
-  import Context from "sap/ui/model/Context";
-
   import Metadata from "sap/ui/base/Metadata";
+
+  import Context from "sap/ui/model/Context";
 
   import Context1 from "sap/ui/model/odata/v2/Context";
 
@@ -72479,7 +71530,7 @@ declare module "sap/ui/model/odata/v2/ODataTreeBinding" {
        * If set to true, no change event will be fired
        */
       bSuppressChange: boolean
-    ): Promise<void>;
+    ): Promise<any>;
     /**
      * Applies the given filters to the ODataTreeBinding.
      *
@@ -72529,7 +71580,7 @@ declare module "sap/ui/model/odata/v2/ODataTreeBinding" {
       /**
        * the context element of the node
        */
-      oContext: Context
+      oContext: Object
     ): int;
     /**
      * Get a download URL with the specified format considering the sort/filter/custom parameters.
@@ -73371,9 +72422,6 @@ declare module "sap/ui/model/odata/v4/Context" {
      * is supported. As a precondition, the context must not be both {@link #setKeepAlive kept alive} and hidden
      * (for example due to a filter), and the group ID must not have {@link sap.ui.model.odata.v4.SubmitMode.API}.
      * Such a deletion is not a pending change.
-     *
-     * When using data aggregation without `groupLevels`, single entities can be deleted (@experimental as of
-     * version 1.144.0, see {@link #isAggregated}). The same restrictions as for a recursive hierarchy apply.
      * See:
      * 	#hasPendingChanges
      * 	#resetChanges
@@ -73415,15 +72463,12 @@ declare module "sap/ui/model/odata/v4/Context" {
       bDoNotRequestCount?: boolean
     ): Promise<void>;
     /**
-     * Note: You may want to call {@link #delete} instead in order to delete the OData entity on the server
-     * side.
-     *
      * Destroys this context, that is, it removes this context from all dependent bindings and drops references
      * to {@link #getBinding binding} and {@link #getModel model}, so that the context cannot be used anymore;
      * it keeps path and index for debugging purposes. A destroyed context can be recognized by calling {@link #getBinding},
      * which returns `undefined`.
      *
-     * **BEWARE: Do not call this function!** The lifetime of an OData V4 context is completely controlled by
+     * **BEWARE:** Do not call this function! The lifetime of an OData V4 context is completely controlled by
      * its binding.
      * See:
      * 	sap.ui.base.Object#destroy
@@ -73586,20 +72631,6 @@ declare module "sap/ui/model/odata/v4/Context" {
      */
     hasPendingChanges(): boolean;
     /**
-     * Indicates whether this context represents aggregated data rather than a single entity instance. This
-     * method returns `true` only in case of data aggregation (but not for a recursive hierarchy) and not for
-     * non-expandable nodes (so-called leaves; see {@link #isExpanded}) if all of the entity type's key properties
-     * are available as groups. For a list binding's {@link sap.ui.model.odata.v4.ODataListBinding#getHeaderContext header context},
-     * the returned value matches that of every leaf.
-     * See:
-     * 	sap.ui.model.odata.v4.ODataListBinding#setAggregation
-     *
-     * @since 1.144.0
-     *
-     * @returns Whether this context represents aggregated data
-     */
-    isAggregated(): boolean;
-    /**
      * Tells whether this node is an ancestor of (or the same as) the given node (in case of a recursive hierarchy,
      * see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}).
      *
@@ -73669,23 +72700,10 @@ declare module "sap/ui/model/odata/v4/Context" {
      */
     isKeepAlive(): boolean;
     /**
-     * Tells whether this context is outdated:
-     * 	`undefined`: The outdated state has not been determined yet `true`: The context is outdated `false`:
-     * The context is up to date
-     *
-     * The outdated state can also be accessed via the instance annotation "@$ui5.context.isOutdated".
-     *
-     * @experimental As of version 1.147.
-     *
-     * @returns Whether this context is outdated, or `undefined` if the outdated state has not been determined
-     * yet
-     */
-    isOutdated(): boolean | undefined;
-    /**
      * Tells whether this context is currently selected, but not {@link #delete deleted} on the client. Selection
-     * was experimental as of version 1.111.0. Since 1.122.0, the selection state can also be accessed via the
-     * instance annotation "@$ui5.context.isSelected" at the entity. Note that the annotation does not take
-     * the deletion state into account.
+     * was experimental as of version 1.111.0. Since 1.122.0, the selection state can also be accessed via instance
+     * annotation "@$ui5.context.isSelected" at the entity. Note that the annotation does not take the deletion
+     * state into account.
      * See:
      * 	#setSelected
      *
@@ -73769,10 +72787,6 @@ declare module "sap/ui/model/odata/v4/Context" {
     /**
      * Refreshes the single entity represented by this context. Use {@link #requestRefresh} if you want to wait
      * for the refresh.
-     *
-     * When using data aggregation without `groupLevels` and without `"grandTotal like 1.84"` (see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}),
-     * single entities (see {@link #isAggregated}) can be refreshed and the grand total is updated accordingly
-     * (@experimental as of version 1.145.0).
      *
      * @since 1.53.0
      */
@@ -73907,7 +72921,7 @@ declare module "sap/ui/model/odata/v4/Context" {
        */
       sGroupId?: string,
       /**
-       * Allows to remove the context, see {@link #refresh} for details
+       * Allows to remove the context
        */
       bAllowRemoval?: boolean
     ): Promise<void>;
@@ -73943,12 +72957,6 @@ declare module "sap/ui/model/odata/v4/Context" {
      * 	 'dataRequested', can instead be done before calling {@link #requestSideEffects}.  'dataReceived',
      * can instead be done once the `oPromise` returned by {@link #requestSideEffects} fulfills or rejects (using
      * `oPromise.then(function () {...}, function () {...})`).
-     *
-     * Since 1.109.0, this context can also represent a node in a recursive hierarchy (see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}).
-     *
-     * When using data aggregation but no recursive hierarchy, and without `groupLevels` or `"grandTotal like
-     * 1.84"` (see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}), this context can also represent
-     * a single entity (see {@link #isAggregated}, @experimental as of version 1.146.0).
      * See:
      * 	sap.ui.model.odata.v4.ODataContextBinding#getBoundContext
      * 	sap.ui.model.odata.v4.ODataContextBinding#invoke
@@ -73957,15 +72965,13 @@ declare module "sap/ui/model/odata/v4/Context" {
      *
      * @since 1.61.0
      *
-     * @returns A promise which is resolved without a defined result, or rejected with an error if the side
-     * effects fail to load. Use it to set fields affected by side effects to read-only before {@link #requestSideEffects }
+     * @returns A promise which is resolved without a defined result, or rejected with an error if loading of
+     * side effects fails. Use it to set fields affected by side effects to read-only before {@link #requestSideEffects }
      * and make them editable again when the promise resolves; in the error handler, you can repeat the loading
      * of side effects.
-     *  The promise is rejected if
-     * 	 the call attempts to refresh an entire list binding (via header context or an absolute path) while
-     * the deletion of a row context (see {@link #delete}) is pending with a different group ID,  this is
-     * the row context of a list binding with data aggregation which has `groupLevels` or `"grandTotal like
-     * 1.84"`, or  this context does not represent a single entity
+     *  The promise is rejected if the call wants to refresh a whole list binding (via header context or an
+     * absolute path), but the deletion of a row context (see {@link #delete}) is pending with a different group
+     * ID.
      */
     requestSideEffects(
       /**
@@ -73980,11 +72986,8 @@ declare module "sap/ui/model/odata/v4/Context" {
        *
        * Since 1.82.0, absolute paths are supported. Absolute paths must start with the entity container (example
        * "/com.sap.gateway.default.iwbep.tea_busi.v0001.Container/TEAMS") of the service. All (navigation) properties
-       * in the complete model matching such an absolute path are updated. Since 1.146.0, {@link sap.ui.model.odata.v4.ODataModel#requestSideEffects }
-       * can be used as well.
-       *
-       * Since 1.85.0, "14.3.11 Expression edm:String" is accepted as well. Since 1.145.0, you can use `null`
-       * values (and `{$Null : null}`) as synonyms for empty navigation property paths.
+       * in the complete model matching such an absolute path are updated. Since 1.85.0, "14.3.11 Expression edm:String"
+       * is accepted as well.
        *
        * Since 1.108.8, a property path matching the "com.sap.vocabularies.Common.v1.Messages" annotation of a
        * list binding's entity type is treated specially for a row context of a list binding: It is loaded even
@@ -73995,8 +72998,8 @@ declare module "sap/ui/model/odata/v4/Context" {
         NavigationPropertyPathExpression | PropertyPathExpression | string
       >,
       /**
-       * The group ID to be used (since 1.69.0). If not specified, the {@link #getUpdateGroupId update group ID }
-       * for the context's binding is used. If a different group ID is specified, make sure that {@link #requestSideEffects }
+       * The group ID to be used (since 1.69.0); if not specified, the update group ID for the context's binding
+       * is used, see {@link #getUpdateGroupId}. If a different group ID is specified, make sure that {@link #requestSideEffects }
        * is called after the corresponding updates have been successfully processed by the server and that there
        * are no pending changes for the affected properties.
        */
@@ -74029,14 +73032,6 @@ declare module "sap/ui/model/odata/v4/Context" {
      * the context if it is no longer needed.
      *
      * Note: This is only supported if the model uses the `autoExpandSelect` parameter.
-     *
-     * Note: This can be used for single entities in a data aggregation scenario (@experimental as of version
-     * 1.144.0), see {@link #isAggregated}. Such a kept-alive context
-     * 	 can be used as a binding context,  can be used for updating data (see {@link #setProperty}),
-     * can be refreshed (see {@link #refresh} and {@link #requestRefresh}),  is refreshed when its list
-     * binding's {@link sap.ui.model.odata.v4.ODataListBinding#refresh}) is called, and  is refreshed when
-     * {@link #requestSideEffects}) is called on its list binding's header context.  Other APIs are not
-     * supported.
      * See:
      * 	#isKeepAlive
      *
@@ -74050,9 +73045,9 @@ declare module "sap/ui/model/odata/v4/Context" {
       /**
        * Callback function that is called once for a kept-alive context without any argument just before the context
        * is destroyed; see {@link #destroy}. If a context has been replaced in a list binding (see {@link #replaceWith }
-       * and {@link sap.ui.model.odata.v4.ODataContextBinding#invoke}), the callback will later also be called
-       * just before the replacing context is destroyed, but with that context as the only argument. Supported
-       * since 1.84.0
+       * and {@link sap.ui.odata.v4.ODataContextBinding#invoke}), the callback will later also be called just
+       * before the replacing context is destroyed, but with that context as the only argument. Supported since
+       * 1.84.0
        */
       fnOnBeforeDestroy?: (p1: Context | undefined) => void,
       /**
@@ -74583,7 +73578,6 @@ declare module "sap/ui/model/odata/v4/ODataContextBinding" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     isInitial(): boolean;
     /**
@@ -75125,9 +74119,6 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
      * is set to `undefined`.  The created context always knows its {@link sap.ui.model.odata.v4.Context#getPath path},
      * which can be used for {@link #getKeepAliveContext}.
      *
-     * When using data aggregation without `groupLevels` and without `"grandTotal like 1.84"` (see {@link #setAggregation}),
-     * single entities can be created (@experimental as of version 1.146.0, see {@link sap.ui.model.odata.v4.Context#isAggregated}).
-     *
      * @since 1.43.0
      *
      * @returns The context object for the created entity; its method {@link sap.ui.model.odata.v4.Context#created }
@@ -75332,8 +74323,7 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
        */
       vFilters?: Filter | Filter[],
       /**
-       * The filter type to be used. Since 1.146.0, you may use {@link sap.ui.model.FilterType.ApplicationBound }
-       * to replace bound application filters.
+       * The filter type to be used
        */
       sFilterType?: FilterType | keyof typeof FilterType
     ): this;
@@ -75415,7 +74405,7 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
      *
      * If known, the value represents the sum of the element count of the collection on the server and the number
      * of {@link sap.ui.model.odata.v4.Context#isInactive active} {@link sap.ui.model.odata.v4.Context#isTransient transient }
-     * entities created on the client, minus the {@link #sap.ui.model.odata.v4.Context#delete deleted} entities.
+     * entities created on the client, minus the {@link #sap.ui.model.data.v4.Context#delete deleted} entities.
      * Otherwise, it is `undefined`. The value is a number of type `Edm.Int64`. Since 1.91.0, in case of data
      * aggregation with group levels, the count is the leaf count on the server; it is only determined if the
      * `$count` system query option is given. Since 1.110.0, in case of a recursive hierarchy, the count is
@@ -75460,13 +74450,12 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
      * 	sap.ui.model.ListBinding#getDistinctValues
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
-    getDistinctValues(): any[];
+    getDistinctValues(_sPath?: string): any[];
     /**
      * Returns a URL by which the complete content of the list can be downloaded in JSON format. The request
      * delivers all entities considering the binding's query options (such as filters or sorters). Returns `null`
-     * if the binding's filter is {@link sap.ui.model.Filter.NONE}. The returned URL does not specify `$skip`
+     * if the binding's filter is {@link sap.ui.filter.Filter.NONE}. The returned URL does not specify `$skip`
      * and `$top` and leaves it up to the server how many rows it delivers. Many servers tend to choose a small
      * limit without `$skip` and `$top`, so it might be wise to add an appropriate value for `$top` at least.
      *
@@ -75494,11 +74483,9 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
      */
     getGroupId(): string;
     /**
-     * Returns the header context which allows binding to `$count`, `@$ui5.context.isOutdated`, or `@$ui5.context.isSelected`.
+     * Returns the header context which allows binding to `$count` or `@$ui5.context.isSelected`.
      * See:
      * 	#getCount
-     * 	sap.ui.model.odata.v4.Context#isOutdated
-     * 	sap.ui.model.odata.v4.Context#isSelected
      *
      * @since 1.45.0
      *
@@ -75647,7 +74634,6 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     isInitial(): boolean;
     /**
@@ -75728,7 +74714,7 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
     /**
      * Resolves with a URL by which the complete content of the list can be downloaded in JSON format. The request
      * delivers all entities considering the binding's query options (such as filters or sorters). Resolves
-     * with `null` if the binding's filter is {@link sap.ui.model.Filter.NONE}.
+     * with `null` if the binding's filter is {@link sap.ui.filter.Filter.NONE}.
      *
      * The returned URL does not specify `$skip` and `$top` and leaves it up to the server how many rows it
      * delivers. Many servers tend to choose a small limit without `$skip` and `$top`, so it might be wise to
@@ -75843,10 +74829,10 @@ declare module "sap/ui/model/odata/v4/ODataListBinding" {
          */
         aggregate?: object;
         /**
-         * Whether created nodes are shown in place at the position specified by the service (since 1.130.0), supported
-         * only if a `hierarchyQualifier` is given; only the value `true` is allowed. Otherwise, created nodes are
-         * displayed out of place as the first children of their parent or as the first roots, but not in their
-         * usual position as defined by the service and the current sort order.
+         * Whether created nodes are shown in place at the position specified by the service (since 1.130.0); only
+         * the value `true` is allowed. Otherwise, created nodes are displayed out of place as the first children
+         * of their parent or as the first roots, but not in their usual position as defined by the service and
+         * the current sort order.
          */
         createInPlace?: boolean;
         /**
@@ -76452,9 +75438,18 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      * 	sap.ui.model.Model#bindTree
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
-    bindTree(): TreeBinding;
+    bindTree(
+      _sPath: string,
+
+      _oContext?: Context,
+
+      _aFilters?: Filter[],
+
+      _mParameters?: object,
+
+      _aSorters?: Sorter[]
+    ): TreeBinding;
     /**
      * Returns a snapshot of each $metadata or annotation file loaded so far, combined into a single "JSON"
      * object according to the streamlined OData V4 Metadata JSON Format.
@@ -76554,7 +75549,6 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     getOriginalProperty(): void;
     /**
@@ -76622,7 +75616,6 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      * 	sap.ui.model.Model#refresh
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     refresh(): void;
     /**
@@ -76667,7 +75660,7 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
 
         Text: string;
 
-        UnitSpecificScale: number;
+        UnitSpecificScale: string;
       }
     > | null>;
     /**
@@ -76812,9 +75805,9 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      * of type "Edm.Int64". Otherwise, it is invalid.
      *
      * A segment which represents an OData simple identifier (or the special names "$ReturnType", since 1.71.0,
-     * or "$Parameter", since 1.73.0) needs special preparations. The same applies to the empty segment (typically
-     * after a trailing slash).   If the current object has a "$Action", "$Function" or "$Type" property,
-     * it is used for scope lookup first. This way, "/EMPLOYEES/ENTRYDATE" addresses the same object as "/EMPLOYEES/$Type/ENTRYDATE",
+     * or "$Parameter", since 1.73.0) needs special preparations. The same applies to the empty segment after
+     * a trailing slash.   If the current object has a "$Action", "$Function" or "$Type" property, it
+     * is used for scope lookup first. This way, "/EMPLOYEES/ENTRYDATE" addresses the same object as "/EMPLOYEES/$Type/ENTRYDATE",
      * namely the "ENTRYDATE" child of the entity type corresponding to the "EMPLOYEES" child of the entity
      * container. The other cases jump from an operation import to the corresponding operation overloads.
      * Else if the segment is the first one within its path, the last schema child addressed via scope lookup
@@ -76835,8 +75828,6 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      *
      * Operation overloads are then filtered by binding parameter; multiple overloads after filtering are invalid
      * except if addressing all overloads via the segment "@$ui5.overload", for example "/acme.NewAction/@$ui5.overload".
-     * Since 1.144.0, multiple overloads for an unbound function are tolerated when addressing the return type
-     * (which is the same for all of them).
      *
      * Once a single overload has been determined, its parameters can be immediately addressed, for example
      * "/TEAMS/acme.NewAction/Team_ID", or the special name "$Parameter" can be used (since 1.73.0), for example
@@ -76971,7 +75962,7 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
 
         Text: string;
 
-        UnitSpecificScale: number;
+        UnitSpecificScale: string;
       }
     > | null>;
     /**
@@ -77047,7 +76038,6 @@ declare module "sap/ui/model/odata/v4/ODataMetaModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     setLegacySyntax(): void;
     /**
@@ -77106,7 +76096,7 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
    *
    * Every resource path (relative to the service root URL, no query options) according to "4 Resource Path" in specification "OData Version 4.01. Part 2: URL Conventions" is a valid data
    * binding path within this model if a leading slash is added; for example "/" + "SalesOrderList('A%2FB%26C')"
-   * to access an entity instance with key "A/B&C". Note that appropriate URL encoding is necessary, see the
+   * to access an entity instance with key "A/B&C". Note that appropriate URI encoding is necessary, see the
    * example of {@link sap.ui.model.odata.v4.ODataUtils.formatLiteral}. "4.5.1 Addressing Actions" needs an
    * operation binding, see {@link sap.ui.model.odata.v4.ODataContextBinding}.
    *
@@ -77188,8 +76178,7 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
          */
         metadataUrlParams?: object;
         /**
-         * The version of the OData service. Supported values are "2.0", "4.0", and "4.01". **Note:** "2.0" is deprecated
-         * since 1.143.0. We recommend migrating your service to OData V4.
+         * The version of the OData service. Supported values are "2.0", "4.0", and "4.01".
          */
         odataVersion?: string;
         /**
@@ -77535,9 +76524,9 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
          * An array of navigation property names which are omitted from the main list request (since 1.137.0). Instead,
          * each of them is loaded in a separate request. This results in the main list becoming available faster,
          * while the separate properties are merged as soon as the data is received. Note that the separate properties
-         * must be single valued. If they are not part of the '$expand' system query option, either automatically
-         * via the "autoExpandSelect" model parameter (see {@link #constructor}) or manually, they are ignored.
-         * The `$$separate` parameter must not be combined with `$$aggregation`.
+         * must be single valued and part of the '$expand' system query option, either automatically via the "autoExpandSelect"
+         * model parameter (see {@link #constructor}) or manually. The `$$separate` parameter must not be combined
+         * with `$$aggregation`.
          */
         $$separate?: string[];
         /**
@@ -77672,9 +76661,18 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * 	sap.ui.model.Model#bindTree
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
-    bindTree(): TreeBinding;
+    bindTree(
+      _sPath: string,
+
+      _oContext?: Context1,
+
+      _aFilters?: Filter[],
+
+      _mParameters?: object,
+
+      _aSorters?: Sorter[]
+    ): TreeBinding;
     /**
      * Changes the HTTP headers used for data and metadata requests sent by this model.
      *
@@ -77791,7 +76789,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     destroyBindingContext(): void;
     /**
@@ -77938,7 +76935,7 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      *
      * @since 1.107.0
      *
-     * @returns The proper URL-encoded key predicate, for example "(Sector='A%2FB%26C',ID='42')" or "('42')",
+     * @returns The proper URI-encoded key predicate, for example "(Sector='A%2FB%26C',ID='42')" or "('42')",
      * or `undefined` if at least one key property is undefined.
      */
     getKeyPredicate(
@@ -77981,7 +76978,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     getObject(): void;
     /**
@@ -77996,7 +76992,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     getOriginalProperty(): void;
     /**
@@ -78005,7 +77000,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * 	sap.ui.model.Model#getProperty
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     getProperty(): void;
     /**
@@ -78100,7 +77094,7 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      *
      * @since 1.107.0
      *
-     * @returns A promise that gets resolved with the proper URL-encoded key predicate, for example "(Sector='A%2FB%26C',ID='42')"
+     * @returns A promise that gets resolved with the proper URI-encoded key predicate, for example "(Sector='A%2FB%26C',ID='42')"
      * or "('42')", or `undefined` if at least one key property is undefined. It gets rejected if the metadata
      * cannot be fetched, or in case the entity has no key properties according to the metadata.
      */
@@ -78114,25 +77108,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
        */
       oEntity: object
     ): Promise<string | undefined>;
-    /**
-     * Loads side effects for the given absolute paths on all affected bindings. For more information about
-     * side effects in general, see {@link sap.ui.model.odata.v4.Context#requestSideEffects}.
-     *
-     * @since 1.146.0
-     *
-     * @returns A promise which is resolved without a defined result, or rejected with an error if the side
-     * effects fail to load.
-     */
-    requestSideEffects(
-      /**
-       * The absolute paths for which to request side effects, for example "/SalesOrderList/SO_2_SOITEM/Note".
-       */
-      aAbsolutePaths: string[],
-      /**
-       * The group ID to be used. If not specified, the {@link #getUpdateGroupId update group ID} is used.
-       */
-      sGroupId?: string
-    ): Promise<void>;
     /**
      * Resets all property changes, created entities, and entity deletions associated with the given group ID
      * which have not been successfully submitted via {@link #submitBatch}. Resets also invalid user input for
@@ -78178,7 +77153,6 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     setLegacySyntax(): void;
     /**
@@ -78198,7 +77172,7 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
       /**
        * A "Retry-After" handler
        */
-      fnRetryAfter: (p1: Error) => Promise<void>
+      fnRetryAfter: (p1: Error) => Promise<undefined>
     ): void;
     /**
      * Submits the requests associated with the given group ID in one batch request. Requests from subsequent
@@ -78280,16 +77254,12 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
 
   /**
    * Parameters of the ODataModel#parseError event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export interface ODataModel$ParseErrorEventParameters
     extends Model$ParseErrorEventParameters {}
 
   /**
    * Event object of the ODataModel#parseError event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export type ODataModel$ParseErrorEvent = Event<
     ODataModel$ParseErrorEventParameters,
@@ -78323,16 +77293,12 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
 
   /**
    * Parameters of the ODataModel#requestCompleted event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export interface ODataModel$RequestCompletedEventParameters
     extends Model$RequestCompletedEventParameters {}
 
   /**
    * Event object of the ODataModel#requestCompleted event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export type ODataModel$RequestCompletedEvent = Event<
     ODataModel$RequestCompletedEventParameters,
@@ -78341,16 +77307,12 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
 
   /**
    * Parameters of the ODataModel#requestFailed event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export interface ODataModel$RequestFailedEventParameters
     extends Model$RequestFailedEventParameters {}
 
   /**
    * Event object of the ODataModel#requestFailed event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export type ODataModel$RequestFailedEvent = Event<
     ODataModel$RequestFailedEventParameters,
@@ -78359,16 +77321,12 @@ declare module "sap/ui/model/odata/v4/ODataModel" {
 
   /**
    * Parameters of the ODataModel#requestSent event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export interface ODataModel$RequestSentEventParameters
     extends Model$RequestSentEventParameters {}
 
   /**
    * Event object of the ODataModel#requestSent event.
-   *
-   * @deprecated As of version 1.37.0. this event is not supported
    */
   export type ODataModel$RequestSentEvent = Event<
     ODataModel$RequestSentEventParameters,
@@ -78570,7 +77528,6 @@ declare module "sap/ui/model/odata/v4/ODataPropertyBinding" {
      * Method not supported
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     isInitial(): boolean;
     /**
@@ -78673,7 +77630,6 @@ declare module "sap/ui/model/odata/v4/ODataPropertyBinding" {
      * 	sap.ui.model.Binding#resume
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     resume(): void;
     /**
@@ -78738,7 +77694,6 @@ declare module "sap/ui/model/odata/v4/ODataPropertyBinding" {
      * 	sap.ui.model.Binding#suspend
      *
      * @since 1.37.0
-     * @deprecated As of version 1.37.0. calling this method is not supported
      */
     suspend(): void;
     /**
@@ -79981,11 +78936,6 @@ declare module "sap/ui/model/Sorter" {
              */
             group?: boolean | Function;
             /**
-             * An array of paths that are required for grouping. Supported since 1.147.0; consult the documentation
-             * of the specific model implementation whether it evaluates these paths.
-             */
-            groupPaths?: string[];
-            /**
              * The binding path for this sorter
              */
             path?: string;
@@ -80094,14 +79044,6 @@ declare module "sap/ui/model/Sorter" {
      * @returns The group function
      */
     getGroupFunction(): Function;
-    /**
-     * Returns the group paths.
-     *
-     * @since 1.147.0
-     *
-     * @returns The array of group paths or `undefined` if this sorter has no group paths.
-     */
-    getGroupPaths(): string[] | undefined;
     /**
      * Returns the binding path for this sorter; see the path parameter of {@link sap.ui.model.Sorter#constructor}.
      *
@@ -80306,26 +79248,6 @@ declare module "sap/ui/model/TreeBinding" {
       oListener?: object
     ): void;
     /**
-     * Computes the binding's application filters by replacing application filters of the given type with the
-     * given new filters. Subclasses call this method from their filter method implementation.
-     *
-     * @since 1.146.0
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns The new application filters
-     */
-    computeApplicationFilters(
-      /**
-       * The new filters for the given filter type
-       */
-      vFilter?: Filter[] | Filter,
-      /**
-       * The type of the application filters to replace
-       */
-      sFilterType?: /* was: sap.ui.model.FilterType.Application */
-      any | /* was: sap.ui.model.FilterType.ApplicationBound */ any
-    ): Filter[] | Filter | undefined;
-    /**
      * Detaches event handler `fnFunction` from the {@link #event:_filter _filter} event of this `sap.ui.model.TreeBinding`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -80354,9 +79276,7 @@ declare module "sap/ui/model/TreeBinding" {
        */
       aFilters?: Filter[] | Filter,
       /**
-       * The type of filter to replace. If no type is specified, the behavior depends on the model implementation.
-       * Since 1.146.0, you can use `sap.ui.model.FilterType.ApplicationBound` to set bound application filters
-       * if the model implementation supports it.
+       * The type of the filter to replace; if no type is given, the behavior depends on the model implementation
        */
       sFilterType?: FilterType | keyof typeof FilterType
     ): void;
@@ -80461,24 +79381,12 @@ declare module "sap/ui/model/TreeBindingUtils" {
       /**
        * the sections into which oNewSection will be merged
        */
-      aSections: Array<{
-        startIndex: number;
-
-        length: number;
-      }>,
+      aSections: object[],
       /**
        * the section which should be merged into aNewSections
        */
-      oNewSection: {
-        startIndex: number;
-
-        length: number;
-      }
-    ): Array<{
-      startIndex: number;
-
-      length: number;
-    }>;
+      oNewSection: object
+    ): object[];
   }
   const TreeBindingUtils: TreeBindingUtils;
   export default TreeBindingUtils;
@@ -81885,8 +80793,6 @@ declare module "sap/ui/model/xml/XMLModel" {
 
   import Metadata from "sap/ui/base/Metadata";
 
-  import Context from "sap/ui/model/Context";
-
   /**
    * Model implementation for the XML format.
    *
@@ -81938,12 +80844,7 @@ declare module "sap/ui/model/xml/XMLModel" {
      * Returns the object for the given path and context.
      *
      *
-     * @returns The object at the specified path:
-     * 	 - An XML DOM Element node object when the path resolves to an element.
-     * 	 - A string value when the path points to an attribute (using the @attribute syntax) or text content.
-     *
-     * 	 - `null` when the document has no root element or the path cannot be resolved.
-     * 	 - `undefined` when the path resolution returns an empty result.
+     * @returns The object
      */
     getObject(
       /**
@@ -81953,8 +80854,8 @@ declare module "sap/ui/model/xml/XMLModel" {
       /**
        * The context which will be used to retrieve the object
        */
-      oContext?: Context
-    ): Element | string | null | undefined;
+      oContext?: object
+    ): object;
     /**
      * Returns the value for the property with the given `sPropertyName`.
      *
@@ -81969,7 +80870,7 @@ declare module "sap/ui/model/xml/XMLModel" {
       /**
        * The context which will be used to retrieve the property
        */
-      oContext?: Context
+      oContext?: object
     ): string;
     /**
      * Serializes the current XML data of the model into a string.
@@ -82010,7 +80911,7 @@ declare module "sap/ui/model/xml/XMLModel" {
       /**
        * An object of additional header key/value pairs to send along with the request
        */
-      mHeaders?: Record<string, string>
+      mHeaders?: object
     ): void;
     /**
      * Sets the provided XML encoded data object to the model
@@ -82053,7 +80954,7 @@ declare module "sap/ui/model/xml/XMLModel" {
       /**
        * The context which will be used to set the property
        */
-      oContext?: Context,
+      oContext?: object,
       /**
        * Whether to update other bindings dependent on this property asynchronously
        */
@@ -82223,25 +81124,6 @@ declare module "sap/ui/test/actions/Action" {
      */
     static getMetadata(): ManagedObjectMetadata;
     /**
-     * Finds the most suitable jQuery element to execute an action on. A control may have many elements in its
-     * DOM representation. The most suitable one is chosen by priority:
-     * 	 - If the user provided an idSuffix, return the element that matches it, or null
-     * 	 - If there is a control adapter for the action - return the element that matches it. See `controlAdapters`
-     *     at {@link sap.ui.test.Press} for an example
-     * 	 - If there is no control adapter, or it matches no elements, return the focusDomRef of the control.
-     *     Note that some controls may not have a focusDomRef.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns the jQuery element which is most suitable for the action
-     */
-    $(
-      /**
-       * the control to execute an action on
-       */
-      oControl: object
-    ): jQuery;
-    /**
      * Checks if the matcher is matching - will get an instance of sap.ui.core.Control as parameter Should be
      * overwritten by subclasses
      *
@@ -82267,14 +81149,6 @@ declare module "sap/ui/test/actions/Action" {
      * @returns Value of property `idSuffix`
      */
     getIdSuffix(): string;
-    /**
-     * Returns the QUnitUtils
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns QUnit utils of the current window or the OPA frame
-     */
-    getUtils(): /* was: sap.ui.test.qunit.QUnitUtils */ any;
     /**
      * Sets a new value for property {@link #getIdSuffix idSuffix}.
      *
@@ -82733,12 +81607,8 @@ declare module "sap/ui/test/actions/EnterText" {
     /**
      * Gets current value of property {@link #getKeepFocus keepFocus}.
      *
-     * If it is set to `true`, the input will remain focused after text is entered. Use this for inputs with
-     * a suggestion list that you want to keep open.
-     *
      * Default value is `false`.
      *
-     * @since 1.67
      *
      * @returns Value of property `keepFocus`
      */
@@ -82746,13 +81616,8 @@ declare module "sap/ui/test/actions/EnterText" {
     /**
      * Gets current value of property {@link #getPressEnterKey pressEnterKey}.
      *
-     * If it is set to `true`, an ENTER key will be entered after the text. Use this for inputs that shouldn't
-     * lose the focus after a text is entered. (e.g. inputs in a sap.m.Popover shouldn't be focused out, as
-     * this will make the popover close in FF and IE11)
-     *
      * Default value is `false`.
      *
-     * @since 1.76
      *
      * @returns Value of property `pressEnterKey`
      */
@@ -82792,14 +81657,10 @@ declare module "sap/ui/test/actions/EnterText" {
     /**
      * Sets a new value for property {@link #getKeepFocus keepFocus}.
      *
-     * If it is set to `true`, the input will remain focused after text is entered. Use this for inputs with
-     * a suggestion list that you want to keep open.
-     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `false`.
      *
-     * @since 1.67
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -82812,15 +81673,10 @@ declare module "sap/ui/test/actions/EnterText" {
     /**
      * Sets a new value for property {@link #getPressEnterKey pressEnterKey}.
      *
-     * If it is set to `true`, an ENTER key will be entered after the text. Use this for inputs that shouldn't
-     * lose the focus after a text is entered. (e.g. inputs in a sap.m.Popover shouldn't be focused out, as
-     * this will make the popover close in FF and IE11)
-     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `false`.
      *
-     * @since 1.76
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -82868,21 +81724,8 @@ declare module "sap/ui/test/actions/EnterText" {
      */
     clearTextFirst?: boolean | PropertyBindingInfo | `{${string}}`;
 
-    /**
-     * If it is set to `true`, the input will remain focused after text is entered. Use this for inputs with
-     * a suggestion list that you want to keep open.
-     *
-     * @since 1.67
-     */
     keepFocus?: boolean | PropertyBindingInfo | `{${string}}`;
 
-    /**
-     * If it is set to `true`, an ENTER key will be entered after the text. Use this for inputs that shouldn't
-     * lose the focus after a text is entered. (e.g. inputs in a sap.m.Popover shouldn't be focused out, as
-     * this will make the popover close in FF and IE11)
-     *
-     * @since 1.76
-     */
     pressEnterKey?: boolean | PropertyBindingInfo | `{${string}}`;
   }
 }
@@ -82902,10 +81745,6 @@ declare module "sap/ui/test/actions/Press" {
   /**
    * The `Press` action is used to simulate a press interaction with a control. Most controls are supported,
    * for example buttons, links, list items, tables, filters, and form controls.
-   *
-   * The `Press` action can also simulate right-click (context menu) interactions by setting the `rightClick`
-   * property to true. This is useful for testing controls with custom context menus, such as `sap.ui.table.Table`
-   * and `sap.m.Table`.
    *
    * The `Press` action targets a special DOM element representing the control. This DOM element can be customized.
    *
@@ -83002,10 +81841,7 @@ declare module "sap/ui/test/actions/Press" {
     static getMetadata(): ManagedObjectMetadata;
     /**
      * Sets focus on given control and triggers a 'tap' event on it (which is internally translated into a 'press'
-     * event). If `keyDown` or `keyUp` is set to `true`, dispatches the corresponding keyboard event instead
-     * of mouse events. If `rightClick` property is set to `true`, triggers a `contextmenu` event instead, along
-     * with appropriate `mousedown` and `mouseup` events. Logs an error if control is not visible (i.e. has
-     * no dom representation)
+     * event). Logs an error if control is not visible (i.e. has no dom representation)
      */
     executeOn(
       /**
@@ -83033,43 +81869,6 @@ declare module "sap/ui/test/actions/Press" {
      * @returns Value of property `ctrlKey`
      */
     getCtrlKey(): boolean;
-    /**
-     * Gets current value of property {@link #getKeyDown keyDown}.
-     *
-     * If it is set to `true`, a `keydown` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * @since 1.146
-     *
-     * @returns Value of property `keyDown`
-     */
-    getKeyDown(): boolean;
-    /**
-     * Gets current value of property {@link #getKeyUp keyUp}.
-     *
-     * If it is set to `true`, a `keyup` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * @since 1.146
-     *
-     * @returns Value of property `keyUp`
-     */
-    getKeyUp(): boolean;
-    /**
-     * Gets current value of property {@link #getRightClick rightClick}.
-     *
-     * If set to `true`, a right-click (context menu) event will be triggered instead of a left-click. This
-     * simulates the native browser right-click behavior by dispatching `mousedown` and `mouseup` with `button:
-     * 2`, followed by a `contextmenu` event. The `xPercentage` and `yPercentage` properties can be used to
-     * specify the position of the right-click event.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.147
-     *
-     * @returns Value of property `rightClick`
-     */
-    getRightClick(): boolean;
     /**
      * Gets current value of property {@link #getShiftKey shiftKey}.
      *
@@ -83135,64 +81934,6 @@ declare module "sap/ui/test/actions/Press" {
        * New value for property `ctrlKey`
        */
       bCtrlKey: boolean
-    ): this;
-    /**
-     * Sets a new value for property {@link #getKeyDown keyDown}.
-     *
-     * If it is set to `true`, a `keydown` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @since 1.146
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setKeyDown(
-      /**
-       * New value for property `keyDown`
-       */
-      bKeyDown: boolean
-    ): this;
-    /**
-     * Sets a new value for property {@link #getKeyUp keyUp}.
-     *
-     * If it is set to `true`, a `keyup` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * @since 1.146
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setKeyUp(
-      /**
-       * New value for property `keyUp`
-       */
-      bKeyUp: boolean
-    ): this;
-    /**
-     * Sets a new value for property {@link #getRightClick rightClick}.
-     *
-     * If set to `true`, a right-click (context menu) event will be triggered instead of a left-click. This
-     * simulates the native browser right-click behavior by dispatching `mousedown` and `mouseup` with `button:
-     * 2`, followed by a `contextmenu` event. The `xPercentage` and `yPercentage` properties can be used to
-     * specify the position of the right-click event.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.147
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setRightClick(
-      /**
-       * New value for property `rightClick`
-       */
-      bRightClick?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getShiftKey shiftKey}.
@@ -83288,32 +82029,6 @@ declare module "sap/ui/test/actions/Press" {
      * @since 1.98
      */
     yPercentage?: float | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * If it is set to `true`, a `keydown` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * @since 1.146
-     */
-    keyDown?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * If it is set to `true`, a `keyup` keyboard event will be dispatched instead of mouse events. The modifier
-     * keys (shiftKey, altKey, ctrlKey) will be applied to the keyboard event if set.
-     *
-     * @since 1.146
-     */
-    keyUp?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * If set to `true`, a right-click (context menu) event will be triggered instead of a left-click. This
-     * simulates the native browser right-click behavior by dispatching `mousedown` and `mouseup` with `button:
-     * 2`, followed by a `contextmenu` event. The `xPercentage` and `yPercentage` properties can be used to
-     * specify the position of the right-click event.
-     *
-     * @since 1.147
-     */
-    rightClick?: boolean | PropertyBindingInfo | `{${string}}`;
   }
 }
 
@@ -83397,8 +82112,6 @@ declare module "sap/ui/test/actions/Scroll" {
     /**
      * Gets current value of property {@link #getX x}.
      *
-     * The x scroll position.
-     *
      * Default value is `0`.
      *
      *
@@ -83408,8 +82121,6 @@ declare module "sap/ui/test/actions/Scroll" {
     /**
      * Gets current value of property {@link #getY y}.
      *
-     * The y scroll position.
-     *
      * Default value is `0`.
      *
      *
@@ -83418,8 +82129,6 @@ declare module "sap/ui/test/actions/Scroll" {
     getY(): int;
     /**
      * Sets a new value for property {@link #getX x}.
-     *
-     * The x scroll position.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -83436,8 +82145,6 @@ declare module "sap/ui/test/actions/Scroll" {
     ): this;
     /**
      * Sets a new value for property {@link #getY y}.
-     *
-     * The y scroll position.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -83457,14 +82164,8 @@ declare module "sap/ui/test/actions/Scroll" {
    * Describes the settings that can be provided to the Scroll constructor.
    */
   export interface $ScrollSettings extends $ActionSettings {
-    /**
-     * The x scroll position.
-     */
     x?: int | PropertyBindingInfo | `{${string}}`;
 
-    /**
-     * The y scroll position.
-     */
     y?: int | PropertyBindingInfo | `{${string}}`;
   }
 }
@@ -86571,7 +85272,7 @@ declare module "sap/ui/test/Opa5" {
      *             viewName: "my.View"
      *             controlType: "sap.m.Input",
      *             success: function (aInputs) {
-     *                 // aInputs are all sap.m.Input controls inside of a view called 'my.View'
+     *                 // aInputs are all sap.m.Inputs inside of a view called 'my.View'
      *             }
      *         });
      *     ```
@@ -86791,27 +85492,6 @@ declare module "sap/ui/test/Opa5" {
      */
     viewId?: string;
     /**
-     * The namespace to be prepended to the view name defined in the `viewName` parameter. When set, all `waitFor`
-     * calls inside the page object will resolve the view by `viewNamespace + "." + viewName`.
-     *
-     * Example:
-     * ```javascript
-     *
-     *     Opa5.createPageObjects({
-     *       onMyPage: {
-     *         viewName: "myView",
-     *         viewNamespace: "my.app.namespace",
-     *         assertions: { ... }
-     *       }
-     *     });
-     *   ```
-     *
-     *
-     * Note: If all page objects share the same `viewNamespace`, consider setting it globally via {@link sap.ui.test.Opa5.extendConfig }
-     * to avoid repetition.
-     */
-    viewNamespace?: string;
-    /**
      * Base class for the page object's actions and assertions
      */
     baseClass?: Function;
@@ -86927,7 +85607,7 @@ declare module "sap/ui/test/OpaPlugin" {
       FNMetaImpl?: Function
     ): Function;
     /**
-     * Returns the registered element with the given ID, if any. Internally forwards to {@link sap.ui.core.Element.getElementById }
+     * Returns the registered element with the given ID, if any. Internally forwards to {@link sap.ui.core.Element#getElementById }
      * or the corresponsing legacy API. The legacy API is used when the tested app is loaded in an iframe that
      * uses a lower UI5 version.
      *
@@ -86942,7 +85622,7 @@ declare module "sap/ui/test/OpaPlugin" {
       sId: ID | null | undefined
     ): UI5Element | undefined;
     /**
-     * Retrieves a resource bundle for the given library and locale. Internally forwards to {@link sap.ui.core.Lib.getResourceBundleFor }
+     * Retrieves a resource bundle for the given library and locale. Internally forwards to {@link sap.ui.core.Lib#getResourceBundleFor }
      * or the corresponsing legacy API. The legacy API is used when the tested app is loaded in an iframe that
      * uses a lower UI5 version.
      *
@@ -86957,8 +85637,8 @@ declare module "sap/ui/test/OpaPlugin" {
      */
     static getMetadata(): Metadata;
     /**
-     * Returns the root element of the static, hidden area. Internally forwards to {@link module:sap/ui/core/StaticArea.getDomRef }
-     * or the corresponding legacy API. The legacy API is used when the tested app is loaded in an iframe that
+     * Returns the root element of the static, hidden area. Internally forwards to {@link sap.ui.core.StaticArea#getDomRef }
+     * or the corresponsing legacy API. The legacy API is used when the tested app is loaded in an iframe that
      * uses a lower UI5 version.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -86968,8 +85648,8 @@ declare module "sap/ui/test/OpaPlugin" {
     static getStaticAreaDomRef(): Element;
     /**
      * Returns `true` if there are any pending rendering tasks or when such rendering tasks are currently being
-     * executed. Internally forwards to {@link module:sap/ui/core/Rendering.isPending} or the corresponsing
-     * legacy API. The legacy API is used when the tested app is loaded in an iframe that uses a lower UI5 version.
+     * executed. Internally forwards to {@link sap.ui.core.Rendering#isPending} or the corresponsing legacy
+     * API. The legacy API is used when the tested app is loaded in an iframe that uses a lower UI5 version.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
@@ -87138,7 +85818,7 @@ declare module "sap/ui/test/OpaPlugin" {
          *
          *         // control type is often combined with viewName - only controls that are inside of the view
          *         // and have the correct type will be returned
-         *         // here all sap.m.Input controls inside of a view called 'my.View' will be returned
+         *         // here all sap.m.Inputs inside of a view called 'my.View' will be returned
          *         new OpaPlugin().getMatchingControls({
          *             viewName: "my.View"
          *             controlType: "sap.m.Input"
@@ -87362,7 +86042,7 @@ declare module "sap/ui/test/RecordReplay" {
         /**
          * Clear existing text before interaction
          */
-        clearTextFirst?: boolean;
+        clearTextFirst?: string;
         /**
          * If ENTER key will be entered after the text
          */
@@ -87441,13 +86121,8 @@ declare module "sap/ui/test/RecordReplay" {
    * 'InteractionType'.
    */
   enum InteractionType {
-    /**
-     * "EnterText" interaction type.
-     */
     EnterText = "ENTER_TEXT",
-    /**
-     * "Press" Interaction type.
-     */
+
     Press = "PRESS",
   }
 }
@@ -90300,8 +88975,6 @@ declare namespace sap {
 
     "sap/base/util/array/uniqueSort": undefined;
 
-    "sap/base/util/clamp": undefined;
-
     "sap/base/util/deepClone": undefined;
 
     "sap/base/util/deepEqual": undefined;
@@ -90713,8 +89386,6 @@ declare namespace sap {
     "sap/ui/dom/denormalizeScrollBeginRTL": undefined;
 
     "sap/ui/dom/denormalizeScrollLeftRTL": undefined;
-
-    "sap/ui/dom/detectTextSelection": undefined;
 
     "sap/ui/dom/getOwnerWindow": undefined;
 

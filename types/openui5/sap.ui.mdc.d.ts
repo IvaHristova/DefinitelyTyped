@@ -1,4 +1,4 @@
-// For Library Version: 1.147.0
+// For Library Version: 1.142.0
 
 declare module "sap/ui/mdc/AggregationBaseDelegate" {
   import BaseDelegate from "sap/ui/mdc/BaseDelegate";
@@ -173,6 +173,7 @@ declare module "sap/ui/mdc/ChartDelegate" {
    * the internal behavior.
    *
    * @since 1.88
+   * @experimental As of version 1.88.
    */
   interface ChartDelegate extends AggregationBaseDelegate {
     /**
@@ -823,10 +824,8 @@ declare module "sap/ui/mdc/field/FieldBaseDelegate" {
    */
   interface FieldBaseDelegate extends BaseDelegate {
     /**
-     * Enables applications to control condition updates based on {@link sap.ui.mdc.Field#getValue value} /
-     * {@link sap.ui.mdc.Field#getAdditionalValue additionalValue} property changes of a {@link sap.ui.mdc.Field Field }
-     * or {@link sap.ui.mdc.field.MultiValueFieldItem#getKey key} / {@link sap.ui.mdc.field.MultiValueFieldItem#getDescription description }
-     * property changes of a {@link sap.ui.mdc.MultiValueField MultiValueField}.
+     * Enables applications to control condition updates based on `value` / `additionalvalue` property changes.
+     *
      * By default, this method returns a condition with an `EQ` operator.
      *
      * **Note:** Custom implementations of this method may lead to intransparency as a field's condition may
@@ -856,10 +855,8 @@ declare module "sap/ui/mdc/field/FieldBaseDelegate" {
       oCurrentCondition: undefined | ConditionObject
     ): undefined | ConditionObject;
     /**
-     * Enables applications to control condition updates based on {@link sap.ui.mdc.Field#getValue value} /
-     * {@link sap.ui.mdc.Field#getAdditionalValue additionalValue} property changes of a {@link sap.ui.mdc.Field Field }
-     * or {@link sap.ui.mdc.field.MultiValueFieldItem#getKey key} / {@link sap.ui.mdc.field.MultiValueFieldItem#getDescription description }
-     * property changes of a {@link sap.ui.mdc.MultiValueField MultiValueField}.
+     * Enables applications to control condition updates based on `value` / `additionalvalue` property changes.
+     *
      * By default, this method returns a condition with an `EQ` operator.
      *
      * **Note:** Custom implementations of this method may lead to intransparency as a field's condition may
@@ -1420,9 +1417,7 @@ declare module "sap/ui/mdc/field/FieldBaseDelegate" {
          */
         additionalValueType: SimpleType;
       }
-    ):
-      | Array<ConditionObject | string>
-      | Promise<Array<ConditionObject | string>>;
+    ): Array<ConditionObject | string> | Promise<any[]>;
   }
   const FieldBaseDelegate: FieldBaseDelegate;
   export default FieldBaseDelegate;
@@ -1444,10 +1439,11 @@ declare module "sap/ui/mdc/field/MultiValueFieldDelegate" {
     /**
      * Implements the model-specific logic to update items after conditions have been updated.
      *
-     * Items can be removed, updated, or added. Use the binding information of the {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * control to update the data in the related model.
+     * Items can be removed, updated, or added. Use the binding information of the `MultiValueField` control
+     * to update the data in the related model.
      *
      * @deprecated As of version 1.142. replaced by {@link module:sap/ui/mdc/field/MultiValueFieldDelegate.updateItemsFromConditions updateItemsFromConditions}.
+     * @experimental
      */
     updateItems(
       /**
@@ -1455,31 +1451,32 @@ declare module "sap/ui/mdc/field/MultiValueFieldDelegate" {
        */
       oPayload: object,
       /**
-       * Current conditions of the {@link sap.ui.mdc.MultiValueField MultiValueField} control
+       * Current conditions of the `MultiValueField` control
        */
       aConditions: ConditionObject[],
       /**
-       * Current {@link sap.ui.mdc.MultiValueField MultiValueField} control to determine binding information to
-       * update the values of the related model
+       * Current `MultiValueField` control to determine binding information to update the values of the related
+       * model
        */
       oMultiValueField: MultiValueField
     ): void;
     /**
      * Implements the model-specific logic to update items after conditions have been updated.
      *
-     * Items can be removed, updated, or added. Use the binding information of the {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * control to update the data in the related model.
+     * Items can be removed, updated, or added. Use the binding information of the `MultiValueField` control
+     * to update the data in the related model.
      *
      * @since 1.142
+     * @experimental
      */
     updateItemsFromConditions(
       /**
-       * Current {@link sap.ui.mdc.MultiValueField MultiValueField} control to determine binding information to
-       * update the values of the related model
+       * Current `MultiValueField` control to determine binding information to update the values of the related
+       * model
        */
       oMultiValueField: MultiValueField,
       /**
-       * Current conditions of the {@link sap.ui.mdc.MultiValueField MultiValueField} control
+       * Current conditions of the `MultiValueField` control
        */
       aConditions: ConditionObject[]
     ): void;
@@ -1566,8 +1563,6 @@ declare module "sap/ui/mdc/FilterBarDelegate" {
     ): Promise<any>;
     /**
      * A validator to evaluate the `FilterBar` state.
-     *
-     * **Note:** Conditions of filters with error will be removed if shown on P13n dialog.
      *
      *
      * @returns The inner `FilterBar` state
@@ -1693,7 +1688,7 @@ declare module "sap/ui/mdc/GeomapDelegate" {
 
   /**
    * Base Delegate for {@link sap.ui.mdc.Geomap Geomap}. Extend this object in your project to use all functionalities
-   * of the {@link sap.ui.mdc.Geomap Geomap}.
+   * of the {@link sap.ui.mdc.GeoMap GeoMap}.
    *  This class provides method calls, that are called by the `geomap` for specific operations and overwrite
    * the internal behavior.
    *
@@ -1768,8 +1763,8 @@ declare module "sap/ui/mdc/GeomapDelegate" {
      * **Note:** The result of this function must be kept stable throughout the lifecycle of your application.
      * Any changes of the returned values might result in undesired effects.
      *
-     * **Note**: Existing properties (set via `sap.ui.mdc.Geomap#setPropertyInfo`) must not be removed and their
-     * attributes must not be changed during the {@link module:sap/ui/mdc/GeomapDelegate.fetchProperties fetchProperties }
+     * **Note**: Existing properties (set via `sap.ui.mdc.GeoMap#setPropertyInfo`) must not be removed and their
+     * attributes must not be changed during the {@link module:sap/ui/mdc/GeoMapDelegate.fetchProperties fetchProperties }
      * callback. Otherwise validation errors might occur whenever personalization-related control features (such
      * as the opening of any personalization dialog) are activated.
      *
@@ -1781,7 +1776,7 @@ declare module "sap/ui/mdc/GeomapDelegate" {
        * Reference to the geomap
        */
       oGeomap: Geomap
-    ): Promise</* was: sap.ui.mdc.Geomap.PropertyInfo */ any[]>;
+    ): Promise</* was: sap.ui.mdc.GeoMap.PropertyInfo */ any[]>;
     /**
      * Returns the binding info for given geomap.
      *
@@ -1824,7 +1819,7 @@ declare module "sap/ui/mdc/GeomapDelegate" {
        * Reference to the MDC geomap
        */
       oGeomap: Geomap
-    ): GeomapTypeObject[];
+    ): /* was: sap.ui.mdc.GeoMap.GeomapTypeObject */ any[];
     /**
      * Gets the current zooming information for the geomap.
      *
@@ -1957,7 +1952,7 @@ declare module "sap/ui/mdc/GeomapDelegate" {
       /**
        * Reference to the geomap
        */
-      oGeomap: Geomap
+      oGeoMap: /* was: sap.ui.mdc.GeoMap */ any
     ): void;
   }
   const GeomapDelegate: GeomapDelegate;
@@ -2519,12 +2514,12 @@ declare module "sap/ui/mdc/TableDelegate" {
      * To enable specific functionalities, the configuration must contain the following functions:
      * 	 - To enable **Expand Entire Tree**, the `expandAll` function needs to be implemented.
      * 	 - To enable **Collapse Entire Tree**, the `collapseAll` function needs to be implemented.
-     * 	 - To enable **Expand Entire Node**, the `expandEntireNode` and `isNodeExpanded` functions need to be
-     *     implemented.
-     * 	 - To enable **Collapse Entire Node**, the `collapseEntireNode` and `isNodeExpanded` functions need
+     * 	 - To enable **Expand Entire Node**, the `expandAllFromNode` and `isNodeExpanded` functions need to
+     *     be implemented.
+     * 	 - To enable **Collapse Entire Node**, the `collapseAllFromNode` and `isNodeExpanded` functions need
      *     to be implemented.
      *
-     * **Note:** Expanding and collapsing an entire node is only supported if the table rows are selectable.
+     * **Note:** Expand and collapse all from a specific node is only supported if the table rows are selectable.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
@@ -2731,35 +2726,35 @@ declare module "sap/ui/mdc/TableDelegate" {
    */
   export type ExpandAndCollapseConfiguration = {
     /**
-     * Function to expand the entire tree
+     * Function to expand all rows
      *
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     expandAll?: (p1: Table) => void;
     /**
-     * Function to collapse the entire tree
+     * Function to collapse all rows
      *
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
     collapseAll?: (p1: Table) => void;
     /**
-     * Function to expand a node and all the nodes in its entire subtree.
+     * Function to expand all rows from a specific node
      *
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
-    expandEntireNode?: (p1: Table, p2: Context) => void;
+    expandAllFromNode?: (p1: Table, p2: Context) => void;
     /**
-     * Function to collapse a node and all the nodes in its entire subtree.
+     * Function to collapse all rows from a specific node
      *
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
-    collapseEntireNode?: (p1: Table, p2: Context) => void;
+    collapseAllFromNode?: (p1: Table, p2: Context) => void;
     /**
-     * Function to check if a specific node is expanded. Returns `undefined` if the node is a leaf.
+     * Function to check if a specific node is expanded
      *
      * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
      */
-    isNodeExpanded?: (p1: Table, p2: Context) => boolean | undefined;
+    isNodeExpanded?: (p1: Table, p2: Context) => void;
   };
 }
 
@@ -3767,17 +3762,6 @@ declare module "sap/ui/mdc/library" {
 
   import ParseException from "sap/ui/model/ParseException";
 
-  export type DelegateConfig = {
-    /**
-     * Delegate module path
-     */
-    name: string;
-    /**
-     * defines application-specific information that can be used in the given delegate
-     */
-    payload?: any;
-  };
-
   /**
    * Acts a subset of the `FilterBarDelegate` that can be used in {@link module:sap/ui/mdc/TableDelegate.getFilterDelegate TableDelegate.getFilterDelegate }
    * or {@link module:sap/ui/mdc/ChartDelegate.getFilterDelegate Chart.getFilterDelegate} to enable inbuilt
@@ -3803,20 +3787,6 @@ declare module "sap/ui/mdc/library" {
       FilterBarValidationStatus | keyof typeof FilterBarValidationStatus
     >;
   };
-
-  /**
-   * Interface for subclasses of {@link sap.m.OverflowToolbarLayoutData} that position actions within the
-   * toolbar and configure the overflow menu. Classes implementing this interface must provide a `position`
-   * property, which uses an enumeration to define the relative order of the actions. The sequence of the
-   * enumeration values determines the placement of the actions. Enumeration values can be organized into
-   * groups by using the same prefix ending with the `Actions` keyword, such as `ClipboardActionsCopy` and
-   * `ClipboardActionsPaste`.
-   *
-   * @since 1.143
-   */
-  export interface IActionLayoutData {
-    __implements__sap_ui_mdc_IActionLayoutData: boolean;
-  }
 
   /**
    * Interface for controls or entities which can serve as filters in the `sap.ui.mdc.Table` & `sap.ui.mdc.Chart`.
@@ -3892,8 +3862,8 @@ declare module "sap/ui/mdc/library" {
 
   /**
    * The `State` object describes the interface to apply and retrieve the current adaptation state from mdc
-   * controls. The {@link sap.ui.mdc.p13n.StateUtil StateUtil} class can be used to programatically apply
-   * changes considered for the controls personalization to be part of its persistence.
+   * controls. The {@link sap.mdc.p13n.StateUtil StateUtil} class can be used to programatically apply changes
+   * considered for the controls personalization to be part of its persistence.
    */
   export type State = {
     /**
@@ -4575,6 +4545,7 @@ declare module "sap/ui/mdc/Chart" {
    * via an implementation of a `ChartDelegate` module.
    *
    * @since 1.88
+   * @experimental As of version 1.88.
    */
   export default class Chart extends Control implements IFilterSource, IxState {
     __implements__sap_ui_mdc_IFilterSource: boolean;
@@ -4648,19 +4619,6 @@ declare module "sap/ui/mdc/Chart" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Adds some chartAction to the aggregation {@link #getChartActions chartActions}.
-     *
-     * @since 1.145
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addChartAction(
-      /**
-       * The chartAction to add; if empty, nothing is inserted
-       */
-      oChartAction: Control1
-    ): this;
-    /**
      * Attaches event handler `fnFunction` to the {@link #event:selectionDetailsActionPressed selectionDetailsActionPressed }
      * event of this `sap.ui.mdc.Chart`.
      *
@@ -4709,14 +4667,6 @@ declare module "sap/ui/mdc/Chart" {
        */
       oListener?: object
     ): this;
-    /**
-     * Destroys all the chartActions in the aggregation {@link #getChartActions chartActions}.
-     *
-     * @since 1.145
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyChartActions(): this;
     /**
      * Destroys the noData in the aggregation {@link #getNoData noData}.
      *
@@ -4795,20 +4745,6 @@ declare module "sap/ui/mdc/Chart" {
      */
     getAutoBindOnInit(): boolean;
     /**
-     * Gets content of aggregation {@link #getChartActions chartActions}.
-     *
-     * Additional chart-related actions that are positioned together with other chart-generated actions, based
-     * on the {@link sap.ui.mdc.chart.ActionLayoutData ActionLayoutData} provided.
-     *
-     * **Note:** All actions should use layout data of the {@link sap.ui.mdc.chart.ActionLayoutData ActionLayoutData }
-     * type to ensure correct ordering. Actions that do not use this layout data will be placed after the chart-generated
-     * actions.
-     *  **Note:** As with other chart-generated actions, these actions are excluded from the UI adaptation.
-     *
-     * @since 1.145
-     */
-    getChartActions(): Control1[];
-    /**
      * Gets current value of property {@link #getChartType chartType}.
      *
      * Specifies the type of chart to be created by the `Chart` control.
@@ -4830,10 +4766,8 @@ declare module "sap/ui/mdc/Chart" {
      * Gets current value of property {@link #getDelegate delegate}.
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/ChartDelegate ChartDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -4847,6 +4781,7 @@ declare module "sap/ui/mdc/Chart" {
      *
      * Default value is `...see text or source`.
      *
+     * @experimental
      *
      * @returns Value of property `delegate`
      */
@@ -5065,20 +5000,6 @@ declare module "sap/ui/mdc/Chart" {
       oAction: Control1
     ): int;
     /**
-     * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getChartActions chartActions}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @since 1.145
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfChartAction(
-      /**
-       * The chartAction whose index is looked for
-       */
-      oChartAction: Control1
-    ): int;
-    /**
      * Checks for the provided `sap.ui.mdc.chart.Item` in the aggregation {@link #getItems items}. and returns
      * its index if found or -1 otherwise.
      *
@@ -5092,25 +5013,6 @@ declare module "sap/ui/mdc/Chart" {
       oItem: Item
     ): int;
     /**
-     * Inserts a chartAction into the aggregation {@link #getChartActions chartActions}.
-     *
-     * @since 1.145
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertChartAction(
-      /**
-       * The chartAction to insert; if empty, nothing is inserted
-       */
-      oChartAction: Control1,
-      /**
-       * The `0`-based index the chartAction should be inserted at; for a negative value of `iIndex`, the chartAction
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the chartAction
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
-    /**
      * Executes a rebind considering the provided external and inbuilt filtering.
      *
      * @since 1.98
@@ -5119,29 +5021,6 @@ declare module "sap/ui/mdc/Chart" {
      * for example because there are invalid filters.
      */
     rebind(): Promise<any>;
-    /**
-     * Removes all the controls from the aggregation {@link #getChartActions chartActions}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @since 1.145
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllChartActions(): Control1[];
-    /**
-     * Removes a chartAction from the aggregation {@link #getChartActions chartActions}.
-     *
-     * @since 1.145
-     *
-     * @returns The removed chartAction or `null`
-     */
-    removeChartAction(
-      /**
-       * The chartAction to remove or its index or id
-       */
-      vChartAction: int | string | Control1
-    ): Control1 | null;
     /**
      * Sets a new value for property {@link #getAutoBindOnInit autoBindOnInit}.
      *
@@ -5165,10 +5044,8 @@ declare module "sap/ui/mdc/Chart" {
      * Sets a new value for property {@link #getDelegate delegate}.
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/ChartDelegate ChartDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -5184,6 +5061,7 @@ declare module "sap/ui/mdc/Chart" {
      *
      * Default value is `...see text or source`.
      *
+     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -5501,6 +5379,8 @@ declare module "sap/ui/mdc/Chart" {
    * 	 - `aggregatable`
    * 	 - `role`
    * 	 - `dataType`
+   *
+   * @experimental As of version 1.80.
    */
   export type PropertyInfo = PropertyInfo1 & {
     /**
@@ -5519,6 +5399,8 @@ declare module "sap/ui/mdc/Chart" {
 
   /**
    * Describes the settings that can be provided to the Chart constructor.
+   *
+   * @experimental As of version 1.88.
    */
   export interface $ChartSettings extends $ControlSettings {
     /**
@@ -5533,10 +5415,8 @@ declare module "sap/ui/mdc/Chart" {
 
     /**
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/ChartDelegate ChartDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -5547,6 +5427,8 @@ declare module "sap/ui/mdc/Chart" {
      *  **Note:** Ensure that the related file can be requested (any required library has to be loaded before
      * that).
      *  Do not bind or modify the module. This property can only be configured during control initialization.
+     *
+     * @experimental
      */
     delegate?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -5602,18 +5484,20 @@ declare module "sap/ui/mdc/Chart" {
     minHeight?: CSSSize | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for sort conditions in SAPUI5 flexibility.
-     *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * Defines the sort conditions.
+     *  **Note:** This property must not be bound.
+     *  **Note:** This property is exclusively used for handling SAPUI5 flexibility changes. Do not use it for
+     * anything else.
      *
      * @since 1.88
      */
     sortConditions?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for filter conditions in SAPUI5 flexibility.
-     *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * Defines the filter conditions.
+     *  **Note:** This property must not be bound.
+     *  **Note:** This property is exclusively used for handling SAPUI5 flexibility changes. Do not use it for
+     * anything else.
      *
      * @since 1.99
      */
@@ -5708,23 +5592,6 @@ declare module "sap/ui/mdc/Chart" {
     actions?: Control1[] | Control1 | AggregationBindingInfo | `{${string}}`;
 
     /**
-     * Additional chart-related actions that are positioned together with other chart-generated actions, based
-     * on the {@link sap.ui.mdc.chart.ActionLayoutData ActionLayoutData} provided.
-     *
-     * **Note:** All actions should use layout data of the {@link sap.ui.mdc.chart.ActionLayoutData ActionLayoutData }
-     * type to ensure correct ordering. Actions that do not use this layout data will be placed after the chart-generated
-     * actions.
-     *  **Note:** As with other chart-generated actions, these actions are excluded from the UI adaptation.
-     *
-     * @since 1.145
-     */
-    chartActions?:
-      | Control1[]
-      | Control1
-      | AggregationBindingInfo
-      | `{${string}}`;
-
-    /**
      * Feeds details popover actions for data point selection in the chart.
      *  For more information, see {@link sap.ui.mdc.chart.SelectionDetailsActions SelectionDetailsActions}.
      */
@@ -5798,138 +5665,6 @@ declare module "sap/ui/mdc/Chart" {
   >;
 }
 
-declare module "sap/ui/mdc/chart/ActionLayoutData" {
-  import {
-    default as OverflowToolbarLayoutData,
-    $OverflowToolbarLayoutDataSettings,
-  } from "sap/m/OverflowToolbarLayoutData";
-
-  import { IActionLayoutData } from "sap/ui/mdc/library";
-
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import ChartActionPosition from "sap/ui/mdc/enums/ChartActionPosition";
-
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
-
-  /**
-   * Defines the layout data for the {@link sap.ui.mdc.Chart#getActions actions} and {@link sap.ui.mdc.Chart#getChartActions chartActions }
-   * of the {@link sap.ui.mdc.Chart Chart}.
-   *
-   * @since 1.145
-   */
-  export default class ActionLayoutData
-    extends OverflowToolbarLayoutData
-    implements IActionLayoutData
-  {
-    __implements__sap_ui_mdc_IActionLayoutData: boolean;
-    /**
-     * Constructor for a new `ActionLayoutData`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * Initial settings for the new layout data
-       */
-      mSettings?: $ActionLayoutDataSettings
-    );
-    /**
-     * Constructor for a new `ActionLayoutData`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * ID for the new layout data, generated automatically if no ID is given
-       */
-      sId?: string,
-      /**
-       * Initial settings for the new layout data
-       */
-      mSettings?: $ActionLayoutDataSettings
-    );
-
-    /**
-     * Creates a new subclass of class sap.ui.mdc.chart.ActionLayoutData with name `sClassName` and enriches
-     * it with the information contained in `oClassInfo`.
-     *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.OverflowToolbarLayoutData.extend}.
-     *
-     *
-     * @returns Created class / constructor function
-     */
-    static extend<T extends Record<string, unknown>>(
-      /**
-       * Name of the class being created
-       */
-      sClassName: string,
-      /**
-       * Object literal with information about the class
-       */
-      oClassInfo?: sap.ClassInfo<T, ActionLayoutData>,
-      /**
-       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-       * used by this class
-       */
-      FNMetaImpl?: Function
-    ): Function;
-    /**
-     * Returns a metadata object for class sap.ui.mdc.chart.ActionLayoutData.
-     *
-     *
-     * @returns Metadata object describing this class
-     */
-    static getMetadata(): ElementMetadata;
-    /**
-     * Gets current value of property {@link #getPosition position}.
-     *
-     * Defines the position of the action within the group of chart actions.
-     *
-     * Default value is `EndActions`.
-     *
-     *
-     * @returns Value of property `position`
-     */
-    getPosition(): ChartActionPosition;
-    /**
-     * Sets a new value for property {@link #getPosition position}.
-     *
-     * Defines the position of the action within the group of chart actions.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `EndActions`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setPosition(
-      /**
-       * New value for property `position`
-       */
-      sPosition?: ChartActionPosition | keyof typeof ChartActionPosition
-    ): this;
-  }
-  /**
-   * Describes the settings that can be provided to the ActionLayoutData constructor.
-   */
-  export interface $ActionLayoutDataSettings
-    extends $OverflowToolbarLayoutDataSettings {
-    /**
-     * Defines the position of the action within the group of chart actions.
-     */
-    position?:
-      | (ChartActionPosition | keyof typeof ChartActionPosition)
-      | PropertyBindingInfo
-      | `{${string}}`;
-  }
-}
-
 declare module "sap/ui/mdc/chart/ChartImplementationContainer" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
@@ -5944,6 +5679,7 @@ declare module "sap/ui/mdc/chart/ChartImplementationContainer" {
    * Based on the `showNoDataStruct` the `content` or `noDataContent` will be shown.
    *
    * @since 1.105
+   * @experimental As of version 1.105.
    */
   export default class ChartImplementationContainer extends Control {
     /**
@@ -6055,6 +5791,8 @@ declare module "sap/ui/mdc/chart/ChartImplementationContainer" {
   }
   /**
    * Describes the settings that can be provided to the ChartImplementationContainer constructor.
+   *
+   * @experimental As of version 1.105.
    */
   export interface $ChartImplementationContainerSettings
     extends $ControlSettings {
@@ -6098,6 +5836,7 @@ declare module "sap/ui/mdc/chart/ChartSelectionDetails" {
    * the configuration specified.
    *
    * @since 1.88
+   * @experimental As of version 1.88.
    */
   export default class ChartSelectionDetails extends SelectionDetails {
     /**
@@ -6241,6 +5980,8 @@ declare module "sap/ui/mdc/chart/ChartSelectionDetails" {
   }
   /**
    * Describes the settings that can be provided to the ChartSelectionDetails constructor.
+   *
+   * @experimental As of version 1.88.
    */
   export interface $ChartSelectionDetailsSettings
     extends $SelectionDetailsSettings {
@@ -6282,6 +6023,7 @@ declare module "sap/ui/mdc/chart/Item" {
    * The `Item` control for the chart/property metadata used within MDC Chart.
    *
    * @since 1.88
+   * @experimental As of version 1.88.
    */
   export default class Item extends UI5Element {
     /**
@@ -6486,6 +6228,8 @@ declare module "sap/ui/mdc/chart/Item" {
   }
   /**
    * Describes the settings that can be provided to the Item constructor.
+   *
+   * @experimental As of version 1.88.
    */
   export interface $ItemSettings extends $ElementSettings {
     /**
@@ -6536,6 +6280,7 @@ declare module "sap/ui/mdc/chart/SelectionDetailsActions" {
    * The `SelectionDetailsActions` is used to provide additional functionality to the Details popover.
    *
    * @since 1.88
+   * @experimental As of version 1.88.
    */
   export default class SelectionDetailsActions extends UI5Element {
     /**
@@ -6834,6 +6579,8 @@ declare module "sap/ui/mdc/chart/SelectionDetailsActions" {
   }
   /**
    * Describes the settings that can be provided to the SelectionDetailsActions constructor.
+   *
+   * @experimental As of version 1.88.
    */
   export interface $SelectionDetailsActionsSettings extends $ElementSettings {
     /**
@@ -7786,8 +7533,7 @@ declare module "sap/ui/mdc/Control" {
   export interface $ControlSettings extends $ControlSettings1 {
     /**
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
+     *  The object has the following properties:
      * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
@@ -8009,8 +7755,7 @@ declare module "sap/ui/mdc/Element" {
   export interface $ElementSettings extends $ElementSettings1 {
     /**
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
+     *  The object has the following properties:
      * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
@@ -8089,65 +7834,12 @@ declare module "sap/ui/mdc/enums/BaseType" {
   export default BaseType;
 }
 
-declare module "sap/ui/mdc/enums/ChartActionPosition" {
-  /**
-   * Defines the supported positions for chart-relevant actions within the chart toolbar, in accordance with
-   * the {@link https://www.sap.com/design-system/fiori-design-web/ui-elements/chart-toolbar/ SAP Design System}.
-   *
-   * @since 1.145
-   */
-  enum ChartActionPosition {
-    /**
-     * Extension point for actions displayed after all chart-relevant actions.
-     */
-    EndActions = "EndActions",
-    /**
-     * The position of the drill-down action in the personalization actions group.
-     */
-    PersonalizationActionsDrillDown = "PersonalizationActionsDrillDown",
-    /**
-     * The position of the legend action in the personalization actions group.
-     */
-    PersonalizationActionsLegend = "PersonalizationActionsLegend",
-    /**
-     * The position of the selection details action in the personalization actions group.
-     */
-    PersonalizationActionsSelectionDetails = "PersonalizationActionsSelectionDetails",
-    /**
-     * The position of the settings action in the personalization actions group.
-     */
-    PersonalizationActionsSettings = "PersonalizationActionsSettings",
-    /**
-     * The position of the zoom in action in the personalization actions group.
-     */
-    PersonalizationActionsZoomIn = "PersonalizationActionsZoomIn",
-    /**
-     * The position of the zoom out action in the personalization actions group.
-     */
-    PersonalizationActionsZoomOut = "PersonalizationActionsZoomOut",
-    /**
-     * Extension point for the share actions. These actions allow users to share chart content with another
-     * application or with the homepage as a tile, such as Send as Email, Save as Tile.
-     */
-    ShareActions = "ShareActions",
-    /**
-     * Extension point for the view actions. These actions change the representation of the entire chart, such
-     * as View Switch, Fullscreen.
-     */
-    ViewActions = "ViewActions",
-    /**
-     * The position of the chart type menu in the view actions group.
-     */
-    ViewActionsChartType = "ViewActionsChartType",
-  }
-  export default ChartActionPosition;
-}
-
 declare module "sap/ui/mdc/enums/ChartP13nMode" {
   /**
    * Defines the personalization mode of the chart.
    *
    * @since 1.115
+   * @experimental As of version 1.115.
    */
   enum ChartP13nMode {
     /**
@@ -8176,6 +7868,7 @@ declare module "sap/ui/mdc/enums/ChartToolbarActionType" {
    *  Can be used to remove some of the default `ToolbarAction`. For more information, see {@link sap.ui.mdc.Chart#ignoreToolbarActions}.
    *
    * @since 1.115
+   * @experimental As of version 1.115.
    */
   enum ChartToolbarActionType {
     /**
@@ -8318,53 +8011,37 @@ declare module "sap/ui/mdc/enums/FieldEditMode" {
    */
   enum FieldEditMode {
     /**
-     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField}, or {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * is rendered in disabled mode.
+     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField} or {@link sap.ui.mdc.MultiValueField MultiValueField }
+     * is rendered in disabled mode
      */
     Disabled = "Disabled",
     /**
-     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField},
-     * or {@link sap.ui.mdc.MultiValueField MultiValueField} control, the first part is disabled, and the other
-     * parts are in display mode.
-     *
-     * @since 1.144
-     */
-    DisabledDisplay = "DisabledDisplay",
-    /**
-     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField}, or {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * is rendered in display mode.
+     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField} or {@link sap.ui.mdc.MultiValueField MultiValueField }
+     * is rendered in display mode
      */
     Display = "Display",
     /**
-     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField}, or {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * is rendered in editable mode.
+     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField} or {@link sap.ui.mdc.MultiValueField MultiValueField }
+     * is rendered in editable mode
      */
     Editable = "Editable",
     /**
-     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField},
+     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField }
      * or {@link sap.ui.mdc.MultiValueField MultiValueField} control, the first part is editable, and the other
      * parts are in display mode.
      */
     EditableDisplay = "EditableDisplay",
     /**
-     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField},
+     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField }
      * or {@link sap.ui.mdc.MultiValueField MultiValueField} control, the first part is editable, and the other
      * parts are read-only.
      */
     EditableReadOnly = "EditableReadOnly",
     /**
-     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField}, or {@link sap.ui.mdc.MultiValueField MultiValueField }
-     * is rendered in read-only mode.
+     * {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField} or {@link sap.ui.mdc.MultiValueField MultiValueField }
+     * is rendered in read-only mode
      */
     ReadOnly = "ReadOnly",
-    /**
-     * If more than one control is rendered by the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.FilterField FilterField},
-     * or {@link sap.ui.mdc.MultiValueField MultiValueField} control, the first part is read-only, and the other
-     * parts are in display mode.
-     *
-     * @since 1.144
-     */
-    ReadOnlyDisplay = "ReadOnlyDisplay",
   }
   export default FieldEditMode;
 }
@@ -9230,60 +8907,6 @@ declare module "sap/ui/mdc/enums/RequestShowContainerReason" {
   export default RequestShowContainerReason;
 }
 
-declare module "sap/ui/mdc/enums/TableActionPosition" {
-  /**
-   * Defines the supported positions for table-relevant actions within the table toolbar, in accordance with
-   * the {@link https://www.sap.com/design-system/fiori-design-web/ui-elements/table-bar/ SAP Design System guidelines}.
-   *
-   * @since 1.143
-   */
-  enum TableActionPosition {
-    /**
-     * Extension point for actions displayed after all table-relevant actions. These actions allow applications
-     * to add additional functionality, such as pagination, refresh.
-     */
-    EndActions = "EndActions",
-    /**
-     * Extension point for the export actions at the start of the group. These actions convert the content of
-     * the table into an external format, such as Excel, PDF, a printed document.
-     */
-    ExportActions = "ExportActions",
-    /**
-     * Extension point for the modification actions at the start of the group. These actions modify the structure
-     * or content of the table, such as cut, copy, paste, reorder.
-     */
-    ModificationActions = "ModificationActions",
-    /**
-     * Extension point for the modification actions at the end of the group. These actions modify the structure
-     * or content of the table, such as cut, copy, paste, reorder.
-     */
-    ModificationActionsEnd = "ModificationActionsEnd",
-    /**
-     * Extension point for the personalization actions at the start of the group. These actions change the arrangement
-     * or personalization of the table at the item level, such as Expand/Collapse All Rows, Show/Hide Details,
-     * Table Settings.
-     */
-    PersonalizationActions = "PersonalizationActions",
-    /**
-     * Extension point for the personalization actions inserted after the first and before the second group
-     * of predefined actions. These actions change the arrangement or personalization of the table at the item
-     * level, such as Expand/Collapse Node, Show/Hide Details, Table Settings.
-     */
-    PersonalizationActionsMiddle = "PersonalizationActionsMiddle",
-    /**
-     * Extension point for the share actions at the start of the group. These actions allow users to share table
-     * content with another application or with the homepage as a tile, such as Send as Email, Save as Tile.
-     */
-    ShareActions = "ShareActions",
-    /**
-     * Extension point for the view actions at the start of the group. These actions change the representation
-     * of the entire table, such as View Switch, Fullscreen.
-     */
-    ViewActions = "ViewActions",
-  }
-  export default TableActionPosition;
-}
-
 declare module "sap/ui/mdc/enums/TableGrowingMode" {
   /**
    * Growing mode of the table.
@@ -9337,26 +8960,6 @@ declare module "sap/ui/mdc/enums/TableP13nMode" {
     Sort = "Sort",
   }
   export default TableP13nMode;
-}
-
-declare module "sap/ui/mdc/enums/TablePopinDisplay" {
-  /**
-   * Pop-in display mode of the table.
-   *
-   * @since 1.143
-   */
-  enum TablePopinDisplay {
-    /**
-     * The header is displayed on the first line, and the cell content is displayed on the next line.
-     */
-    Block = "Block",
-    /**
-     * The cell content is displayed next to the header on the same line. **Note:** If there is not enough space
-     * for the cell content, then it is displayed on the next line.
-     */
-    Inline = "Inline",
-  }
-  export default TablePopinDisplay;
 }
 
 declare module "sap/ui/mdc/enums/TableRowActionType" {
@@ -9517,15 +9120,12 @@ declare module "sap/ui/mdc/Field" {
    *
    *
    * 	 - In display mode, usually a {@link sap.m.Text Text} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, an {@link sap.m.ExpandableText ExpandableText }
-   *     control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getFieldInfo fieldInfo} is set and it is configured to be triggerable,
-   *     a {@link sap.m.Link Link} control is rendered. The {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines }
-   *     property is forwarded to the {@link sap.m.Link#setWrapping wrapping} property of the {@link sap.m.Link Link }
+   * 	 - If `multipleLines` is set, an {@link sap.m.ExpandableText ExpandableText} control is rendered.
+   * 	 - If `fieldInfo` is set and it is configured to be triggerable, a {@link sap.m.Link Link} control is
+   *     rendered. The `multipleLines` property is forwarded to the `wrapping` property of the {@link sap.m.Link Link }
    *     control.
    * 	 - In edit mode, usually an {@link sap.m.Input Input} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, a {@link sap.m.TextArea TextArea }
-   *     control is rendered.
+   * 	 - If `multipleLines` is set, a {@link sap.m.TextArea TextArea} control is rendered.
    * 	 - If a date type is used, a {@link sap.m.DatePicker DatePicker} control is rendered.
    * 	 - If a date/time type is used, a {@link sap.m.DateTimePicker DateTimePicker} control is rendered.
    * 	 - If a time type is used, a {@link sap.m.TimePicker TimePicker} control is rendered.
@@ -9615,7 +9215,7 @@ declare module "sap/ui/mdc/Field" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.Field` itself.
      *
-     * This event is fired when the {@link #getValue value} property of the field is changed by user interaction.
+     * This event is fired when the `value` property of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -9643,7 +9243,7 @@ declare module "sap/ui/mdc/Field" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.Field` itself.
      *
-     * This event is fired when the {@link #getValue value} property of the field is changed by user interaction.
+     * This event is fired when the `value` property of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -10003,7 +9603,7 @@ declare module "sap/ui/mdc/Field" {
     additionalValue?: any | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * This event is fired when the {@link #getValue value} property of the field is changed by user interaction.
+     * This event is fired when the `value` property of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      */
@@ -10017,8 +9617,7 @@ declare module "sap/ui/mdc/Field" {
     /**
      * The new value of the `Field`.
      *
-     * If a {@link sap.ui.mdc.field.FieldBase#getValueHelp ValueHelp} is assigned to the `Field`, the `value`
-     * is used as key for the {@link sap.ui.mdc.field.FieldBase#getValueHelp ValueHelp} items.
+     * If a `ValueHelp` is assigned to the `Field`, the `value` is used as key for the `ValueHelp` items.
      */
     value?: string;
 
@@ -10735,10 +10334,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     CSSSize,
   } from "sap/ui/core/library";
 
-  import {
-    IOverflowToolbarContent,
-    IToolbarInteractiveControl,
-  } from "sap/m/library";
+  import { IOverflowToolbarContent } from "sap/m/library";
 
   import Control1 from "sap/ui/core/Control";
 
@@ -10776,14 +10372,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
       IFormContent,
       ISemanticFormContent,
       IOverflowToolbarContent,
-      ILabelable,
-      IToolbarInteractiveControl
+      ILabelable
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_ui_core_ISemanticFormContent: boolean;
     __implements__sap_m_IOverflowToolbarContent: boolean;
     __implements__sap_ui_core_ILabelable: boolean;
-    __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
      * Constructor for a new `FieldBase`.
      *
@@ -10866,7 +10460,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * This event is fired when the value of the field is changed, for example, each time a key is pressed.
      *
-     * **Note:** This event is only triggered if the used content control has a `liveChange` event.
+     * **Note** This event is only triggered if the used content control has a `liveChange` event.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -10894,7 +10488,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * This event is fired when the value of the field is changed, for example, each time a key is pressed.
      *
-     * **Note:** This event is only triggered if the used content control has a `liveChange` event.
+     * **Note** This event is only triggered if the used content control has a `liveChange` event.
      *
      *
      * @returns Reference to `this` in order to allow method chaining
@@ -10965,7 +10559,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * This event is fired when the user presses Enter. It allows the application to implement some
      * submit logic.
      *
-     * **Note:** This event is only triggered if the field is editable.
+     * **Note** This event is only triggered if the field is editable.
      *
      * @since 1.82.0
      *
@@ -10995,7 +10589,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * This event is fired when the user presses Enter. It allows the application to implement some
      * submit logic.
      *
-     * **Note:** This event is only triggered if the field is editable.
+     * **Note** This event is only triggered if the field is editable.
      *
      * @since 1.82.0
      *
@@ -11048,13 +10642,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
       vValue: any
     ): boolean;
     /**
-     * Assigns a {@link sap.m.Label Label} control to the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.MultiValueField MultiValueField},
+     * Assigns a `Label` control to the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.MultiValueField MultiValueField},
      * or {@link sap.ui.mdc.FilterField FilterField} controls.
      *
      * The text of the label is taken from the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.MultiValueField MultiValueField},
-     * or {@link sap.ui.mdc.FilterField FilterField} controls. The {@link sap.m.Label#setLabelFor labelFor }
-     * association is set to the {@link sap.ui.mdc.Field Field}, {@link sap.ui.mdc.MultiValueField MultiValueField},
-     * or {@link sap.ui.mdc.FilterField FilterField} control.
+     * or {@link sap.ui.mdc.FilterField FilterField} controls. The `labelFor` association is set to the {@link sap.ui.mdc.Field Field},
+     * {@link sap.ui.mdc.MultiValueField MultiValueField}, or {@link sap.ui.mdc.FilterField FilterField} control.
      *
      * @since 1.62.0
      *
@@ -11248,11 +10841,10 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Returns the configuration for the additional data type.
      *
-     * For a {@link sap.ui.mdc.Field Field}, the data type is determined from the binding of the {@link sap.ui.mdc.Field#getAdditionalValue additionalValue}.
+     * For a {@link sap.ui.mdc.Field Field}, the data type is determined from the binding of the `additionalValue`.
      * For a {@link sap.ui.mdc.MultiValueField MultiValueField}, the data type is determined from the binding
-     * of the {@link sap.ui.mdc.field.MultiValueFieldItem#getDescription description} of an item. For a {@link sap.ui.mdc.FilterField FilterField},
-     * the data type is provided via the {@link sap.ui.mdc.FilterField#getAdditionalDataType additionalDataType }
-     * property.
+     * of the `description` of an item. For a {@link sap.ui.mdc.FilterField FilterField}, the data type is provided
+     * via the `additionalDataType` property.
      *
      * @since 1.118.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -11273,8 +10865,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      */
     getBaseType(): BaseType;
     /**
-     * Creates parameter for a {@link sap.ui.base.ManagedObject#event:ParseError ParseError}, {@link sap.ui.base.ManagedObject#event:ValidationError ValidationError }
-     * or {@link sap.ui.base.ManagedObject#event:ValidationSuccess ValidationSuccess} event based on the corresponding
+     * Creates parameter for a `ParseError`, `ValidationError` or `ValidationSuccess` event based on the corresponding
      * event fired on the inner control.
      *
      * The basic implementation just adds the element and error information. The `property` and `type` information
@@ -11300,9 +10891,9 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * These should be bound to a {@link sap.ui.mdc.FilterBar FilterBar} using the corresponding `propertyPath`.
      *
      * **Note:** For {@link sap.ui.mdc.FilterField FilterField} controls, the `conditions` property is used
-     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link sap.ui.mdc.FilterBar FilterBar}.
-     *  If this property is not explicitly configured, the {@link sap.ui.mdc.FilterBar FilterBar} sets a default
-     * binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
+     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link @link sap.ui.mdc.FilterBar FilterBar}.
+     *  If this property is not explicitly configured, the {@link @link sap.ui.mdc.FilterBar FilterBar} sets
+     * a default binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
      * control, the binding looks like this:
      *  `conditions="{$filters>/conditions/propertyPath}"` with the following data:
      * 	 - `$filters` as the name of the condition model
@@ -11322,10 +10913,9 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * Optional content that can be rendered.
      *
-     * Per default, depending on {@link #getEditMode editMode}, {@link #getMultipleLines multipleLines} and
-     * the used data type, a content control is rendered. For simple string types, a {@link sap.m.Text Text }
-     * control is rendered in display mode and a {@link sap.m.Input Input} control in edit mode. If a control
-     * is assigned in the `content` aggregation, this will be rendered instead.
+     * Per default, depending on `editMode`, `multipleLines` and the used data type, a content control is rendered.
+     * For simple string types, a {@link sap.m.Text Text} control is rendered in display mode and a {@link sap.m.Input Input }
+     * control in edit mode. If a control is assigned in the `content` aggregation, this will be rendered instead.
      *
      * **Note:** Bind the value-holding property of the control to `'$field>/conditions'` using {@link sap.ui.mdc.field.ConditionsType ConditionsType }
      * as type.
@@ -11342,11 +10932,11 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Gets content of aggregation {@link #getContentDisplay contentDisplay}.
      *
-     * Optional content to be rendered if the {@link #getEditMode editMode} property is set to `Display`.
+     * Optional content to be rendered if the `editMode` property is set to `Display`.
      *
-     * Per default, depending on {@link #getMultipleLines multipleLines} and the used data type, a content control
-     * is rendered in display mode. For simple string types, a {@link sap.m.Text Text} control is rendered in
-     * display mode. If a control is assigned in the `contentDisplay` aggregation, this will be rendered instead.
+     * Per default, depending on `multipleLines` and the used data type, a content control is rendered in display
+     * mode. For simple string types, a {@link sap.m.Text Text} control is rendered in display mode. If a control
+     * is assigned in the `contentDisplay` aggregation, this will be rendered instead.
      *
      * **Note:** If a control is assigned to the `content` aggregation, this one is ignored.
      *
@@ -11367,11 +10957,11 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Gets content of aggregation {@link #getContentEdit contentEdit}.
      *
-     * Optional content to be rendered if the {@link #getEditMode editMode} property is not set to `Display`.
+     * Optional content to be rendered if the `editMode` property is not set to `Display`.
      *
-     * Per default, depending on {@link #getMultipleLines multipleLines} and the used data type, a content control
-     * is rendered in edit mode. For simple string types, an {@link sap.m.Input Input} control is rendered in
-     * edit mode. If a control is assigned in the `contentEdit` aggregation, this will be rendered instead.
+     * Per default, depending on `multipleLines` and the used data type, a content control is rendered in edit
+     * mode. For simple string types, an {@link sap.m.Input Input} control is rendered in edit mode. If a control
+     * is assigned in the `contentEdit` aggregation, this will be rendered instead.
      *
      * **Note:** If a control is assigned to the `content` aggregation, this one is ignored.
      *
@@ -11414,7 +11004,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Gets current value of property {@link #getDataTypeConstraints dataTypeConstraints}.
      *
-     * The constraints of the type specified in {@link #setDataType dataType}.
+     * The constraints of the type specified in `dataType`.
      *
      *
      * @returns Value of property `dataTypeConstraints`
@@ -11423,7 +11013,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Gets current value of property {@link #getDataTypeFormatOptions dataTypeFormatOptions}.
      *
-     * The format options of the type specified in {@link #setDataType dataType}.
+     * The format options of the type specified in `dataType`.
      *
      *
      * @returns Value of property `dataTypeFormatOptions`
@@ -11506,7 +11096,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * @since 1.126.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
-     * @returns returns a `Promise` waiting for ongoing formatting
+     * @returns returns a promise waiting for ongoing formatting
      */
     getFormattingPromise(): undefined | Promise<any>;
     /**
@@ -11531,7 +11121,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * The default value of -1 indicates that an unlimited number of conditions can be defined.
      *
-     * **Note:** If the data type used doesn't support multiple conditions, an error is thrown.
+     * **Note** If the data type used doesn't support multiple conditions, an error is thrown.
      *
      * Default value is `-1`.
      *
@@ -11548,7 +11138,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * This property is only used for single-value fields.
      *
-     * **Note:** If the data type used doesn't support multiple lines, an error is thrown.
+     * **Note** If the data type used doesn't support multiple lines, an error is thrown.
      *
      * Default value is `false`.
      *
@@ -11562,7 +11152,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
-     * @returns Configuration information for the {@link sap.m.IOverflowToolbarContent} interface.
+     * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
      */
     getOverflowToolbarConfig(): object;
     /**
@@ -11608,10 +11198,10 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * If set, an empty `Field` renders an empty indicator in display mode.
      *
-     * This property only takes effect if {@link #setEditMode editMode} is set to `Display`.
+     * This property only takes effect if `editMode` is set to `Display`.
      *
-     * **Note:** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
-     * show nothing, depending on the {@link #setDisplay display} settings and assigned description or {@link #setValueHelp ValueHelp}.
+     * **Note** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
+     * show nothing, depending on the `display` settings and assigned description or `ValueHelp`.
      *
      * Default value is `false`.
      *
@@ -11677,8 +11267,8 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * Visualizes the validation state of the control, for example, `Error`, `Warning` or `Success`.
      *
      * **Note:** The visualization of the `ValueState` property is handled by the inner rendered control. If
-     * a control is set (using {@link #setContent content}, {@link #setContentEdit contentEdit}, or {@link #setContentDisplay contentDisplay}),
-     * this control needs to support the `valueState` behavior, otherwise `valueState` is not visualized.
+     * a control is set (using `content`, `contentEdit`, or `contentDisplay`), this control needs to support
+     * the `valueState` behavior, otherwise `valueState` is not visualized.
      *
      * Default value is `None`.
      *
@@ -11687,7 +11277,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      */
     getValueState(): ValueState;
     /**
-     * Gets the `ValueState` for content controls
+     * Gets the ValueState for content controls
      *
      * @since 1.138.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -11720,7 +11310,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      */
     getWidth(): CSSSize;
     /**
-     * Handler of the {@link sap.ui.base.ManagedObject#event:modelContextChange modelContextChange} event.
+     * Handler of the `ModelContextChange` event.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      */
@@ -11742,12 +11332,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * Returns the user interaction state of the control.
      *
      * If the user starts typing or navigates via arrow keys in a value help, the shown value might be updated.
-     * But as long as the user has not left the field or pressed the Enter key, the current user
-     * input will not be validated or updated or an event fired.
+     * But as long as the user has not left the field or pressed the Enter key, the current user input will
+     * not be validated or updated or an event fired.
      *
      * As long as the user is interacting with the field, this function returns `true`. If the user interaction
-     * has been completed because the user has left the field, pressed the Enter key, or chosen a
-     * value from the value help, the function returns `false`.
+     * has been completed because the user has left the field, pressed the Enter key, or chosen a value from
+     * the value help, the function returns `false`.
      *
      * @since 1.117.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -11783,8 +11373,8 @@ declare module "sap/ui/mdc/field/FieldBase" {
     isFieldDestroyed(): boolean;
     /**
      * Returns whether the given property value is initial and has not been explicitly set or no binding exist.
-     * Even after setting the default value or setting `null`/`undefined` (which also causes the default value
-     * to be set), the property is no longer initial. A property can be reset to initial state by calling `{@link sap.ui.base.ManagedObject#resetProperty resetProperty}(sPropertyName)`.
+     * Even after setting the default value or setting null/undefined (which also causes the default value to
+     * be set), the property is no longer initial. A property can be reset to initial state by calling `resetProperty(sPropertyName)`.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
@@ -11858,13 +11448,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
      */
     resetInvalidInput(
       /**
-       * If set to `true` the {@link #getValueState ValueState} and {@link #getValueStateText ValueStateText }
-       * is removed
+       * If set to `true` the `ValueState` and `ValueStateText` is removed
        */
       bRemoveUIMessage: boolean
     ): void;
     /**
-     * Resets the `ValueState` for content controls
+     * Resets the ValueState for content controls
      *
      * @since 1.138.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -11878,9 +11467,9 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * These should be bound to a {@link sap.ui.mdc.FilterBar FilterBar} using the corresponding `propertyPath`.
      *
      * **Note:** For {@link sap.ui.mdc.FilterField FilterField} controls, the `conditions` property is used
-     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link sap.ui.mdc.FilterBar FilterBar}.
-     *  If this property is not explicitly configured, the {@link sap.ui.mdc.FilterBar FilterBar} sets a default
-     * binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
+     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link @link sap.ui.mdc.FilterBar FilterBar}.
+     *  If this property is not explicitly configured, the {@link @link sap.ui.mdc.FilterBar FilterBar} sets
+     * a default binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
      * control, the binding looks like this:
      *  `conditions="{$filters>/conditions/propertyPath}"` with the following data:
      * 	 - `$filters` as the name of the condition model
@@ -11964,7 +11553,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Sets a new value for property {@link #getDataTypeConstraints dataTypeConstraints}.
      *
-     * The constraints of the type specified in {@link #setDataType dataType}.
+     * The constraints of the type specified in `dataType`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -11980,7 +11569,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Sets a new value for property {@link #getDataTypeFormatOptions dataTypeFormatOptions}.
      *
-     * The format options of the type specified in {@link #setDataType dataType}.
+     * The format options of the type specified in `dataType`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12115,7 +11704,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * The default value of -1 indicates that an unlimited number of conditions can be defined.
      *
-     * **Note:** If the data type used doesn't support multiple conditions, an error is thrown.
+     * **Note** If the data type used doesn't support multiple conditions, an error is thrown.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12139,7 +11728,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * This property is only used for single-value fields.
      *
-     * **Note:** If the data type used doesn't support multiple lines, an error is thrown.
+     * **Note** If the data type used doesn't support multiple lines, an error is thrown.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12198,10 +11787,10 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * If set, an empty `Field` renders an empty indicator in display mode.
      *
-     * This property only takes effect if {@link #setEditMode editMode} is set to `Display`.
+     * This property only takes effect if `editMode` is set to `Display`.
      *
-     * **Note:** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
-     * show nothing, depending on the {@link #setDisplay display} settings and assigned description or {@link #setValueHelp ValueHelp}.
+     * **Note** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
+     * show nothing, depending on the `display` settings and assigned description or `ValueHelp`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12276,8 +11865,8 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * Visualizes the validation state of the control, for example, `Error`, `Warning` or `Success`.
      *
      * **Note:** The visualization of the `ValueState` property is handled by the inner rendered control. If
-     * a control is set (using {@link #setContent content}, {@link #setContentEdit contentEdit}, or {@link #setContentDisplay contentDisplay}),
-     * this control needs to support the `valueState` behavior, otherwise `valueState` is not visualized.
+     * a control is set (using `content`, `contentEdit`, or `contentDisplay`), this control needs to support
+     * the `valueState` behavior, otherwise `valueState` is not visualized.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -12293,7 +11882,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
       sValueState?: ValueState | keyof typeof ValueState
     ): this;
     /**
-     * Sets the `ValueState` for content controls
+     * Sets the ValueState for content controls
      *
      * @since 1.138.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -12346,8 +11935,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
       sWidth?: CSSSize
     ): this;
     /**
-     * Checks if a condition update needs to fire a {@link sap.ui.base.ManagedObject#event:ValidationSuccess ValidationSuccess }
-     * event.
+     * Checks if a condition update needs to fire a `ValidationSuccess` event.
      *
      * This is required in {@link sap.ui.mdc.field.Field Field} if the condition update doesn't lead to an update
      * of the {@link sap.ui.mdc.field.Field#setValue value} property. (If only description or payload is changed.)
@@ -12355,8 +11943,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * @since 1.142.0
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
-     * @returns `true` if the {@link sap.ui.base.ManagedObject#event:ValidationSuccess ValidationSuccess} event
-     * is fired
+     * @returns `true` if the `ValidationSuccess` event is fired
      */
     shouldFireValidationSuccessOnConditionUpdate(
       /**
@@ -12403,12 +11990,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
     dataType?: string | PropertyBindingInfo;
 
     /**
-     * The constraints of the type specified in {@link #setDataType dataType}.
+     * The constraints of the type specified in `dataType`.
      */
     dataTypeConstraints?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * The format options of the type specified in {@link #setDataType dataType}.
+     * The format options of the type specified in `dataType`.
      */
     dataTypeFormatOptions?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -12465,8 +12052,8 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * Visualizes the validation state of the control, for example, `Error`, `Warning` or `Success`.
      *
      * **Note:** The visualization of the `ValueState` property is handled by the inner rendered control. If
-     * a control is set (using {@link #setContent content}, {@link #setContentEdit contentEdit}, or {@link #setContentDisplay contentDisplay}),
-     * this control needs to support the `valueState` behavior, otherwise `valueState` is not visualized.
+     * a control is set (using `content`, `contentEdit`, or `contentDisplay`), this control needs to support
+     * the `valueState` behavior, otherwise `valueState` is not visualized.
      */
     valueState?:
       | (ValueState | keyof typeof ValueState)
@@ -12491,7 +12078,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * This property is only used for single-value fields.
      *
-     * **Note:** If the data type used doesn't support multiple lines, an error is thrown.
+     * **Note** If the data type used doesn't support multiple lines, an error is thrown.
      */
     multipleLines?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -12500,7 +12087,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * The default value of -1 indicates that an unlimited number of conditions can be defined.
      *
-     * **Note:** If the data type used doesn't support multiple conditions, an error is thrown.
+     * **Note** If the data type used doesn't support multiple conditions, an error is thrown.
      */
     maxConditions?: int | PropertyBindingInfo | `{${string}}`;
 
@@ -12510,9 +12097,9 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * These should be bound to a {@link sap.ui.mdc.FilterBar FilterBar} using the corresponding `propertyPath`.
      *
      * **Note:** For {@link sap.ui.mdc.FilterField FilterField} controls, the `conditions` property is used
-     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link sap.ui.mdc.FilterBar FilterBar}.
-     *  If this property is not explicitly configured, the {@link sap.ui.mdc.FilterBar FilterBar} sets a default
-     * binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
+     * to bind {@link sap.ui.mdc.FilterField FilterField} to its parent {@link @link sap.ui.mdc.FilterBar FilterBar}.
+     *  If this property is not explicitly configured, the {@link @link sap.ui.mdc.FilterBar FilterBar} sets
+     * a default binding. For example, for a {@link sap.ui.mdc.FilterField FilterField} control inside a {@link sap.ui.mdc.FilterBar FilterBar }
      * control, the binding looks like this:
      *  `conditions="{$filters>/conditions/propertyPath}"` with the following data:
      * 	 - `$filters` as the name of the condition model
@@ -12554,10 +12141,10 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * If set, an empty `Field` renders an empty indicator in display mode.
      *
-     * This property only takes effect if {@link #setEditMode editMode} is set to `Display`.
+     * This property only takes effect if `editMode` is set to `Display`.
      *
-     * **Note:** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
-     * show nothing, depending on the {@link #setDisplay display} settings and assigned description or {@link #setValueHelp ValueHelp}.
+     * **Note** Empty means the `Field` holds no value. If an empty string is a valid value, the `Field` might
+     * show nothing, depending on the `display` settings and assigned description or `ValueHelp`.
      *
      * @since 1.85.0
      */
@@ -12566,10 +12153,9 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Optional content that can be rendered.
      *
-     * Per default, depending on {@link #getEditMode editMode}, {@link #getMultipleLines multipleLines} and
-     * the used data type, a content control is rendered. For simple string types, a {@link sap.m.Text Text }
-     * control is rendered in display mode and a {@link sap.m.Input Input} control in edit mode. If a control
-     * is assigned in the `content` aggregation, this will be rendered instead.
+     * Per default, depending on `editMode`, `multipleLines` and the used data type, a content control is rendered.
+     * For simple string types, a {@link sap.m.Text Text} control is rendered in display mode and a {@link sap.m.Input Input }
+     * control in edit mode. If a control is assigned in the `content` aggregation, this will be rendered instead.
      *
      * **Note:** Bind the value-holding property of the control to `'$field>/conditions'` using {@link sap.ui.mdc.field.ConditionsType ConditionsType }
      * as type.
@@ -12585,11 +12171,11 @@ declare module "sap/ui/mdc/field/FieldBase" {
     content?: Control1;
 
     /**
-     * Optional content to be rendered if the {@link #getEditMode editMode} property is not set to `Display`.
+     * Optional content to be rendered if the `editMode` property is not set to `Display`.
      *
-     * Per default, depending on {@link #getMultipleLines multipleLines} and the used data type, a content control
-     * is rendered in edit mode. For simple string types, an {@link sap.m.Input Input} control is rendered in
-     * edit mode. If a control is assigned in the `contentEdit` aggregation, this will be rendered instead.
+     * Per default, depending on `multipleLines` and the used data type, a content control is rendered in edit
+     * mode. For simple string types, an {@link sap.m.Input Input} control is rendered in edit mode. If a control
+     * is assigned in the `contentEdit` aggregation, this will be rendered instead.
      *
      * **Note:** If a control is assigned to the `content` aggregation, this one is ignored.
      *
@@ -12609,11 +12195,11 @@ declare module "sap/ui/mdc/field/FieldBase" {
     contentEdit?: Control1;
 
     /**
-     * Optional content to be rendered if the {@link #getEditMode editMode} property is set to `Display`.
+     * Optional content to be rendered if the `editMode` property is set to `Display`.
      *
-     * Per default, depending on {@link #getMultipleLines multipleLines} and the used data type, a content control
-     * is rendered in display mode. For simple string types, a {@link sap.m.Text Text} control is rendered in
-     * display mode. If a control is assigned in the `contentDisplay` aggregation, this will be rendered instead.
+     * Per default, depending on `multipleLines` and the used data type, a content control is rendered in display
+     * mode. For simple string types, a {@link sap.m.Text Text} control is rendered in display mode. If a control
+     * is assigned in the `contentDisplay` aggregation, this will be rendered instead.
      *
      * **Note:** If a control is assigned to the `content` aggregation, this one is ignored.
      *
@@ -12647,7 +12233,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      *
      * **Note:** If the field is inside of a table, do not set the `ValueHelp` instance as `dependent` to the
      * field. If you do, every field instance in every table row gets a clone of it. Put the `ValueHelp` instance
-     * e.g. as dependent on the table or page. The `ValueHelp` instance must be somewhere in the control tree,
+     * e.g. as dependent on the table or page. The `FieldHelp` instance must be somewhere in the control tree,
      * otherwise there might be rendering or update issues.
      *
      * **Note:** For `Boolean` fields, no `ValueHelp` should be added, but a default `ValueHelp` used instead.
@@ -12659,14 +12245,12 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * Optional `ValueHelp`.
      *
-     * This is an association that allows the usage of one {@link sap.ui.mdc.ValueHelp ValueHelp} instance for
-     * multiple fields.
+     * This is an association that allows the usage of one `ValueHelp` instance for multiple fields.
      *
-     * **Note:** If the field is inside of a table, do not set the {@link sap.ui.mdc.ValueHelp ValueHelp} instance
-     * as {@link sap.ui.core.Element#addDependent dependent} to the field. If you do, every field instance in
-     * every table row gets a clone of it. Put the {@link sap.ui.mdc.ValueHelp ValueHelp} instance e.g. as {@link sap.ui.core.Element#addDependent dependent }
-     * on the table or page. The {@link sap.ui.mdc.ValueHelp ValueHelp} instance must be somewhere in the control
-     * tree, otherwise there might be rendering or update issues.
+     * **Note:** If the field is inside of a table, do not set the `ValueHelp` instance as `dependent` to the
+     * field. If you do, every field instance in every table row gets a clone of it. Put the `ValueHelp` instance
+     * e.g. as dependent on the table or page. The `ValueHelp` instance must be somewhere in the control tree,
+     * otherwise there might be rendering or update issues.
      *
      * **Note:** For `Boolean` fields, no `ValueHelp` should be added, but a default `ValueHelp` used instead.
      */
@@ -12680,7 +12264,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
     /**
      * This event is fired when the value of the field is changed, for example, each time a key is pressed.
      *
-     * **Note:** This event is only triggered if the used content control has a `liveChange` event.
+     * **Note** This event is only triggered if the used content control has a `liveChange` event.
      */
     liveChange?: (oEvent: FieldBase$LiveChangeEvent) => void;
 
@@ -12693,7 +12277,7 @@ declare module "sap/ui/mdc/field/FieldBase" {
      * This event is fired when the user presses Enter. It allows the application to implement some
      * submit logic.
      *
-     * **Note:** This event is only triggered if the field is editable.
+     * **Note** This event is only triggered if the field is editable.
      *
      * @since 1.82.0
      */
@@ -13014,7 +12598,7 @@ declare module "sap/ui/mdc/field/FieldInfoBase" {
      * Returns the content of the popover.
      *
      *
-     * @returns `Promise` with a popover content of type sap.ui.core.Control as result
+     * @returns `Promise` with a popover content of type sap.ui.Control as result
      */
     getContent(
       /**
@@ -13502,17 +13086,13 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
 
   import InvisibleText from "sap/ui/core/InvisibleText";
 
-  import { MessageType, ID } from "sap/ui/core/library";
-
-  import Message from "sap/ui/core/message/Message";
-
   import FilterBarValidationStatus from "sap/ui/mdc/enums/FilterBarValidationStatus";
 
   import FilterField from "sap/ui/mdc/FilterField";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import Message1 from "sap/ui/core/Message";
+  import { ID } from "sap/ui/core/library";
 
   import VariantManagement from "sap/ui/fl/variants/VariantManagement";
 
@@ -13611,28 +13191,6 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
        */
       oInvisibleText: InvisibleText
     ): void;
-    /**
-     * Adds a message to the {@link sap.ui.model.message.MessageModel MessageModel} for a `propertyKey`. The
-     * message is displayed on the corresponding {@link sap.ui.mdc.FilterField FilterField}.
-     *
-     * @since 1.147
-     *
-     * @returns The created message object
-     */
-    addMessage(
-      /**
-       * The `propertyKey` of the {@link sap.ui.mdc.FilterField FilterField}
-       */
-      sPropertyKey: string,
-      /**
-       * The message text
-       */
-      sMessage: string,
-      /**
-       * The message type
-       */
-      sMessageType: MessageType | keyof typeof MessageType
-    ): Message;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:filtersChanged filtersChanged} event of this
      * `sap.ui.mdc.filterbar.FilterBarBase`.
@@ -13820,19 +13378,6 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
       mParameters?: FilterBarBase$SearchEventParameters
     ): this;
     /**
-     * Updates the Adapt Filters button text based on the number of assigned filters.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns text for the Adapt Filters button
-     */
-    getAdaptFiltersButtonText(
-      /**
-       * number of assigned filters
-       */
-      iFilterCount: int
-    ): string;
-    /**
      * Gets the labels of all filters with a value assignment.
      *
      * **Note:** Filters annotated with `hiddenFilters` will not be considered.
@@ -13879,10 +13424,8 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
      * Gets current value of property {@link #getDelegate delegate}.
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/FilterBarDelegate FilterBarDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -13940,19 +13483,6 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
      * @returns Value of property `liveMode`
      */
     getLiveMode(): boolean;
-    /**
-     * Returns all messages associated with the given `propertyKey` from the {@link sap.ui.model.message.MessageModel MessageModel}.
-     *
-     * @since 1.147
-     *
-     * @returns Array of messages for the given `propertyKey`
-     */
-    getMessages(
-      /**
-       * The `propertyKey` of the {@link sap.ui.mdc.FilterField FilterField}
-       */
-      sPropertyKey: string
-    ): Message[];
     /**
      * Gets the value of the basic search condition.
      *
@@ -14031,30 +13561,6 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
      */
     initializedWithMetadata(): Promise<any>;
     /**
-     * Removes a given message from the {@link sap.ui.model.message.MessageModel MessageModel}. The message
-     * is removed from the corresponding {@link sap.ui.mdc.FilterField FilterField}.
-     *
-     * @since 1.147
-     */
-    removeMessage(
-      /**
-       * The message to remove
-       */
-      oMessage: Message1
-    ): void;
-    /**
-     * Removes all messages for the given `propertyKey` from the {@link sap.ui.model.message.MessageModel MessageModel}.
-     * Clears the messages from the corresponding {@link sap.ui.mdc.FilterField FilterField}.
-     *
-     * @since 1.147
-     */
-    removeMessages(
-      /**
-       * The `propertyKey` of the {@link sap.ui.mdc.FilterField FilterField}
-       */
-      sPropertyKey: string
-    ): void;
-    /**
      * Sets the aggregated {@link #getBasicSearchField basicSearchField}.
      *
      *
@@ -14070,10 +13576,8 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
      * Sets a new value for property {@link #getDelegate delegate}.
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/FilterBarDelegate FilterBarDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -14227,10 +13731,8 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
   export interface $FilterBarBaseSettings extends $ControlSettings {
     /**
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
-     *  The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
-     * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/FilterBarDelegate FilterBarDelegate}.
-     *
+     *  The object has the following properties:
+     * 	 - `name` defines the path to the `Delegate` module
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
      *      Sample delegate object:
      * ```javascript
@@ -14278,16 +13780,11 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
 
     /**
      * Specifies the filter metadata.
-     *  The format is the same as the return type of the {@link module:sap/ui/mdc/FilterBarDelegate.fetchProperties fetchProperties }
-     * delegate function.
-     *  Properties specified here must be consistent with properties returned by the {@link module:sap/ui/mdc/FilterBarDelegate.fetchProperties fetchProperties }
-     * callback, otherwise validation errors might occur.
-     *  Metadata for initially rendered {@link sap.ui.mdc.FilterField FilterFields} (those in the `filterItems`
-     * aggregation) should be specified here, rather than in the `FilterField` configuration.
      *  **Note**: This property must not be bound.
+     *  **Note**: This property is used exclusively for SAPUI5 flexibility/ Fiori Elements. Do not use it otherwise.
      *  **Node**: Please check {@link sap.ui.mdc.filterbar.PropertyInfo} for more information about the supported
-     * inner elements. **Note**: Existing properties (set via {@link #setPropertyInfo setPropertyInfo}) must
-     * not be removed and their attributes must not be changed during the {@link module:sap/ui/mdc/FilterBarDelegate.fetchProperties fetchProperties }
+     * inner elements. **Note**: Existing properties (set via `sap.ui.mdc.filterbar.FilterBarBase#setPropertyInfo`)
+     * must not be removed and their attributes must not be changed during the {@link module:sap/ui/mdc/FilterBarDelegate.fetchProperties fetchProperties }
      * callback. Otherwise validation errors might occur whenever personalization-related control features (such
      * as the opening of any personalization dialog) are activated.
      *
@@ -14402,9 +13899,9 @@ declare module "sap/ui/mdc/filterbar/FilterBarBase" {
 declare module "sap/ui/mdc/filterbar/IFilterContainer" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
-  import Control from "sap/ui/core/Control";
-
   import FilterField from "sap/ui/mdc/FilterField";
+
+  import Control from "sap/ui/core/Control";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
@@ -14456,17 +13953,6 @@ declare module "sap/ui/mdc/filterbar/IFilterContainer" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
-    /**
-     * Adds a button control to the inner layout of the `IFilterContainer`.
-     *
-     * @since 1.144
-     */
-    addButton(
-      /**
-       * Control that is added
-       */
-      oControl: Control
-    ): void;
     /**
      * Overwrites the default exit to clean up the created layout properly.
      */
@@ -14638,21 +14124,19 @@ declare module "sap/ui/mdc/FilterField" {
 
   /**
    * The `FilterField` control is used to filter data based on the conditions. The conditions are managed
-   * in the corresponding {@link sap.ui.mdc.FilterBar FilterBar}. That is why the {@link sap.ui.mdc.field.FieldBase#bindConditions conditions }
-   * property must be bound to the related conditions in the {@link sap.ui.mdc.FilterBar FilterBar}. The type
-   * of this data must be defined in the {@link sap.ui.mdc.field.FieldBase#setDataType dataType} property.
+   * in the corresponding {@link sap.ui.mdc.FilterBar FilterBar}. That is why the `conditions` property must
+   * be bound to the related conditions in the {@link sap.ui.mdc.FilterBar FilterBar}. The type of this data
+   * must be defined in the `dataType` property.
    *
    * Based on the data type settings, a default control is rendered by the `FilterField` as follows:
    *
    *
    * 	 - In display mode, usually a {@link sap.m.Text Text} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, an {@link sap.m.ExpandableText ExpandableText }
-   *     control is rendered.
+   * 	 - If `multipleLines` is set, an {@link sap.m.ExpandableText ExpandableText} control is rendered.
    * 	 - If multiple values are allowed, a {@link sap.m.Tokenizer Tokenizer} control is rendered.
    * 	 - In edit mode, usually an {@link sap.m.Input Input} control is rendered.
    * 	 - If multiple values are allowed, a {@link sap.m.MultiInput MultiInput} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, a {@link sap.m.TextArea TextArea }
-   *     control is rendered.
+   * 	 - If `multipleLines` is set, a {@link sap.m.TextArea TextArea} control is rendered.
    * 	 - If a date type or a date/time type is used and only one condition is supported, a {@link sap.m.DynamicDateRange DynamicDateRange }
    *     control is rendered.
    * 	 - If a date type is used and only single values are allowed, a {@link sap.m.DatePicker DatePicker }
@@ -14745,8 +14229,8 @@ declare module "sap/ui/mdc/FilterField" {
     /**
      * Adds an operator to the list of known operators.
      *
-     * **Note:** If no operator is set, the used {@link sap.ui.mdc.field.FieldBase#getDataType dataType} of
-     * the `FilterField` defines the set of default operators. The standard operators are mentioned in {@link sap.ui.mdc.enums.OperatorName OperatorName}.
+     * **Note**: If no operator is set, the used `datatType` of the `FilterField` defines the set of default
+     * operators. The standard operators are mentioned in {@link sap.ui.mdc.enums.OperatorName OperatorName}.
      *
      *
      * @returns Reference to `this` to allow method chaining
@@ -14760,7 +14244,7 @@ declare module "sap/ui/mdc/FilterField" {
     /**
      * Adds an array of operators to the list of known operators.
      *
-     * **Note:** `aOperators` can be the name of an {@link sap.ui.mdc.condition.Operator Operator}, the instance
+     * **Note**: `aOperators` can be the name of an {@link sap.ui.mdc.condition.Operator Operator}, the instance
      * itself, or multiple operators inside an array. The standard operators are mentioned in {@link sap.ui.mdc.enums.OperatorName OperatorName}.
      *
      *
@@ -14778,8 +14262,7 @@ declare module "sap/ui/mdc/FilterField" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.FilterField` itself.
      *
-     * This event is fired when the {@link sap.ui.mdc.field.FieldBase#getConditions conditions} property of
-     * the `FilterField` is changed by a user interaction.
+     * This event is fired when the `conditions` property of the `FilterField` is changed by a user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -14807,8 +14290,7 @@ declare module "sap/ui/mdc/FilterField" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.FilterField` itself.
      *
-     * This event is fired when the {@link sap.ui.mdc.field.FieldBase#getConditions conditions} property of
-     * the `FilterField` is changed by a user interaction.
+     * This event is fired when the `conditions` property of the `FilterField` is changed by a user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -14875,7 +14357,7 @@ declare module "sap/ui/mdc/FilterField" {
      * Default operator name for conditions. If empty, the relevant default operator depending on the data type
      * used is taken.
      *
-     * **Note:** `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
+     * **Note**: `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
      * instance itself.
      *
      * @since 1.88.0
@@ -14932,7 +14414,7 @@ declare module "sap/ui/mdc/FilterField" {
     /**
      * Removes all given operators from the list of known operators.
      *
-     * **Note:** `aOperators` can be the name of an {@link sap.ui.mdc.condition.Operator Operator}, the instance
+     * **Note**: `aOperators` can be the name of an {@link sap.ui.mdc.condition.Operator Operator}, the instance
      * itself, or multiple operators inside an array. The standard operators are mentioned in {@link sap.ui.mdc.enums.OperatorName OperatorName}.
      */
     removeOperators(
@@ -14967,7 +14449,7 @@ declare module "sap/ui/mdc/FilterField" {
      * Default operator name for conditions. If empty, the relevant default operator depending on the data type
      * used is taken.
      *
-     * **Note:** `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
+     * **Note**: `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
      * instance itself.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
@@ -15054,7 +14536,7 @@ declare module "sap/ui/mdc/FilterField" {
      * Default operator name for conditions. If empty, the relevant default operator depending on the data type
      * used is taken.
      *
-     * **Note:** `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
+     * **Note**: `defaultOperator` can be the name of an {@link sap.ui.mdc.condition.Operator Operator} or the
      * instance itself.
      *
      * @since 1.88.0
@@ -15079,8 +14561,7 @@ declare module "sap/ui/mdc/FilterField" {
     additionalDataType?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * This event is fired when the {@link sap.ui.mdc.field.FieldBase#getConditions conditions} property of
-     * the `FilterField` is changed by a user interaction.
+     * This event is fired when the `conditions` property of the `FilterField` is changed by a user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      */
@@ -15161,7 +14642,7 @@ declare module "sap/ui/mdc/Geomap" {
     __implements__sap_ui_mdc_IFilterSource: boolean;
     __implements__sap_ui_mdc_IxState: boolean;
     /**
-     * Constructor for a new Geomap.
+     * Constructor for a new GeoMap.
      *
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
@@ -15176,7 +14657,7 @@ declare module "sap/ui/mdc/Geomap" {
       mSettings?: $GeomapSettings
     );
     /**
-     * Constructor for a new Geomap.
+     * Constructor for a new GeoMap.
      *
      * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
      * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
@@ -15348,7 +14829,7 @@ declare module "sap/ui/mdc/Geomap" {
      *
      * Default value is `...see text or source`.
      *
-     * @experimental As of version 1.142.
+     * @experimental
      *
      * @returns Value of property `delegate`
      */
@@ -15551,7 +15032,7 @@ declare module "sap/ui/mdc/Geomap" {
      *
      * Default value is `...see text or source`.
      *
-     * @experimental As of version 1.142.
+     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -15723,9 +15204,9 @@ declare module "sap/ui/mdc/Geomap" {
     ): this;
   }
   /**
-   * An object literal describing a data property in the context of a {@link sap.ui.mdc.Geomap}.
+   * An object literal describing a data property in the context of a {@link sap.ui.mdc.GeoMap}.
    *
-   * When specifying the `PropertyInfo` objects in the {@link sap.ui.mdc.Geomap#getPropertyInfo propertyInfo }
+   * When specifying the `PropertyInfo` objects in the {@link sap.ui.mdc.GeoMap#getPropertyInfo propertyInfo }
    * property, the following attributes need to be specified:
    * 	 - `key`
    * 	 - `label`
@@ -15844,7 +15325,7 @@ declare module "sap/ui/mdc/Geomap" {
      * that).
      *  Do not bind or modify the module. This property can only be configured during control initialization.
      *
-     * @experimental As of version 1.142.
+     * @experimental
      */
     delegate?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -15853,7 +15334,7 @@ declare module "sap/ui/mdc/Geomap" {
      *  **Note:** This property must not be bound.
      *  **Note:** This property is exclusively used for handling SAPUI5 flexibility changes. Do not use it otherwise.
      *  **Note**: Existing properties (set via `sap.ui.mdc.Geomap#setPropertyInfo`) must not be removed and
-     * their attributes must not be changed during the {@link module:sap/ui/mdc/GeomapDelegate.fetchProperties fetchProperties }
+     * their attributes must not be changed during the {@link module:sap/ui/mdc/GeoMapDelegate.fetchProperties fetchProperties }
      * callback. Otherwise validation errors might occur whenever personalization-related control features (such
      * as the opening of any personalization dialog) are activated.
      *
@@ -16734,11 +16215,9 @@ declare module "sap/ui/mdc/MultiValueField" {
    *
    *
    * 	 - In display mode, usually a {@link sap.m.Tokenizer Tokenizer} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, an {@link sap.m.ExpandableText ExpandableText }
-   *     control is rendered.
+   * 	 - If `multipleLines` is set, an {@link sap.m.ExpandableText ExpandableText} control is rendered.
    * 	 - In edit mode, usually a {@link sap.m.MultiInput MultiInput} control is rendered.
-   * 	 - If {@link sap.ui.mdc.field.FieldBase#getMultipleLines multipleLines} is set, a {@link sap.m.TextArea TextArea }
-   *     control is rendered.
+   * 	 - If `multipleLines` is set, a {@link sap.m.TextArea TextArea} control is rendered.
    *
    * @since 1.93.0
    */
@@ -16829,7 +16308,7 @@ declare module "sap/ui/mdc/MultiValueField" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.MultiValueField` itself.
      *
-     * This event is fired when the {@link #getItems items} aggregation of the field is changed by user interaction.
+     * This event is fired when the `items` aggregation of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -16857,7 +16336,7 @@ declare module "sap/ui/mdc/MultiValueField" {
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
      * otherwise it will be bound to this `sap.ui.mdc.MultiValueField` itself.
      *
-     * This event is fired when the {@link #getItems items} aggregation of the field is changed by user interaction.
+     * This event is fired when the `items` aggregation of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      *
@@ -17019,6 +16498,7 @@ declare module "sap/ui/mdc/MultiValueField" {
      *
      * Default value is `...see text or source`.
      *
+     * @experimental
      *
      * @returns Value of property `delegate`
      */
@@ -17187,6 +16667,7 @@ declare module "sap/ui/mdc/MultiValueField" {
      *
      * Default value is `...see text or source`.
      *
+     * @experimental
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -17260,6 +16741,8 @@ declare module "sap/ui/mdc/MultiValueField" {
      *  **Note:** Ensure that the related file can be requested (any required library has to be loaded before
      * that).
      *  Do not bind or modify the module. This property can only be configured during control initialization.
+     *
+     * @experimental
      */
     delegate?: object | PropertyBindingInfo | `{${string}}`;
 
@@ -17277,7 +16760,7 @@ declare module "sap/ui/mdc/MultiValueField" {
       | `{${string}}`;
 
     /**
-     * This event is fired when the {@link #getItems items} aggregation of the field is changed by user interaction.
+     * This event is fired when the `items` aggregation of the field is changed by user interaction.
      *
      * **Note** This event is only triggered if the used content control has a change event.
      */
@@ -17291,9 +16774,8 @@ declare module "sap/ui/mdc/MultiValueField" {
     /**
      * The new items of the `MultiValueField` control.
      *
-     * If a {@link sap.ui.mdc.field.FieldBase#getValueHelp ValueHelp} element is assigned to the `MultiValueField`
-     * control, the {@link sap.ui.mdc.field.MultiValueFieldItem#getKey key} of the items is used as key for
-     * the {@link sap.ui.mdc.field.FieldBase#getValueHelp ValueHelp} items.
+     * If a `ValueHelp` element is assigned to the `MultiValueField` control, the `key` of the items is used
+     * as key for the `ValueHelp` items.
      */
     items?: MultiValueFieldItem[];
 
@@ -17558,19 +17040,6 @@ declare module "sap/ui/mdc/Table" {
      * @returns Metadata object describing this class
      */
     static getMetadata(): ElementMetadata;
-    /**
-     * Adds some tableAction to the aggregation {@link #getTableActions tableActions}.
-     *
-     * @since 1.143
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addTableAction(
-      /**
-       * The tableAction to add; if empty, nothing is inserted
-       */
-      oTableAction: Control1
-    ): this;
     /**
      * Attaches event handler `fnFunction` to the {@link #event:beforeExport beforeExport} event of this `sap.ui.mdc.Table`.
      *
@@ -17877,14 +17346,6 @@ declare module "sap/ui/mdc/Table" {
      */
     destroyRowSettings(): this;
     /**
-     * Destroys all the tableActions in the aggregation {@link #getTableActions tableActions}.
-     *
-     * @since 1.143
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    destroyTableActions(): this;
-    /**
      * Destroys the type in the aggregation {@link #getType type}.
      *
      *
@@ -18176,8 +17637,7 @@ declare module "sap/ui/mdc/Table" {
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
      *
-     * The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
+     * The object has the following properties:
      * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/TableDelegate TableDelegate}.
      *
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
@@ -18452,20 +17912,6 @@ declare module "sap/ui/mdc/Table" {
      */
     getShowRowCount(): boolean;
     /**
-     * Gets content of aggregation {@link #getTableActions tableActions}.
-     *
-     * Additional table-related actions that are positioned together with other table-generated actions, based
-     * on the {@link sap.ui.mdc.table.ActionLayoutData ActionLayoutData} provided.
-     *
-     * **Note:** All actions should use layout data of the {@link sap.ui.mdc.table.ActionLayoutData ActionLayoutData }
-     * type to ensure correct ordering. Actions that do not use this layout data will be placed after the table-generated
-     * actions.
-     *  **Note:** Like other table-generated actions, these actions are excluded from the UI adaptation.
-     *
-     * @since 1.143
-     */
-    getTableActions(): Control1[];
-    /**
      * Gets current value of property {@link #getThreshold threshold}.
      *
      * Number of records to be requested from the model.
@@ -18549,20 +17995,6 @@ declare module "sap/ui/mdc/Table" {
       oColumn: Column
     ): int;
     /**
-     * Checks for the provided `sap.ui.core.Control` in the aggregation {@link #getTableActions tableActions}.
-     * and returns its index if found or -1 otherwise.
-     *
-     * @since 1.143
-     *
-     * @returns The index of the provided control in the aggregation if found, or -1 otherwise
-     */
-    indexOfTableAction(
-      /**
-       * The tableAction whose index is looked for
-       */
-      oTableAction: Control1
-    ): int;
-    /**
      * Returns a `Promise` that resolves after the table has been initialized, and after it has been created
      * or its type has been changed.
      *
@@ -18570,25 +18002,6 @@ declare module "sap/ui/mdc/Table" {
      * @returns A `Promise` that resolves after the table has been initialized
      */
     initialized(): Promise<any>;
-    /**
-     * Inserts a tableAction into the aggregation {@link #getTableActions tableActions}.
-     *
-     * @since 1.143
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    insertTableAction(
-      /**
-       * The tableAction to insert; if empty, nothing is inserted
-       */
-      oTableAction: Control1,
-      /**
-       * The `0`-based index the tableAction should be inserted at; for a negative value of `iIndex`, the tableAction
-       * is inserted at position 0; for a value greater than the current size of the aggregation, the tableAction
-       * is inserted at the last position
-       */
-      iIndex: int
-    ): this;
     /**
      * Checks whether the table is bound.
      *
@@ -18605,29 +18018,6 @@ declare module "sap/ui/mdc/Table" {
      * for example because there are invalid filters.
      */
     rebind(): Promise<any>;
-    /**
-     * Removes all the controls from the aggregation {@link #getTableActions tableActions}.
-     *
-     * Additionally, it unregisters them from the hosting UIArea.
-     *
-     * @since 1.143
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllTableActions(): Control1[];
-    /**
-     * Removes a tableAction from the aggregation {@link #getTableActions tableActions}.
-     *
-     * @since 1.143
-     *
-     * @returns The removed tableAction or `null`
-     */
-    removeTableAction(
-      /**
-       * The tableAction to remove or its index or id
-       */
-      vTableAction: int | string | Control1
-    ): Control1 | null;
     /**
      * Scrolls the table to the row with the given index. Depending on the table type, this might cause additional
      * requests. If the given index is -1, it will scroll to the end of the table based on the length of the
@@ -18738,8 +18128,7 @@ declare module "sap/ui/mdc/Table" {
      *
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
      *
-     * The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
+     * The object has the following properties:
      * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/TableDelegate TableDelegate}.
      *
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
@@ -19415,8 +18804,7 @@ declare module "sap/ui/mdc/Table" {
     /**
      * Object related to the `Delegate` module that provides the required APIs to execute model-specific logic.
      *
-     * The object has the following properties (see {@link sap.ui.mdc.DelegateConfig DelegateConfig}):
-     *
+     * The object has the following properties:
      * 	 - `name` defines the path to the `Delegate` module. The used delegate module must inherit from {@link module:sap/ui/mdc/TableDelegate TableDelegate}.
      *
      * 	 - `payload` (optional) defines application-specific information that can be used in the given delegate
@@ -19513,36 +18901,40 @@ declare module "sap/ui/mdc/Table" {
     threshold?: int | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for sort conditions in SAPUI5 flexibility.
+     * Defines the sort conditions.
      *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * **Note:** This property must not be bound. It is used exclusively for handling SAPUI5 flexibility changes.
+     * Do not use it otherwise.
      *
      * @since 1.73
      */
     sortConditions?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for filter conditions in SAPUI5 flexibility.
+     * Defines the filter conditions.
      *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * **Note:** This property must not be bound. It is used exclusively for handling SAPUI5 flexibility changes.
+     * Do not use it otherwise.
      *
      * @since 1.80.0
      */
     filterConditions?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for group conditions in SAPUI5 flexibility.
+     * Defines the group conditions.
      *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * **Note:** This property must not be bound. It is used exclusively for handling SAPUI5 flexibility changes.
+     * Do not use it otherwise.
      *
      * @since 1.87
      */
     groupConditions?: object | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Defines the XML baseline for aggregate conditions in SAPUI5 flexibility.
+     * Defines the aggregate conditions.
      *
-     * **Note:** This property must not be bound. **Note:** This property must not be changed during runtime.
+     * **Note:** This property must not be bound. It is exclusively used for handling SAPUI5 flexibility changes.
+     * Do not use it otherwise.
      *
      * @since 1.87
      */
@@ -19695,23 +19087,6 @@ declare module "sap/ui/mdc/Table" {
      * effects. Changes of the aggregation have to be made with the {@link sap.ui.mdc.p13n.StateUtil StateUtil}.
      */
     actions?: Control1[] | Control1 | AggregationBindingInfo | `{${string}}`;
-
-    /**
-     * Additional table-related actions that are positioned together with other table-generated actions, based
-     * on the {@link sap.ui.mdc.table.ActionLayoutData ActionLayoutData} provided.
-     *
-     * **Note:** All actions should use layout data of the {@link sap.ui.mdc.table.ActionLayoutData ActionLayoutData }
-     * type to ensure correct ordering. Actions that do not use this layout data will be placed after the table-generated
-     * actions.
-     *  **Note:** Like other table-generated actions, these actions are excluded from the UI adaptation.
-     *
-     * @since 1.143
-     */
-    tableActions?:
-      | Control1[]
-      | Control1
-      | AggregationBindingInfo
-      | `{${string}}`;
 
     /**
      * VariantManagement control for the table.
@@ -19926,138 +19301,6 @@ declare module "sap/ui/mdc/Table" {
     Table$SelectionChangeEventParameters,
     Table
   >;
-}
-
-declare module "sap/ui/mdc/table/ActionLayoutData" {
-  import {
-    default as OverflowToolbarLayoutData,
-    $OverflowToolbarLayoutDataSettings,
-  } from "sap/m/OverflowToolbarLayoutData";
-
-  import { IActionLayoutData } from "sap/ui/mdc/library";
-
-  import ElementMetadata from "sap/ui/core/ElementMetadata";
-
-  import TableActionPosition from "sap/ui/mdc/enums/TableActionPosition";
-
-  import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
-
-  /**
-   * Defines the layout data for the {@link sap.ui.mdc.Table#getActions actions} and {@link sap.ui.mdc.Table#getTableActions tableActions }
-   * of the {@link sap.ui.mdc.Table Table}.
-   *
-   * @since 1.143
-   */
-  export default class ActionLayoutData
-    extends OverflowToolbarLayoutData
-    implements IActionLayoutData
-  {
-    __implements__sap_ui_mdc_IActionLayoutData: boolean;
-    /**
-     * Constructor for a new `ActionLayoutData`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * Initial settings for the new layout data
-       */
-      mSettings?: $ActionLayoutDataSettings
-    );
-    /**
-     * Constructor for a new `ActionLayoutData`.
-     *
-     * Accepts an object literal `mSettings` that defines initial property values, aggregated and associated
-     * objects as well as event handlers. See {@link sap.ui.base.ManagedObject#constructor} for a general description
-     * of the syntax of the settings object.
-     */
-    constructor(
-      /**
-       * ID for the new layout data, generated automatically if no ID is given
-       */
-      sId?: string,
-      /**
-       * Initial settings for the new layout data
-       */
-      mSettings?: $ActionLayoutDataSettings
-    );
-
-    /**
-     * Creates a new subclass of class sap.ui.mdc.table.ActionLayoutData with name `sClassName` and enriches
-     * it with the information contained in `oClassInfo`.
-     *
-     * `oClassInfo` might contain the same kind of information as described in {@link sap.m.OverflowToolbarLayoutData.extend}.
-     *
-     *
-     * @returns Created class / constructor function
-     */
-    static extend<T extends Record<string, unknown>>(
-      /**
-       * Name of the class being created
-       */
-      sClassName: string,
-      /**
-       * Object literal with information about the class
-       */
-      oClassInfo?: sap.ClassInfo<T, ActionLayoutData>,
-      /**
-       * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-       * used by this class
-       */
-      FNMetaImpl?: Function
-    ): Function;
-    /**
-     * Returns a metadata object for class sap.ui.mdc.table.ActionLayoutData.
-     *
-     *
-     * @returns Metadata object describing this class
-     */
-    static getMetadata(): ElementMetadata;
-    /**
-     * Gets current value of property {@link #getPosition position}.
-     *
-     * Defines the position of the action within the group of table actions.
-     *
-     * Default value is `EndActions`.
-     *
-     *
-     * @returns Value of property `position`
-     */
-    getPosition(): TableActionPosition;
-    /**
-     * Sets a new value for property {@link #getPosition position}.
-     *
-     * Defines the position of the action within the group of table actions.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `EndActions`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setPosition(
-      /**
-       * New value for property `position`
-       */
-      sPosition?: TableActionPosition | keyof typeof TableActionPosition
-    ): this;
-  }
-  /**
-   * Describes the settings that can be provided to the ActionLayoutData constructor.
-   */
-  export interface $ActionLayoutDataSettings
-    extends $OverflowToolbarLayoutDataSettings {
-    /**
-     * Defines the position of the action within the group of table actions.
-     */
-    position?:
-      | (TableActionPosition | keyof typeof TableActionPosition)
-      | PropertyBindingInfo
-      | `{${string}}`;
-  }
 }
 
 declare module "sap/ui/mdc/table/Column" {
@@ -22113,8 +21356,6 @@ declare module "sap/ui/mdc/table/ResponsiveTableType" {
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
-  import TablePopinDisplay from "sap/ui/mdc/enums/TablePopinDisplay";
-
   import { PopinLayout } from "sap/m/library";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -22215,18 +21456,6 @@ declare module "sap/ui/mdc/table/ResponsiveTableType" {
      */
     getGrowingMode(): TableGrowingMode;
     /**
-     * Gets current value of property {@link #getPopinDisplay popinDisplay}.
-     *
-     * Defines how the pop-in content is displayed.
-     *
-     * Default value is `Inline`.
-     *
-     * @since 1.143
-     *
-     * @returns Value of property `popinDisplay`
-     */
-    getPopinDisplay(): TablePopinDisplay;
-    /**
      * Gets current value of property {@link #getPopinLayout popinLayout}.
      *
      * Defines the layout in which the table pop-in rows are rendered.
@@ -22296,25 +21525,6 @@ declare module "sap/ui/mdc/table/ResponsiveTableType" {
        * New value for property `growingMode`
        */
       sGrowingMode?: TableGrowingMode | keyof typeof TableGrowingMode
-    ): this;
-    /**
-     * Sets a new value for property {@link #getPopinDisplay popinDisplay}.
-     *
-     * Defines how the pop-in content is displayed.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `Inline`.
-     *
-     * @since 1.143
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setPopinDisplay(
-      /**
-       * New value for property `popinDisplay`
-       */
-      sPopinDisplay?: TablePopinDisplay | keyof typeof TablePopinDisplay
     ): this;
     /**
      * Sets a new value for property {@link #getPopinLayout popinLayout}.
@@ -22409,16 +21619,6 @@ declare module "sap/ui/mdc/table/ResponsiveTableType" {
      */
     popinLayout?:
       | (PopinLayout | keyof typeof PopinLayout)
-      | PropertyBindingInfo
-      | `{${string}}`;
-
-    /**
-     * Defines how the pop-in content is displayed.
-     *
-     * @since 1.143
-     */
-    popinDisplay?:
-      | (TablePopinDisplay | keyof typeof TablePopinDisplay)
       | PropertyBindingInfo
       | `{${string}}`;
   }
@@ -23344,7 +22544,7 @@ declare module "sap/ui/mdc/util/PropertyHelper" {
     visible?: boolean;
     /**
      * Key of the group in which the property is located. Used to visually group properties in personalization
-     * dialogs. The group with the `basic` key is always shown as the first group.
+     * dialogs.
      */
     group?: string;
     /**
@@ -24903,11 +24103,9 @@ declare module "sap/ui/mdc/valuehelp/base/Container" {
 declare module "sap/ui/mdc/valuehelp/base/Content" {
   import { default as UI5Element, $ElementSettings } from "sap/ui/core/Element";
 
-  import { ID } from "sap/ui/core/library";
+  import { ConditionObject } from "sap/ui/mdc/condition/Condition";
 
   import Control from "sap/ui/core/Control";
-
-  import { ConditionObject } from "sap/ui/mdc/condition/Condition";
 
   import {
     ItemForValueConfiguration,
@@ -25002,19 +24200,6 @@ declare module "sap/ui/mdc/valuehelp/base/Content" {
      */
     static getMetadata(): ElementMetadata;
     /**
-     * Adds some ariaLabelledBy into the association {@link #getAriaLabelledBy ariaLabelledBy}.
-     *
-     * @since 1.145.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    addAriaLabelledBy(
-      /**
-       * The ariaLabelledBy to add; if empty, nothing is inserted
-       */
-      vAriaLabelledBy: ID | Control
-    ): this;
-    /**
      * Provides access to the delegate initialization `Promise` of the value help.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -25044,12 +24229,6 @@ declare module "sap/ui/mdc/valuehelp/base/Content" {
        */
       oPayload?: object
     ): ConditionObject;
-    /**
-     * Returns array of IDs of the elements which are the current targets of the association {@link #getAriaLabelledBy ariaLabelledBy}.
-     *
-     * @since 1.145.0
-     */
-    getAriaLabelledBy(): ID[];
     /**
      * Loads additional dependencies, creates and returns displayed content.
      *
@@ -25296,27 +24475,6 @@ declare module "sap/ui/mdc/valuehelp/base/Content" {
      */
     provideScrolling(): boolean;
     /**
-     * Removes all the controls in the association named {@link #getAriaLabelledBy ariaLabelledBy}.
-     *
-     * @since 1.145.0
-     *
-     * @returns An array of the removed elements (might be empty)
-     */
-    removeAllAriaLabelledBy(): ID[];
-    /**
-     * Removes an ariaLabelledBy from the association named {@link #getAriaLabelledBy ariaLabelledBy}.
-     *
-     * @since 1.145.0
-     *
-     * @returns The removed ariaLabelledBy or `null`
-     */
-    removeAriaLabelledBy(
-      /**
-       * The ariaLabelledBy to be removed or its index or ID
-       */
-      vAriaLabelledBy: int | ID | Control
-    ): ID | null;
-    /**
      * The focus visualization of the field help needs to be removed as the user starts typing into the source
      * control.
      */
@@ -25424,13 +24582,6 @@ declare module "sap/ui/mdc/valuehelp/base/Content" {
      * Hide content temporary.
      */
     visible?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Association to controls / IDs that label this control (see WAI-ARIA attribute aria-labelledby).
-     *
-     * @since 1.145.0
-     */
-    ariaLabelledBy?: Array<Control | string>;
   }
 
   /**
@@ -28011,8 +27162,6 @@ declare namespace sap {
 
     "sap/ui/mdc/Chart": undefined;
 
-    "sap/ui/mdc/chart/ActionLayoutData": undefined;
-
     "sap/ui/mdc/chart/ChartImplementationContainer": undefined;
 
     "sap/ui/mdc/chart/ChartSelectionDetails": undefined;
@@ -28081,8 +27230,6 @@ declare namespace sap {
 
     "sap/ui/mdc/enums/BaseType": undefined;
 
-    "sap/ui/mdc/enums/ChartActionPosition": undefined;
-
     "sap/ui/mdc/enums/ChartP13nMode": undefined;
 
     "sap/ui/mdc/enums/ChartToolbarActionType": undefined;
@@ -28115,15 +27262,11 @@ declare namespace sap {
 
     "sap/ui/mdc/enums/RequestShowContainerReason": undefined;
 
-    "sap/ui/mdc/enums/TableActionPosition": undefined;
-
     "sap/ui/mdc/enums/TableGrowingMode": undefined;
 
     "sap/ui/mdc/enums/TableMultiSelectMode": undefined;
 
     "sap/ui/mdc/enums/TableP13nMode": undefined;
-
-    "sap/ui/mdc/enums/TablePopinDisplay": undefined;
 
     "sap/ui/mdc/enums/TableRowActionType": undefined;
 
@@ -28191,8 +27334,6 @@ declare namespace sap {
 
     "sap/ui/mdc/filterbar/FilterBarBase": undefined;
 
-    "sap/ui/mdc/filterbar/FilterContainer": undefined;
-
     "sap/ui/mdc/filterbar/IFilterContainer": undefined;
 
     "sap/ui/mdc/filterbar/p13n/AdaptationFilterBar": undefined;
@@ -28254,8 +27395,6 @@ declare namespace sap {
     "sap/ui/mdc/p13n/StateUtil": undefined;
 
     "sap/ui/mdc/Table": undefined;
-
-    "sap/ui/mdc/table/ActionLayoutData": undefined;
 
     "sap/ui/mdc/table/Column": undefined;
 

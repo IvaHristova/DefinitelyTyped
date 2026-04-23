@@ -1,4 +1,4 @@
-// For Library Version: 1.147.0
+// For Library Version: 1.142.0
 
 declare module "sap/tnt/library" {
   /**
@@ -18,6 +18,7 @@ declare module "sap/tnt/library" {
    * This enum is part of the 'sap/tnt/library' module export and must be accessed by the property 'NavigationListItemDesign'.
    *
    * @since 1.133.0
+   * @experimental Behavior might change.
    */
   export enum NavigationListItemDesign {
     /**
@@ -50,6 +51,7 @@ declare module "sap/tnt/library" {
    * This enum is part of the 'sap/tnt/library' module export and must be accessed by the property 'SideNavigationDesign'.
    *
    * @since 1.134.0
+   * @experimental Behavior might change.
    */
   export enum SideNavigationDesign {
     /**
@@ -1656,12 +1658,13 @@ declare module "sap/tnt/NavigationListItem" {
     /**
      * Gets current value of property {@link #getDesign design}.
      *
-     * Specifies if the item has a special design. **Note:** If the `design` property is not set to `NavigationListItemDesign.Default`,
-     * sub-items cannot be added.
+     * Specifies if the item has a special design. NOTE: If `design` is not `NavigationListItemDesign.Default`
+     * sub-items can't be added.
      *
      * Default value is `Default`.
      *
      * @since 1.133.0
+     * @experimental Behavior might change.
      *
      * @returns Value of property `design`
      */
@@ -1680,8 +1683,6 @@ declare module "sap/tnt/NavigationListItem" {
      * Gets current value of property {@link #getIcon icon}.
      *
      * Specifies the icon for the item.
-     *
-     * **Note:** By design, icons on second-level (child) navigation items are not rendered.
      *
      * Default value is `empty string`.
      *
@@ -1713,6 +1714,8 @@ declare module "sap/tnt/NavigationListItem" {
      * Default value is `true`.
      *
      * @since 1.116
+     * @experimental As of version 1.116. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release.
      *
      * @returns Value of property `selectable`
      */
@@ -1820,14 +1823,15 @@ declare module "sap/tnt/NavigationListItem" {
     /**
      * Sets a new value for property {@link #getDesign design}.
      *
-     * Specifies if the item has a special design. **Note:** If the `design` property is not set to `NavigationListItemDesign.Default`,
-     * sub-items cannot be added.
+     * Specifies if the item has a special design. NOTE: If `design` is not `NavigationListItemDesign.Default`
+     * sub-items can't be added.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `Default`.
      *
      * @since 1.133.0
+     * @experimental Behavior might change.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -1858,8 +1862,6 @@ declare module "sap/tnt/NavigationListItem" {
      * Sets a new value for property {@link #getIcon icon}.
      *
      * Specifies the icon for the item.
-     *
-     * **Note:** By design, icons on second-level (child) navigation items are not rendered.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -1894,6 +1896,8 @@ declare module "sap/tnt/NavigationListItem" {
      * Default value is `true`.
      *
      * @since 1.116
+     * @experimental As of version 1.116. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -1954,8 +1958,6 @@ declare module "sap/tnt/NavigationListItem" {
     extends $NavigationListItemBaseSettings {
     /**
      * Specifies the icon for the item.
-     *
-     * **Note:** By design, icons on second-level (child) navigation items are not rendered.
      */
     icon?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -1980,6 +1982,8 @@ declare module "sap/tnt/NavigationListItem" {
      * 	 - Items that trigger actions (with design "Action") should not be selectable.
      *
      * @since 1.116
+     * @experimental As of version 1.116. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release.
      */
     selectable?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -2003,10 +2007,11 @@ declare module "sap/tnt/NavigationListItem" {
     target?: string | PropertyBindingInfo;
 
     /**
-     * Specifies if the item has a special design. **Note:** If the `design` property is not set to `NavigationListItemDesign.Default`,
-     * sub-items cannot be added.
+     * Specifies if the item has a special design. NOTE: If `design` is not `NavigationListItemDesign.Default`
+     * sub-items can't be added.
      *
      * @since 1.133.0
+     * @experimental Behavior might change.
      */
     design?:
       | (NavigationListItemDesign | keyof typeof NavigationListItemDesign)
@@ -2705,6 +2710,7 @@ declare module "sap/tnt/SideNavigation" {
      * Default value is `Decorated`.
      *
      * @since 1.134
+     * @experimental As of version 1.134.
      *
      * @returns Value of property `design`
      */
@@ -2799,6 +2805,7 @@ declare module "sap/tnt/SideNavigation" {
      * Default value is `Decorated`.
      *
      * @since 1.134
+     * @experimental As of version 1.134.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -2948,6 +2955,7 @@ declare module "sap/tnt/SideNavigation" {
      * to achieve a Side Navigation Overlay Mode.
      *
      * @since 1.134
+     * @experimental As of version 1.134.
      */
     design?:
       | (SideNavigationDesign | keyof typeof SideNavigationDesign)
@@ -3066,14 +3074,10 @@ declare module "sap/tnt/ToolHeader" {
    * 	 - If an app implements side navigation in addition to the tool header menu, the menu icon must be the
    *     first item on the left-hand side of the tool header.
    * 	 - The app menu and the side navigation must not have any dependencies and must work independently.
-   *
-   * 	 - Not recommended: In accordance with the UX Consistency initiative, it is recommended to use the seamlessly
-   *     integrated UI5 Web Components' ui5-shellbar, as demonstrated in this UXC
-   *     integration sample app with UXC integration
-   *     sample source code.  Horizon theme specifics: Only the following controls are supported: sap.m.Button,
-   *     sap.m.Image, sap.m.Title, sap.m.Text, sap.m.SearchField, sap.m.Avatar. Fiori 3 theme specifics: In Fiori
-   *     3 Default theme the ToolHeader is with dark design unlike most of the other controls. This defines the
-   *     usage of limited controls inside it, which will result in good design combination.
+   *      Horizon theme specifics: Only the following controls are supported: sap.m.Button, sap.m.Image,
+   *     sap.m.Title, sap.m.Text, sap.m.SearchField, sap.m.Avatar. Fiori 3 theme specifics: In Fiori 3 Default
+   *     theme the ToolHeader is with dark design unlike most of the other controls. This defines the usage of
+   *     limited controls inside it, which will result in good design combination.
    *  The ToolHeader stylizes the contained controls with the Shell color parameters, to match the dark design
    * requirement. However, that's not a dark theme.
    *
@@ -3423,9 +3427,6 @@ declare module "sap/tnt/ToolPage" {
      * Gets current value of property {@link #getSideExpanded sideExpanded}.
      *
      * Indicates if the side menu is expanded. Overrides the `expanded` property of the `sideContent` aggregation.
-     * *Note:** By default, on mobile phone devices and small screens, the side content is collapsed to provide
-     * more space for the main content. On larger screens, excluding mobile phone devices, it is expanded. This
-     * behavior can be overridden by setting this property.
      *
      * Default value is `true`.
      *
@@ -3577,9 +3578,6 @@ declare module "sap/tnt/ToolPage" {
   export interface $ToolPageSettings extends $ControlSettings {
     /**
      * Indicates if the side menu is expanded. Overrides the `expanded` property of the `sideContent` aggregation.
-     * **Note:** By default, on mobile phone devices and small screens, the side content is collapsed to provide
-     * more space for the main content. On larger screens, excluding mobile phone devices, it is expanded. This
-     * behavior can be overridden by setting this property.
      */
     sideExpanded?: boolean | PropertyBindingInfo | `{${string}}`;
 
