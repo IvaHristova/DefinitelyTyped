@@ -1,4 +1,4 @@
-// For Library Version: 1.147.0
+// For Library Version: 1.140.0
 
 declare module "sap/ui/table/library" {
   import TreeAutoExpandMode1 from "sap/ui/model/TreeAutoExpandMode";
@@ -608,8 +608,6 @@ declare module "sap/ui/table/AnalyticalTable" {
     Table$GroupEventParameters,
   } from "sap/ui/table/Table";
 
-  import AnalyticalColumn from "sap/ui/table/AnalyticalColumn";
-
   import { ID } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -621,11 +619,9 @@ declare module "sap/ui/table/AnalyticalTable" {
   import Event from "sap/ui/base/Event";
 
   /**
-   * Table that handles analytical OData V2 back-end scenarios. The `AnalyticalTable` only works with {@link sap.ui.model.analytics.AnalyticalBinding AnalyticalBinding }
+   * Table that handles analytical OData back-end scenarios. The `AnalyticalTable` only works with {@link sap.ui.model.analytics.AnalyticalBinding AnalyticalBinding }
    * and correctly annotated OData services. Please check out the functionality of analytical binding and
-   * the SAP Annotations for OData Version 2.0 documentation for further details. For an analytical-table-like
-   * behavior with OData V4 services, use the {@link sap.ui.table.Table Table} control with the {@link sap.ui.table.plugins.ODataV4Aggregation ODataV4Aggregation }
-   * plugin.
+   * the SAP Annotations for OData Version 2.0 documentation for further details.
    */
   export default class AnalyticalTable extends Table {
     /**
@@ -636,7 +632,6 @@ declare module "sap/ui/table/AnalyticalTable" {
      * of the syntax of the settings object.
      * See:
      * 	https://github.com/SAP/odata-vocabularies/blob/main/docs/v2-annotations.md
-     * 	{@link https://ui5.sap.com/#/topic/148892ff9aea4a18b912829791e38f3e Tables: Which One Should I Choose?}
      * 	{@link https://ui5.sap.com/#/topic/08197fa68e4f479cbe30f639cc1cd22c sap.ui.table}
      * 	{@link fiori:/analytical-table-alv/ Analytical Table}
      */
@@ -654,7 +649,6 @@ declare module "sap/ui/table/AnalyticalTable" {
      * of the syntax of the settings object.
      * See:
      * 	https://github.com/SAP/odata-vocabularies/blob/main/docs/v2-annotations.md
-     * 	{@link https://ui5.sap.com/#/topic/148892ff9aea4a18b912829791e38f3e Tables: Which One Should I Choose?}
      * 	{@link https://ui5.sap.com/#/topic/08197fa68e4f479cbe30f639cc1cd22c sap.ui.table}
      * 	{@link fiori:/analytical-table-alv/ Analytical Table}
      */
@@ -905,10 +899,6 @@ declare module "sap/ui/table/AnalyticalTable" {
      * @returns Value of property `collapseRecursive`
      */
     getCollapseRecursive(): boolean;
-    /**
-     * Returns the Columns of the AnalyticalTable.
-     */
-    getColumns(): AnalyticalColumn[];
     /**
      * Gets current value of property {@link #getColumnVisibilityMenuSorter columnVisibilityMenuSorter}.
      *
@@ -3594,10 +3584,6 @@ declare module "sap/ui/table/plugins/ODataV4Aggregation" {
    *
    * For details about data aggregation, see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}.
    *
-   * In combination with the {@link sap.ui.table.Table Table} control, this plugin offers a UI for OData V4
-   * that is similar to the one the {@link sap.ui.table.AnalyticalTable AnalyticalTable} offers for OData
-   * V2.
-   *
    * @since 1.140
    */
   export default class ODataV4Aggregation extends UI5Element {
@@ -3761,9 +3747,6 @@ declare module "sap/ui/table/plugins/ODataV4Hierarchy" {
    * {@link sap.ui.model.odata.v4.ODataModel}.
    *
    * For details about hierarchies, see {@link sap.ui.model.odata.v4.ODataListBinding#setAggregation}.
-   *
-   * In combination with the {@link sap.ui.table.Table Table} control, this plugin offers a UI for OData V4
-   * that is similar to the one the {@link sap.ui.table.TreeTable TreeTable} offers for other models.
    *
    * @since 1.140
    */
@@ -4546,9 +4529,6 @@ declare module "sap/ui/table/RowAction" {
    * The `RowAction` control allows to display multiple action items which can be selected by the user. If
    * more action items are available as the available space allows to display an overflow mechanism is provided.
    * This control must only be used in the context of the `sap.ui.table.Table` control to define row actions.
-   *
-   * **Note**: The `RowActionItem` of type `Navigation` has a special role and is shown as the rightmost icon
-   * independent of the order in the `items` aggregation.
    *
    * @since 1.45
    */
@@ -8496,9 +8476,8 @@ declare module "sap/ui/table/Table" {
     /**
      * Gets current value of property {@link #getRowActionCount rowActionCount}.
      *
-     * Number of row actions made visible, hence this property also determines the width of the row action column.
-     * The maximum number of visible row actions is 3. If the `rowActionTemplate` contains more `rowActionItems`,
-     * they are shown in an overflow menu.
+     * Number of row actions made visible which determines the width of the row action column. The values `0`,
+     * `1` and `2` are possible.
      *
      * Default value is `0`.
      *
@@ -9486,9 +9465,8 @@ declare module "sap/ui/table/Table" {
     /**
      * Sets a new value for property {@link #getRowActionCount rowActionCount}.
      *
-     * Number of row actions made visible, hence this property also determines the width of the row action column.
-     * The maximum number of visible row actions is 3. If the `rowActionTemplate` contains more `rowActionItems`,
-     * they are shown in an overflow menu.
+     * Number of row actions made visible which determines the width of the row action column. The values `0`,
+     * `1` and `2` are possible.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -10180,9 +10158,8 @@ declare module "sap/ui/table/Table" {
     enableBusyIndicator?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Number of row actions made visible, hence this property also determines the width of the row action column.
-     * The maximum number of visible row actions is 3. If the `rowActionTemplate` contains more `rowActionItems`,
-     * they are shown in an overflow menu.
+     * Number of row actions made visible which determines the width of the row action column. The values `0`,
+     * `1` and `2` are possible.
      *
      * @since 1.45.0
      */
@@ -11254,10 +11231,7 @@ declare module "sap/ui/table/TreeTable" {
   import Event from "sap/ui/base/Event";
 
   /**
-   * The TreeTable control provides a comprehensive set of features to display hierarchical data. The control
-   * can be used in combination with {@link sap.ui.model.json.JSONModel JSONModel} and {@link sap.ui.model.odata.v2.ODataModel ODataModel V2}.
-   * For a tree-table-like behavior with OData V4 services, use the {@link sap.ui.table.Table Table} control
-   * with the {@link sap.ui.table.plugins.ODataV4Hierarchy ODataV4Hierarchy} plugin.
+   * The TreeTable control provides a comprehensive set of features to display hierarchical data.
    */
   export default class TreeTable extends Table {
     /**
