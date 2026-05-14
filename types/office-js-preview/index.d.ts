@@ -9292,6 +9292,17 @@ declare namespace Office {
         javascriptRuntimeUrl: string;
     }
     /**
+     * Provides options related to the `onReady` event.
+     * 
+     * @beta
+     */
+    interface OnReadyOptions {
+        /**
+         * Enables the behavior that allows the `onReady` promise to be rejected.
+         */
+        setRejectionEnabled?: () => void;
+    }
+    /**
      * Message used in the `onVisibilityModeChanged` invocation.
      */
     interface VisibilityModeChangedMessage {

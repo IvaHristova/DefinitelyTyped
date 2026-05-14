@@ -1,4 +1,4 @@
-// For Library Version: 1.146.0
+// For Library Version: 1.142.0
 
 declare module "sap/f/library" {
   export interface IShellBar {
@@ -1658,6 +1658,8 @@ declare module "sap/m/library" {
      * feature works under the Browser's Cross-Origin Resource Sharing (CORS) policy. This means that a web
      * application using those APIs can only request resources from the same origin the application was loaded
      * from unless the response from other origins includes the right CORS headers.
+     *
+     * @experimental As of version 1.106.
      */
     InlineSvg = "InlineSvg",
   }
@@ -1776,7 +1778,7 @@ declare module "sap/m/library" {
      */
     L = "L",
     /**
-     * Small: Recommended for smaller controls, such as {@link sap.m.Switch} or {@link sap.m.CheckBox}. If there
+     * Small: Recommended for smaller controls, such as {@link sap.m.Switch} or {@link sap.m.Checkbox}. If there
      * is limited space, only the label is wrapped. The input control is always right-aligned horizontally and
      * middle-aligned vertically.
      */
@@ -2222,8 +2224,6 @@ declare module "sap/m/library" {
     None = "None",
     /**
      * Right-positioned single selection mode (only one list item can be selected).
-     *
-     * @deprecated As of version 1.143. replaced by {@link sap.m.ListMode.SingleSelectLeft}.
      */
     SingleSelect = "SingleSelect",
     /**
@@ -2324,34 +2324,6 @@ declare module "sap/m/library" {
      * Pressing the text area fires the default (or last) action, pressing the arrow part opens a menu.
      */
     Split = "Split",
-  }
-  /**
-   * Available color set variants for the {@link sap.m.MessageStrip} control.
-   *
-   * **Notes:**
-   * 	 - The Default color set uses standard semantic colors based on the message type (Information, Success,
-   *     Warning, Error).
-   * 	 - ColorSet1 and ColorSet2 provide custom color palettes with 10 predefined color schemes each.
-   * 	 - When using ColorSet1 or ColorSet2, the `colorScheme` property determines which color variation is
-   *     applied.
-   *
-   * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'MessageStripColorSet'.
-   *
-   * @since 1.143.0
-   */
-  export enum MessageStripColorSet {
-    /**
-     * Uses a custom color palette with predefined color schemes
-     */
-    ColorSet1 = "ColorSet1",
-    /**
-     * Uses an alternative custom color palette with predefined color schemes
-     */
-    ColorSet2 = "ColorSet2",
-    /**
-     * Uses standard semantic colors based on the type property (Information, Success, Warning, Error)
-     */
-    Default = "Default",
   }
   /**
    * Enumeration of the `multiSelectMode>/code> in ListBase`.
@@ -3176,13 +3148,13 @@ declare module "sap/m/library" {
     /**
      * Each item fits its content and extra space is placed after the last item.
      *
-     * @since 1.142.0
+     * @since 1.42
      */
     ContentFit = "ContentFit",
     /**
      * All items are sized equally to fill the available space.
      *
-     * @since 1.142.0
+     * @since 1.42
      */
     EqualSized = "EqualSized",
   }
@@ -3995,12 +3967,6 @@ declare module "sap/m/library" {
    */
   export enum TimePickerMaskMode {
     /**
-     * The mask will always be enforced for any time patterns. **Note:** The mask functions correctly only with
-     * fixed-length time formats. Using the `Enforce` value with time formats that do not have a fixed length
-     * may lead to unpredictable behavior.
-     */
-    Enforce = "Enforce",
-    /**
      * The mask is disabled for the `sap.m.TimePicker`.
      */
     Off = "Off",
@@ -4161,7 +4127,7 @@ declare module "sap/m/library" {
     Uploading = "Uploading",
   }
   /**
-   * Type of the upload {@link sap.m.upload.UploadSetItem}.
+   * Type of the upload {@link sap.m.UploadSetItem}.
    *
    * This enum is part of the 'sap/m/library' module export and must be accessed by the property 'UploadType'.
    */
@@ -4544,20 +4510,6 @@ declare module "sap/m/library" {
        */
       getVerticalScrolling?(): boolean;
       /**
-       * Optional hook that will be executed when the panel is used by a `sap.m.p13n.Popup` that is called before
-       * the popup is closed
-       *
-       * @since 1.145
-       *
-       * @returns A Promise that is fullfilled if the panel is ready to be closed
-       */
-      onBeforeClose?(
-        /**
-         * reason for closing the container
-         */
-        sReason: string
-      ): Promise<any>;
-      /**
        * Optional hook that will be executed when the panel is used by a `sap.m.p13n.Popup` that may trigger a
        * reset on the panel
        */
@@ -4689,7 +4641,7 @@ declare module "sap/m/library" {
          */
         L = "L",
         /**
-         * Small: Recommended for smaller controls, such as {@link sap.m.Switch} or {@link sap.m.CheckBox}. If there
+         * Small: Recommended for smaller controls, such as {@link sap.m.Switch} or {@link sap.m.Checkbox}. If there
          * is limited space, only the label is wrapped. The input control is always right-aligned horizontally and
          * middle-aligned vertically.
          */
@@ -12152,8 +12104,6 @@ declare module "sap/m/Carousel" {
    *     the navigation arrows.
    * 	 - On desktop, navigation is done with the navigation arrows.
    * 	 - The paging indicator (when activated) is visible on each form factor.
-   * 	 - When using {@link sap.m.CarouselLayout CarouselLayout} with the `responsive` property set to `true`,
-   *     the number of visible pages adjusts automatically based on the available width and the specified `minPageWidth`.
    */
   export default class Carousel extends Control {
     /**
@@ -13384,41 +13334,6 @@ declare module "sap/m/CarouselLayout" {
      */
     static getMetadata(): ManagedObjectMetadata;
     /**
-     * Gets current value of property {@link #getMinPageWidth minPageWidth}.
-     *
-     * Defines the minimum width, in pixels, for each page to be displayed in the `Carousel` control.
-     *
-     * This property is used as a constraint when `responsive` mode is enabled, ensuring that pages are never
-     * rendered smaller than this specified width. The carousel automatically calculates the number of pages
-     * that can fit within the available viewport while respecting the specified minimum width requirement.
-     *
-     * **Note:** This property is only effective when the `responsive` property is set to `true`.
-     *
-     * Default value is `148`.
-     *
-     *
-     * @returns Value of property `minPageWidth`
-     */
-    getMinPageWidth(): int;
-    /**
-     * Gets current value of property {@link #getResponsive responsive}.
-     *
-     * Activates the responsive layout mode, where the number of visible carousel pages automatically adjusts
-     * based on the available width and the specified page width.
-     *
-     * When this option is enabled, the carousel dynamically calculates and displays as many items as can fit
-     * within the viewport while adhering to the `minPageWidth` constraint.
-     *
-     * **Note:** Enabling this option overrides the `visiblePagesCount` property and disables the `loop` functionality
-     * of the carousel.
-     *
-     * Default value is `false`.
-     *
-     *
-     * @returns Value of property `responsive`
-     */
-    getResponsive(): boolean;
-    /**
      * Gets current value of property {@link #getScrollMode scrollMode}.
      *
      * Defines how the items will be scrolled through in `Carousel` control. One at a time or depending on the
@@ -13440,10 +13355,8 @@ declare module "sap/m/CarouselLayout" {
      * Defines how many pages are displayed in the visible area of the `Carousel` control. Value should be a
      * positive number.
      *
-     * **Note:** When this property is set to something different from the default value, the `loop` property
+     * **Note:** When this property is set to something different than the default value, the `loop` property
      * of `Carousel` is ignored.
-     *
-     * **Note:** This property is ignored when the `responsive` property is set to `true`.
      *
      * Default value is `1`.
      *
@@ -13451,55 +13364,6 @@ declare module "sap/m/CarouselLayout" {
      * @returns Value of property `visiblePagesCount`
      */
     getVisiblePagesCount(): int;
-    /**
-     * Sets a new value for property {@link #getMinPageWidth minPageWidth}.
-     *
-     * Defines the minimum width, in pixels, for each page to be displayed in the `Carousel` control.
-     *
-     * This property is used as a constraint when `responsive` mode is enabled, ensuring that pages are never
-     * rendered smaller than this specified width. The carousel automatically calculates the number of pages
-     * that can fit within the available viewport while respecting the specified minimum width requirement.
-     *
-     * **Note:** This property is only effective when the `responsive` property is set to `true`.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `148`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setMinPageWidth(
-      /**
-       * New value for property `minPageWidth`
-       */
-      iMinPageWidth?: int
-    ): this;
-    /**
-     * Sets a new value for property {@link #getResponsive responsive}.
-     *
-     * Activates the responsive layout mode, where the number of visible carousel pages automatically adjusts
-     * based on the available width and the specified page width.
-     *
-     * When this option is enabled, the carousel dynamically calculates and displays as many items as can fit
-     * within the viewport while adhering to the `minPageWidth` constraint.
-     *
-     * **Note:** Enabling this option overrides the `visiblePagesCount` property and disables the `loop` functionality
-     * of the carousel.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setResponsive(
-      /**
-       * New value for property `responsive`
-       */
-      bResponsive?: boolean
-    ): this;
     /**
      * Sets a new value for property {@link #getScrollMode scrollMode}.
      *
@@ -13529,10 +13393,8 @@ declare module "sap/m/CarouselLayout" {
      * Defines how many pages are displayed in the visible area of the `Carousel` control. Value should be a
      * positive number.
      *
-     * **Note:** When this property is set to something different from the default value, the `loop` property
+     * **Note:** When this property is set to something different than the default value, the `loop` property
      * of `Carousel` is ignored.
-     *
-     * **Note:** This property is ignored when the `responsive` property is set to `true`.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -13556,10 +13418,8 @@ declare module "sap/m/CarouselLayout" {
      * Defines how many pages are displayed in the visible area of the `Carousel` control. Value should be a
      * positive number.
      *
-     * **Note:** When this property is set to something different from the default value, the `loop` property
+     * **Note:** When this property is set to something different than the default value, the `loop` property
      * of `Carousel` is ignored.
-     *
-     * **Note:** This property is ignored when the `responsive` property is set to `true`.
      */
     visiblePagesCount?: int | PropertyBindingInfo | `{${string}}`;
 
@@ -13576,29 +13436,6 @@ declare module "sap/m/CarouselLayout" {
       | (CarouselScrollMode | keyof typeof CarouselScrollMode)
       | PropertyBindingInfo
       | `{${string}}`;
-
-    /**
-     * Activates the responsive layout mode, where the number of visible carousel pages automatically adjusts
-     * based on the available width and the specified page width.
-     *
-     * When this option is enabled, the carousel dynamically calculates and displays as many items as can fit
-     * within the viewport while adhering to the `minPageWidth` constraint.
-     *
-     * **Note:** Enabling this option overrides the `visiblePagesCount` property and disables the `loop` functionality
-     * of the carousel.
-     */
-    responsive?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Defines the minimum width, in pixels, for each page to be displayed in the `Carousel` control.
-     *
-     * This property is used as a constraint when `responsive` mode is enabled, ensuring that pages are never
-     * rendered smaller than this specified width. The carousel automatically calculates the number of pages
-     * that can fit within the available viewport while respecting the specified minimum width requirement.
-     *
-     * **Note:** This property is only effective when the `responsive` property is set to `true`.
-     */
-    minPageWidth?: int | PropertyBindingInfo | `{${string}}`;
   }
 }
 
@@ -14900,6 +14737,7 @@ declare module "sap/m/ColorPalette" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Value of property `selectedColor`
      */
@@ -14943,6 +14781,7 @@ declare module "sap/m/ColorPalette" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -14966,6 +14805,7 @@ declare module "sap/m/ColorPalette" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      */
     selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
@@ -15353,6 +15193,7 @@ declare module "sap/m/ColorPalettePopover" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Value of property `selectedColor`
      */
@@ -15485,6 +15326,7 @@ declare module "sap/m/ColorPalettePopover" {
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -15570,6 +15412,7 @@ declare module "sap/m/ColorPalettePopover" {
      * The last selected color in the ColorPalette.
      *
      * @since 1.122
+     * @experimental As of version 1.122. this property is in a beta state.
      */
     selectedColor?: CSSColor | PropertyBindingInfo | `{${string}}`;
 
@@ -19425,9 +19268,8 @@ declare module "sap/m/DatePicker" {
    *      binding the `value` property by using types
    * ```javascript
    *
-   * // UI5Date imported from sap/ui/core/date/UI5Date
    * new sap.ui.model.json.JSONModel({
-   *     date: UI5Date.getInstance(2022,10,10,10,10,10)
+   *     date: sap.ui.core.date.UI5Date.getInstance(2022,10,10,10,10,10)
    * });
    *
    * new sap.m.DatePicker({
@@ -22292,10 +22134,7 @@ declare module "sap/m/DateTimePicker" {
    *      binding the `value` property by using types
    * ```javascript
    *
-   * // UI5Date imported from sap/ui/core/date/UI5Date
-   * new sap.ui.model.json.JSONModel({
-   *     date: UI5Date.getInstance(2022,10,10,12,10,10)
-   * });
+   * new sap.ui.model.json.JSONModel({date: sap.ui.core.date.UI5Date.getInstance(2022,10,10,12,10,10)});
    *
    * new sap.m.DateTimePicker({
    *     value: {
@@ -33090,7 +32929,6 @@ declare module "sap/m/FormattedText" {
      * 	 - `strong`
      * 	 - `span`
      * 	 - `u`
-     * 	 - `s`
      * 	 - `dl`
      * 	 - `dt`
      * 	 - `dd`
@@ -33376,7 +33214,6 @@ declare module "sap/m/FormattedText" {
      * 	 - `strong`
      * 	 - `span`
      * 	 - `u`
-     * 	 - `s`
      * 	 - `dl`
      * 	 - `dt`
      * 	 - `dd`
@@ -38410,7 +38247,8 @@ declare module "sap/m/IconTabFilter" {
      *
      * Default value is `Auto`.
      *
-     * @experimental As of version 1.121.
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * @returns Value of property `interactionMode`
      */
@@ -38713,7 +38551,8 @@ declare module "sap/m/IconTabFilter" {
      *
      * Default value is `Auto`.
      *
-     * @experimental As of version 1.121.
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -38824,7 +38663,8 @@ declare module "sap/m/IconTabFilter" {
     /**
      * Specifies the interaction mode.
      *
-     * @experimental As of version 1.121.
+     * @experimental As of version 1.121. Disclaimer: this property is in a beta state - incompatible API changes
+     * may be done before its official public release. Use at your own discretion.
      */
     interactionMode?:
       | (
@@ -39922,10 +39762,6 @@ declare module "sap/m/IllustratedMessage" {
    * and the available space of its parent container. Some of the structural elements are displayed differently
    * or are omitted in the different breakpoint sizes (XS, S, M, L).
    *
-   * **Note:** When using automatic sizing (see {@link #getIllustrationSize illustrationSize} property), ensure
-   * the parent container has a constrained width (for example, an explicit `width`, a `max-width`, or a width
-   * inherited from its parent). Containers without width constraints can cause flickering during resize operations.
-   *
    * @since 1.98
    */
   export default class IllustratedMessage extends Control {
@@ -40094,7 +39930,7 @@ declare module "sap/m/IllustratedMessage" {
      *
      * Default value is `false`.
      *
-     * @since 1.138
+     * @experimental As of version 1.138.
      *
      * @returns Value of property `decorative`
      */
@@ -40175,13 +40011,6 @@ declare module "sap/m/IllustratedMessage" {
      *
      * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
      * displayed differently on the different breakpoints/illustration sizes.
-     *
-     * When set to `Auto` (default), the illustration size is determined by the available space in the parent
-     * container.
-     *
-     * **Note:** Auto sizing requires the parent container to have a width constraint — for example, an explicit
-     * `width`, a `max-width`, or a width inherited from its parent. Containers without width constraints may
-     * cause flickering during resize operations.
      *
      * Default value is `Auto`.
      *
@@ -40458,13 +40287,6 @@ declare module "sap/m/IllustratedMessage" {
      * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
      * displayed differently on the different breakpoints/illustration sizes.
      *
-     * When set to `Auto` (default), the illustration size is determined by the available space in the parent
-     * container.
-     *
-     * **Note:** Auto sizing requires the parent container to have a width constraint — for example, an explicit
-     * `width`, a `max-width`, or a width inherited from its parent. Containers without width constraints may
-     * cause flickering during resize operations.
-     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `Auto`.
@@ -40612,13 +40434,6 @@ declare module "sap/m/IllustratedMessage" {
      * As `IllustratedMessage` adapts itself around the `Illustration`, the other elements of the control are
      * displayed differently on the different breakpoints/illustration sizes.
      *
-     * When set to `Auto` (default), the illustration size is determined by the available space in the parent
-     * container.
-     *
-     * **Note:** Auto sizing requires the parent container to have a width constraint — for example, an explicit
-     * `width`, a `max-width`, or a width inherited from its parent. Containers without width constraints may
-     * cause flickering during resize operations.
-     *
      * @since 1.98
      */
     illustrationSize?:
@@ -40685,7 +40500,7 @@ declare module "sap/m/IllustratedMessage" {
      * When set to true, the attributes `role="presentation"` and `aria-hidden="true"` are applied to the SVG
      * element.
      *
-     * @since 1.138
+     * @experimental As of version 1.138.
      */
     decorative?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -41295,7 +41110,7 @@ declare module "sap/m/Illustration" {
      *
      * Default value is `false`.
      *
-     * @since 1.138
+     * @experimental As of version 1.138.
      *
      * @returns Value of property `decorative`
      */
@@ -41381,7 +41196,7 @@ declare module "sap/m/Illustration" {
      *
      * Default value is `false`.
      *
-     * @since 1.138
+     * @experimental As of version 1.138.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -41471,7 +41286,7 @@ declare module "sap/m/Illustration" {
     /**
      * Defines whether the illustration is decorative.
      *
-     * @since 1.138
+     * @experimental As of version 1.138.
      */
     decorative?: boolean | PropertyBindingInfo | `{${string}}`;
 
@@ -52309,8 +52124,7 @@ declare module "sap/m/ListBase" {
      *     will let the table scroll to the top.
      * 	 - A transparent toolbar design is not supported for sticky bars. The toolbar will automatically get
      *     an intransparent background color.
-     * 	 - This feature supports only the default height of the toolbar control and the column headers.
-     * 	 - When sticky group headers are enabled, wrapping in the column headers is not supported.
+     * 	 - This feature supports only the default height of the toolbar control.
      *
      * @since 1.58
      *
@@ -53052,8 +52866,7 @@ declare module "sap/m/ListBase" {
      *     will let the table scroll to the top.
      * 	 - A transparent toolbar design is not supported for sticky bars. The toolbar will automatically get
      *     an intransparent background color.
-     * 	 - This feature supports only the default height of the toolbar control and the column headers.
-     * 	 - When sticky group headers are enabled, wrapping in the column headers is not supported.
+     * 	 - This feature supports only the default height of the toolbar control.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -53341,8 +53154,7 @@ declare module "sap/m/ListBase" {
      *     will let the table scroll to the top.
      * 	 - A transparent toolbar design is not supported for sticky bars. The toolbar will automatically get
      *     an intransparent background color.
-     * 	 - This feature supports only the default height of the toolbar control and the column headers.
-     * 	 - When sticky group headers are enabled, wrapping in the column headers is not supported.
+     * 	 - This feature supports only the default height of the toolbar control.
      *
      * @since 1.58
      */
@@ -56088,55 +55900,6 @@ declare module "sap/m/Menu" {
       oListener?: object
     ): this;
     /**
-     * Attaches event handler `fnFunction` to the {@link #event:open open} event of this `sap.m.Menu`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.Menu` itself.
-     *
-     * Fired when the menu is opened.
-     *
-     * @since 1.146
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachOpen(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.Menu` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:open open} event of this `sap.m.Menu`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.Menu` itself.
-     *
-     * Fired when the menu is opened.
-     *
-     * @since 1.146
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachOpen(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.Menu` itself
-       */
-      oListener?: object
-    ): this;
-    /**
      * Binds aggregation {@link #getItems items} to model data.
      *
      * See {@link sap.ui.base.ManagedObject#bindAggregation ManagedObject.bindAggregation} for a detailed description
@@ -56226,25 +55989,6 @@ declare module "sap/m/Menu" {
       oListener?: object
     ): this;
     /**
-     * Detaches event handler `fnFunction` from the {@link #event:open open} event of this `sap.m.Menu`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     * @since 1.146
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachOpen(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
      * Fires event {@link #event:beforeClose beforeClose} to attached listeners.
      *
      * Listeners may prevent the default action of this event by calling the `preventDefault` method on the
@@ -56288,20 +56032,6 @@ declare module "sap/m/Menu" {
       mParameters?: Menu$ItemSelectedEventParameters
     ): this;
     /**
-     * Fires event {@link #event:open open} to attached listeners.
-     *
-     * @since 1.146
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireOpen(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
-    ): this;
-    /**
      * Gets content of aggregation {@link #getItems items}.
      *
      * Defines the items contained within this control.
@@ -56310,7 +56040,7 @@ declare module "sap/m/Menu" {
     /**
      * Returns an array containing the selected menu items. **Note:** Only items with `selected` property set
      * that are members of `MenuItemGroup` with `ItemSelectionMode` property set to {@link sap.ui.core.ItemSelectionMode.SingleSelect }
-     * or {@link sap.ui.core.ItemSelectionMode.MultiSelect}> are taken into account.
+     * or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}> are taken into account.
      *
      * @since 1.127.0
      *
@@ -56460,13 +56190,6 @@ declare module "sap/m/Menu" {
     closed?: (oEvent: Event) => void;
 
     /**
-     * Fired when the menu is opened.
-     *
-     * @since 1.146
-     */
-    open?: (oEvent: Event) => void;
-
-    /**
      * Fired before the menu is closed. This event can be prevented which effectively prevents the menu from
      * closing.
      *
@@ -56520,16 +56243,6 @@ declare module "sap/m/Menu" {
     Menu$ItemSelectedEventParameters,
     Menu
   >;
-
-  /**
-   * Parameters of the Menu#open event.
-   */
-  export interface Menu$OpenEventParameters {}
-
-  /**
-   * Event object of the Menu#open event.
-   */
-  export type Menu$OpenEvent = Event<Menu$OpenEventParameters, Menu>;
 }
 
 declare module "sap/m/MenuButton" {
@@ -57686,7 +57399,7 @@ declare module "sap/m/MenuItem" {
      *
      * Determines whether the `MenuItem` is selected. A selected `MenuItem` has a check mark rendered at its
      * end. **Note: ** selection functionality works only if the menu item is a member of `MenuItemGroup` with
-     * `itemSelectionMode` set to {@link sap.ui.core.ItemSelectionMode.SingleSelect} or {@link sap.ui.core.ItemSelectionMode.MultiSelect}.
+     * `itemSelectionMode` set to {@link sap.ui.core.ItemSelectionMode.SingleSelect} or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}.
      *
      * Default value is `false`.
      *
@@ -58064,7 +57777,7 @@ declare module "sap/m/MenuItem" {
     /**
      * Determines whether the `MenuItem` is selected. A selected `MenuItem` has a check mark rendered at its
      * end. **Note: ** selection functionality works only if the menu item is a member of `MenuItemGroup` with
-     * `itemSelectionMode` set to {@link sap.ui.core.ItemSelectionMode.SingleSelect} or {@link sap.ui.core.ItemSelectionMode.MultiSelect}.
+     * `itemSelectionMode` set to {@link sap.ui.core.ItemSelectionMode.SingleSelect} or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}.
      *
      * @since 1.127.0
      */
@@ -58446,7 +58159,7 @@ declare module "sap/m/MessageBox" {
      */
     alert(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -58575,7 +58288,7 @@ declare module "sap/m/MessageBox" {
      */
     confirm(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -58701,7 +58414,7 @@ declare module "sap/m/MessageBox" {
      */
     error(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -58824,7 +58537,7 @@ declare module "sap/m/MessageBox" {
      */
     information(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -58952,7 +58665,7 @@ declare module "sap/m/MessageBox" {
      */
     show(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -59079,7 +58792,7 @@ declare module "sap/m/MessageBox" {
      */
     success(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -59202,7 +58915,7 @@ declare module "sap/m/MessageBox" {
      */
     warning(
       /**
-       * Message to be displayed in the alert dialog. The usage of sap.ui.core.Control as vMessage is deprecated
+       * Message to be displayed in the alert dialog. The usage of sap.core.Control as vMessage is deprecated
        * since version 1.30.4.
        */
       vMessage: string,
@@ -62131,8 +61844,6 @@ declare module "sap/m/MessageStrip" {
 
   import Event from "sap/ui/base/Event";
 
-  import { MessageStripColorSet } from "sap/m/library";
-
   import { URI } from "sap/ui/core/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
@@ -62147,8 +61858,7 @@ declare module "sap/m/MessageStrip" {
   /**
    * MessageStrip is a control that enables the embedding of application-related messages in the application.
    * Overview: The message strip displays 4 types of messages, each with a corresponding semantic color and
-   * icon: Information, Success, Warning and Error. Additionally, it supports custom color schemes through
-   * ColorSet1 and ColorSet2 design types, each providing 10 predefined color variations.
+   * icon: Information, Success, Warning and Error.
    *
    * Each message can have a close button, so that it can be removed from the UI if needed.
    *
@@ -62160,14 +61870,10 @@ declare module "sap/m/MessageStrip" {
    * 	 - <u>  With version 1.85
    * 	 - <br>
    *
-   * Color Schemes: When using ColorSet1 or ColorSet2 as the design type, you can specify a `colorScheme`
-   * from "1" to "10" to apply different color variations. This allows for better visual categorization and
-   * theming flexibility while maintaining accessibility standards.
-   *
    * Dynamically generated Message Strip: To meet the accessibility requirements when using dynamically generated
    * Message Strip you must implement it alongside `sap.ui.core.InvisibleMessage`. This will allow screen
    * readers to announce it in real time. We suggest such dynamically generated message strips to be announced
-   * as Information Bar, as shown in our "Dynamic Message Strip Generator sample."
+   * as Information Bar, as shown in our “Dynamic Message Strip Generator sample.”
    *
    * Usage: When to use:
    * 	 - You want to provide information or status update within the detail area of an object  When not
@@ -62356,41 +62062,6 @@ declare module "sap/m/MessageStrip" {
       mParameters?: object
     ): this;
     /**
-     * Gets current value of property {@link #getColorScheme colorScheme}.
-     *
-     * Determines the color scheme when using ColorSet1 or ColorSet2 colorSet variants. Available values are
-     * 1 through 10, each providing a different color variation. This property is only effective when `colorSet`
-     * is set to "ColorSet1" or "ColorSet2".
-     *
-     * Default value is `1`.
-     *
-     * @since 1.143.0
-     *
-     * @returns Value of property `colorScheme`
-     */
-    getColorScheme(): int;
-    /**
-     * Gets current value of property {@link #getColorSet colorSet}.
-     *
-     * Determines the color set variant of the MessageStrip. Available options:
-     * 	 - **Default** - Uses standard semantic colors based on the type property (Information, Success, Warning,
-     *     Error)
-     * 	 - **ColorSet1** - Uses a custom color palette with 10 predefined color schemes
-     * 	 - **ColorSet2** - Uses an alternative custom color palette with 10 predefined color schemes  When
-     *     ColorSet1 or ColorSet2 is selected, the `colorScheme` property determines which of the 10 color variations
-     *     is applied.
-     *
-     * **Note:** When using ColorSet1 or ColorSet2 designs, the type property is still used for semantic purposes
-     * but will be ignored for visual styling.
-     *
-     * Default value is `Default`.
-     *
-     * @since 1.143.0
-     *
-     * @returns Value of property `colorSet`
-     */
-    getColorSet(): MessageStripColorSet;
-    /**
      * Gets content of aggregation {@link #getControls controls}.
      *
      * List of `sap.m.Link` controls that replace the placeholders in the text. Placeholders are replaced according
@@ -62404,7 +62075,7 @@ declare module "sap/m/MessageStrip" {
      * Gets current value of property {@link #getCustomIcon customIcon}.
      *
      * Determines a custom icon which is displayed. If none is set, the default icon for this message type is
-     * used. **Note**: For ColorSet1 and ColorSet2 designs, no default icon is displayed unless explicitly provided.
+     * used.
      *
      * Default value is `empty string`.
      *
@@ -62543,59 +62214,10 @@ declare module "sap/m/MessageStrip" {
       vControl: int | string | Link
     ): Link | null;
     /**
-     * Sets a new value for property {@link #getColorScheme colorScheme}.
-     *
-     * Determines the color scheme when using ColorSet1 or ColorSet2 colorSet variants. Available values are
-     * 1 through 10, each providing a different color variation. This property is only effective when `colorSet`
-     * is set to "ColorSet1" or "ColorSet2".
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `1`.
-     *
-     * @since 1.143.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setColorScheme(
-      /**
-       * New value for property `colorScheme`
-       */
-      iColorScheme?: int
-    ): this;
-    /**
-     * Sets a new value for property {@link #getColorSet colorSet}.
-     *
-     * Determines the color set variant of the MessageStrip. Available options:
-     * 	 - **Default** - Uses standard semantic colors based on the type property (Information, Success, Warning,
-     *     Error)
-     * 	 - **ColorSet1** - Uses a custom color palette with 10 predefined color schemes
-     * 	 - **ColorSet2** - Uses an alternative custom color palette with 10 predefined color schemes  When
-     *     ColorSet1 or ColorSet2 is selected, the `colorScheme` property determines which of the 10 color variations
-     *     is applied.
-     *
-     * **Note:** When using ColorSet1 or ColorSet2 designs, the type property is still used for semantic purposes
-     * but will be ignored for visual styling.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `Default`.
-     *
-     * @since 1.143.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setColorSet(
-      /**
-       * New value for property `colorSet`
-       */
-      sColorSet?: MessageStripColorSet | keyof typeof MessageStripColorSet
-    ): this;
-    /**
      * Sets a new value for property {@link #getCustomIcon customIcon}.
      *
      * Determines a custom icon which is displayed. If none is set, the default icon for this message type is
-     * used. **Note**: For ColorSet1 and ColorSet2 designs, no default icon is displayed unless explicitly provided.
+     * used.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -62740,36 +62362,8 @@ declare module "sap/m/MessageStrip" {
       | `{${string}}`;
 
     /**
-     * Determines the color set variant of the MessageStrip. Available options:
-     * 	 - **Default** - Uses standard semantic colors based on the type property (Information, Success, Warning,
-     *     Error)
-     * 	 - **ColorSet1** - Uses a custom color palette with 10 predefined color schemes
-     * 	 - **ColorSet2** - Uses an alternative custom color palette with 10 predefined color schemes  When
-     *     ColorSet1 or ColorSet2 is selected, the `colorScheme` property determines which of the 10 color variations
-     *     is applied.
-     *
-     * **Note:** When using ColorSet1 or ColorSet2 designs, the type property is still used for semantic purposes
-     * but will be ignored for visual styling.
-     *
-     * @since 1.143.0
-     */
-    colorSet?:
-      | (MessageStripColorSet | keyof typeof MessageStripColorSet)
-      | PropertyBindingInfo
-      | `{${string}}`;
-
-    /**
-     * Determines the color scheme when using ColorSet1 or ColorSet2 colorSet variants. Available values are
-     * 1 through 10, each providing a different color variation. This property is only effective when `colorSet`
-     * is set to "ColorSet1" or "ColorSet2".
-     *
-     * @since 1.143.0
-     */
-    colorScheme?: int | PropertyBindingInfo | `{${string}}`;
-
-    /**
      * Determines a custom icon which is displayed. If none is set, the default icon for this message type is
-     * used. **Note**: For ColorSet1 and ColorSet2 designs, no default icon is displayed unless explicitly provided.
+     * used.
      */
     customIcon?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -75831,6 +75425,8 @@ declare module "sap/m/OverflowToolbar" {
 
   import { IBar } from "sap/m/library";
 
+  import Control from "sap/ui/core/Control";
+
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { PropertyBindingInfo } from "sap/ui/base/ManagedObject";
@@ -75987,6 +75583,22 @@ declare module "sap/m/OverflowToolbar" {
      * @since 1.40
      */
     closeOverflow(): void;
+    /**
+     * This method is a hook for the RenderManager that gets called during the rendering of child Controls.
+     * It allows to add, remove and update existing accessibility attributes (ARIA) of those controls.
+     *
+     * @ui5-protected Do not call from applications (only from related classes in the framework)
+     */
+    enhanceAccessibilityState(
+      /**
+       * The Control that gets rendered by the RenderManager
+       */
+      oElement: Control,
+      /**
+       * The mapping of "aria-" prefixed attributes
+       */
+      mAriaProps: object
+    ): void;
     /**
      * Gets current value of property {@link #getAsyncMode asyncMode}.
      *
@@ -77576,8 +77188,6 @@ declare module "sap/m/p13n/Popup" {
 
   import { p13n, P13nPopupMode } from "sap/m/library";
 
-  import Event from "sap/ui/base/Event";
-
   import ElementMetadata from "sap/ui/core/ElementMetadata";
 
   import { CSSSize } from "sap/ui/core/library";
@@ -77586,6 +77196,8 @@ declare module "sap/m/p13n/Popup" {
     PropertyBindingInfo,
     AggregationBindingInfo,
   } from "sap/ui/base/ManagedObject";
+
+  import Event from "sap/ui/base/Event";
 
   /**
    * This control can be used to show personalization-related content in different popup controls.
@@ -77731,53 +77343,6 @@ declare module "sap/m/p13n/Popup" {
       oListener?: object
     ): this;
     /**
-     * Attaches event handler `fnFunction` to the {@link #event:open open} event of this `sap.m.p13n.Popup`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.p13n.Popup` itself.
-     *
-     * This event is fired after the dialog has been opened.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachOpen(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.p13n.Popup` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:open open} event of this `sap.m.p13n.Popup`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.p13n.Popup` itself.
-     *
-     * This event is fired after the dialog has been opened.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachOpen(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.p13n.Popup` itself
-       */
-      oListener?: object
-    ): this;
-    /**
      * Destroys all the additionalButtons in the aggregation {@link #getAdditionalButtons additionalButtons}.
      *
      *
@@ -77810,24 +77375,6 @@ declare module "sap/m/p13n/Popup" {
       oListener?: object
     ): this;
     /**
-     * Detaches event handler `fnFunction` from the {@link #event:open open} event of this `sap.m.p13n.Popup`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachOpen(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
      * Fires event {@link #event:close close} to attached listeners.
      *
      * @ui5-protected Do not call from applications (only from related classes in the framework)
@@ -77839,19 +77386,6 @@ declare module "sap/m/p13n/Popup" {
        * Parameters to pass along with the event
        */
       mParameters?: Popup$CloseEventParameters
-    ): this;
-    /**
-     * Fires event {@link #event:open open} to attached listeners.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireOpen(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
     ): this;
     /**
      * Gets content of aggregation {@link #getAdditionalButtons additionalButtons}.
@@ -78128,11 +77662,6 @@ declare module "sap/m/p13n/Popup" {
       | `{${string}}`;
 
     /**
-     * This event is fired after the dialog has been opened.
-     */
-    open?: (oEvent: Event) => void;
-
-    /**
      * This event is fired after the dialog has been closed.
      */
     close?: (oEvent: Popup$CloseEvent) => void;
@@ -78152,16 +77681,6 @@ declare module "sap/m/p13n/Popup" {
    * Event object of the Popup#close event.
    */
   export type Popup$CloseEvent = Event<Popup$CloseEventParameters, Popup>;
-
-  /**
-   * Parameters of the Popup#open event.
-   */
-  export interface Popup$OpenEventParameters {}
-
-  /**
-   * Event object of the Popup#open event.
-   */
-  export type Popup$OpenEvent = Event<Popup$OpenEventParameters, Popup>;
 }
 
 declare module "sap/m/p13n/QueryPanel" {
@@ -86460,7 +85979,7 @@ declare module "sap/m/Page" {
      *
      * The (optional) custom header of this page. Use this aggregation only when a custom header is constructed
      * where the default header consisting of title text + nav button is not sufficient. If this aggregation
-     * is set, the simple properties "title", "showNavButton", "navButtonText" and "icon" are not used.
+     * is set, the simple properties "title", "showNavButton", "NavButtonText" and "icon" are not used.
      */
     getCustomHeader(): IBar;
     /**
@@ -87287,7 +86806,7 @@ declare module "sap/m/Page" {
     /**
      * The (optional) custom header of this page. Use this aggregation only when a custom header is constructed
      * where the default header consisting of title text + nav button is not sufficient. If this aggregation
-     * is set, the simple properties "title", "showNavButton", "navButtonText" and "icon" are not used.
+     * is set, the simple properties "title", "showNavButton", "NavButtonText" and "icon" are not used.
      */
     customHeader?: IBar;
 
@@ -89456,11 +88975,6 @@ declare module "sap/m/PDFViewer" {
      *  Optionally, this property can also be set to a data URI path or a blob URL, provided that this data
      * URI or blob URL is allowed in advance. For more information about URL filtering, see {@link https://ui5.sap.com/#/topic/91f3768f6f4d1014b6dd926db0e91070 URLList Validator Filtering}.
      *
-     * Source Validation: When the source is set, the PDFViewer automatically validates the resource using a
-     * GET request to ensure it exists and is accessible. This validation:
-     * 	 - Prevents loading invalid or non-existent PDF files
-     * 	 - If validation fails, error content is displayed instead of attempting PDF load
-     *
      *
      * @returns Value of property `source`
      */
@@ -89710,11 +89224,6 @@ declare module "sap/m/PDFViewer" {
      *  Optionally, this property can also be set to a data URI path or a blob URL, provided that this data
      * URI or blob URL is allowed in advance. For more information about URL filtering, see {@link https://ui5.sap.com/#/topic/91f3768f6f4d1014b6dd926db0e91070 URLList Validator Filtering}.
      *
-     * Source Validation: When the source is set, the PDFViewer automatically validates the resource using a
-     * GET request to ensure it exists and is accessible. This validation:
-     * 	 - Prevents loading invalid or non-existent PDF files
-     * 	 - If validation fails, error content is displayed instead of attempting PDF load
-     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      *
@@ -89782,11 +89291,6 @@ declare module "sap/m/PDFViewer" {
      * Specifies the path to the PDF file to display. Can be set to a relative or an absolute path.
      *  Optionally, this property can also be set to a data URI path or a blob URL, provided that this data
      * URI or blob URL is allowed in advance. For more information about URL filtering, see {@link https://ui5.sap.com/#/topic/91f3768f6f4d1014b6dd926db0e91070 URLList Validator Filtering}.
-     *
-     * Source Validation: When the source is set, the PDFViewer automatically validates the resource using a
-     * GET request to ensure it exists and is accessible. This validation:
-     * 	 - Prevents loading invalid or non-existent PDF files
-     * 	 - If validation fails, error content is displayed instead of attempting PDF load
      */
     source?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -97700,7 +97204,7 @@ declare module "sap/m/plugins/UploadSetwithTable" {
    *  The following controls support this plugin:
    * 	 - {@link sap.ui.mdc.Table MDC Table}
    * 	 - {@link sap.m.Table Responsive Table}
-   * 	 - {@link sap.ui.table.Table Grid Table}
+   * 	 - {@link sap.m.GridTable Grid Table}
    * 	 - {@link sap.ui.table.TreeTable Tree Table}
    *
    * Consider the following before using the plugin:
@@ -99503,8 +99007,6 @@ declare module "sap/m/plugins/UploadSetwithTable" {
   }
   /**
    * This property type is used to define the file name validation configuration. Object is passed to {@link sap.m.plugins.UploadSetwithTable fileNameValidationConfig property}
-   *
-   * @since 1.136
    */
   export type FilenameValidationConfig = {
     /**
@@ -104595,8 +104097,7 @@ declare module "sap/m/QuickViewPage" {
 
   /**
    * QuickViewPage consists of a page header, an avatar, an object name with short description, and an object
-   * information divided in groups. The control uses the sap.ui.layout.form.SimpleForm control to display
-   * information.
+   * information divided in groups. The control uses the sap.m.SimpleForm control to display information.
    *
    * @since 1.28.11
    */
@@ -105189,12 +104690,14 @@ declare module "sap/m/RadioButton" {
    * 	 - When the options are mutually exclusive e.g. ON/OFF. Use a {@link sap.m.Switch switch} instead.
    * 	 - Avoid using horizontally aligned radio buttons as they will be cut off on phones.
    *
-   * **Note:** The order in which the RadioButtons will be traversed with keyboard arrow keys is determined
-   * based on their order in the document.
+   * **Note:** The order in which the RadioButtons will be selected one after another is determined upon instantiation
+   * of the control. This order is consistent with the ARIA attributes for position, which the same button
+   * will receive when added to specific group.
    *
-   * **Example:** If there are three buttons of the same group (`button1, button2, button3`) initially and
-   * then a new button `button4` is added on the second position, the order will be `button1, button4, button2,
-   * button3`.
+   * **Example:** If three buttons are created (`button1, button2, button3`) in consecutive order, initially
+   * they will have the same positions and TAB order. However if after that `button1` and `button3` are moved
+   * to a new group and then `button2` is added to the same group, their TAB order and position in this group
+   * will be `button1, button3, button2`.
    */
   export default class RadioButton
     extends Control
@@ -110613,11 +110116,7 @@ declare module "sap/m/SearchField" {
 
   import { IShellBar } from "sap/f/library";
 
-  import {
-    IToolbarInteractiveControl,
-    IOverflowToolbarContent,
-    OverflowToolbarConfig,
-  } from "sap/m/library";
+  import { IToolbarInteractiveControl } from "sap/m/library";
 
   import SuggestionItem from "sap/m/SuggestionItem";
 
@@ -110648,16 +110147,11 @@ declare module "sap/m/SearchField" {
    */
   export default class SearchField
     extends Control
-    implements
-      IFormContent,
-      IShellBar,
-      IToolbarInteractiveControl,
-      IOverflowToolbarContent
+    implements IFormContent, IShellBar, IToolbarInteractiveControl
   {
     __implements__sap_ui_core_IFormContent: boolean;
     __implements__sap_f_IShellBar: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
-    __implements__sap_m_IOverflowToolbarContent: boolean;
     /**
      * Constructor for a new SearchField.
      *
@@ -111160,14 +110654,6 @@ declare module "sap/m/SearchField" {
      * @returns Value of property `maxLength`
      */
     getMaxLength(): int;
-    /**
-     * Enables the `sap.m.SearchField` to be used inside sap.m.OverflowToolbar. Required by the {@link sap.m.IOverflowToolbarContent }
-     * interface.
-     *
-     *
-     * @returns Configuration information for the `sap.m.IOverflowToolbarContent` interface.
-     */
-    getOverflowToolbarConfig(): OverflowToolbarConfig;
     /**
      * Gets current value of property {@link #getPlaceholder placeholder}.
      *
@@ -112333,7 +111819,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * Default value is `EqualSized`.
      *
-     * @since 1.142.0
+     * @since 1.42.0
      *
      * @returns Value of property `contentMode`
      */
@@ -112557,7 +112043,7 @@ declare module "sap/m/SegmentedButton" {
      *
      * Default value is `EqualSized`.
      *
-     * @since 1.142.0
+     * @since 1.42.0
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -112695,7 +112181,7 @@ declare module "sap/m/SegmentedButton" {
      * 	 - **ContentFit**: Each button is sized according to its content.
      * 	 - **EqualSized**: All buttons have equal width, regardless of their content.
      *
-     * @since 1.142.0
+     * @since 1.42.0
      */
     contentMode?:
       | (SegmentedButtonContentMode | keyof typeof SegmentedButtonContentMode)
@@ -112810,21 +112296,6 @@ declare module "sap/m/SegmentedButton" {
      * Reference to the item, that has been selected.
      */
     item?: SegmentedButtonItem;
-
-    /**
-     * Reference to the previously selected item (if any).
-     */
-    previousItem?: SegmentedButtonItem;
-
-    /**
-     * Key of the selected item (if any).
-     */
-    selectedKey?: string;
-
-    /**
-     * Key of the previously selected item (if any).
-     */
-    previousKey?: string;
   }
 
   /**
@@ -130876,11 +130347,6 @@ declare module "sap/m/SinglePlanningCalendar" {
      * All appointments with changed selected state.
      */
     appointments?: CalendarAppointment[];
-
-    /**
-     * The original browser event.
-     */
-    originalEvent?: object;
   }
 
   /**
@@ -130904,11 +130370,6 @@ declare module "sap/m/SinglePlanningCalendar" {
      * The end date as a UI5Date or JavaScript Date object of the focused grid cell.
      */
     endDate?: object;
-
-    /**
-     * The original browser event.
-     */
-    originalEvent?: object;
   }
 
   /**
@@ -136190,8 +135651,7 @@ declare module "sap/m/StandardListItem" {
     /**
      * Gets current value of property {@link #getIcon icon}.
      *
-     * Defines the list item icon. **Note:** The icon is decorative. For more advanced use cases and configuration
-     * options, use the `avatar` aggregation.
+     * Defines the list item icon.
      *
      *
      * @returns Value of property `icon`
@@ -136402,8 +135862,7 @@ declare module "sap/m/StandardListItem" {
     /**
      * Sets a new value for property {@link #getIcon icon}.
      *
-     * Defines the list item icon. **Note:** The icon is decorative. For more advanced use cases and configuration
-     * options, use the `avatar` aggregation.
+     * Defines the list item icon.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -136638,8 +136097,7 @@ declare module "sap/m/StandardListItem" {
     description?: string | PropertyBindingInfo;
 
     /**
-     * Defines the list item icon. **Note:** The icon is decorative. For more advanced use cases and configuration
-     * options, use the `avatar` aggregation.
+     * Defines the list item icon.
      */
     icon?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -140553,7 +140011,8 @@ declare module "sap/m/Table" {
     /**
      * Gets current value of property {@link #getAlternateRowColors alternateRowColors}.
      *
-     * Enables alternating table row colors.
+     * Enables alternating table row colors. **Note:** This property can only be used with the Belize and Belize
+     * Deep themes. Alternate row coloring is not available for the High Contrast Black/White themes.
      *
      * Default value is `false`.
      *
@@ -140776,7 +140235,8 @@ declare module "sap/m/Table" {
     /**
      * Sets a new value for property {@link #getAlternateRowColors alternateRowColors}.
      *
-     * Enables alternating table row colors.
+     * Enables alternating table row colors. **Note:** This property can only be used with the Belize and Belize
+     * Deep themes. Alternate row coloring is not available for the High Contrast Black/White themes.
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
@@ -141052,7 +140512,8 @@ declare module "sap/m/Table" {
     showOverlay?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
-     * Enables alternating table row colors.
+     * Enables alternating table row colors. **Note:** This property can only be used with the Belize and Belize
+     * Deep themes. Alternate row coloring is not available for the High Contrast Black/White themes.
      *
      * @since 1.52
      */
@@ -151026,8 +150487,7 @@ declare module "sap/m/TimePicker" {
    *      binding the `value` property by using types
    * ```javascript
    *
-   * // UI5Date imported from sap/ui/core/date/UI5Date
-   * new sap.ui.model.json.JSONModel({date: UI5Date.getInstance(2022,10,10,10,15,10)});
+   * new sap.ui.model.json.JSONModel({date: sap.ui.core.date.UI5Date.getInstance(2022,10,10,10,15,10)});
    *
    * new sap.m.TimePicker({
    *     value: {
@@ -151932,22 +151392,6 @@ declare module "sap/m/TimePicker" {
      * @returns Reference to `this` for method chaining
      */
     setSupport2400(bSupport2400: boolean): this;
-    /**
-     * Sets a new value for property {@link #getTitle title}.
-     *
-     * Displays the text of the general picker label and is read by screen readers. It is visible only on phone.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setTitle(
-      /**
-       * New value for property `title`
-       */
-      sTitle?: string
-    ): this;
   }
   /**
    * Describes the settings that can be provided to the TimePicker constructor.
@@ -152917,7 +152361,6 @@ declare module "sap/m/Title" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
   import {
-    ITitle,
     IShrinkable,
     AccessibilityInfo,
     ITitleContent,
@@ -152966,9 +152409,8 @@ declare module "sap/m/Title" {
    */
   export default class Title
     extends Control
-    implements ITitle, IShrinkable, IToolbarInteractiveControl
+    implements IShrinkable, IToolbarInteractiveControl
   {
-    __implements__sap_ui_core_ITitle: boolean;
     __implements__sap_ui_core_IShrinkable: boolean;
     __implements__sap_m_IToolbarInteractiveControl: boolean;
     /**
@@ -155759,16 +155201,13 @@ declare module "sap/m/Tokenizer" {
 declare module "sap/m/Toolbar" {
   import { default as Control, $ControlSettings } from "sap/ui/core/Control";
 
-  import {
-    Toolbar as Toolbar1,
-    ID,
-    CSSSize,
-    ITitle,
-  } from "sap/ui/core/library";
+  import { Toolbar as Toolbar1, ID, CSSSize } from "sap/ui/core/library";
 
   import { IBar, ToolbarDesign, ToolbarStyle } from "sap/m/library";
 
   import ElementMetadata from "sap/ui/core/ElementMetadata";
+
+  import Title from "sap/m/Title";
 
   import {
     PropertyBindingInfo,
@@ -156112,23 +155551,21 @@ declare module "sap/m/Toolbar" {
      */
     getStyle(): ToolbarStyle;
     /**
-     * Returns the first visible control inside the toolbar that implements the {@link sap.ui.core.ITitle} interface.
+     * Returns the first sap.m.Title control instance inside the toolbar for the accessibility
      *
      * @since 1.44
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
-     * @returns The visible control implementing {@link sap.ui.core.ITitle}, or `undefined` if none exists.
+     * @returns The `sap.m.Title` instance or undefined
      */
-    getTitleControl(): ITitle | undefined;
+    getTitleControl(): Title | undefined;
     /**
-     * Returns the ID of the first visible control inside the toolbar that implements the {@link sap.ui.core.ITitle }
-     * interface.
+     * Returns the first sap.m.Title control id inside the toolbar for the accessibility
      *
      * @since 1.28
      * @ui5-protected Do not call from applications (only from related classes in the framework)
      *
-     * @returns The ID of the visible control implementing {@link sap.ui.core.ITitle}, or an empty string if
-     * none exists.
+     * @returns The `sap.m.Title` ID
      */
     getTitleId(): ID;
     /**
@@ -157777,7 +157214,8 @@ declare module "sap/m/upload/FilePreviewDialog" {
    * Overview:
    *
    * Dialog with a carousel to preview files uploaded using the UploadSetwithTable control. This Element should
-   * only be used within the {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable} Plugin as an association.
+   * only be used within the {@link sap.m.upload.UploadSetwithTable UploadSetwithTable} control or {@link sap.m.plugins.UploadSetwithTable UploadSetwithTable }
+   * Plugin as an association.
    *
    * Supported File Types for Preview:
    *
@@ -169993,53 +169431,6 @@ declare module "sap/m/VariantManagement" {
       oListener?: object
     ): this;
     /**
-     * Attaches event handler `fnFunction` to the {@link #event:manageOpen manageOpen} event of this `sap.m.VariantManagement`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.VariantManagement` itself.
-     *
-     * This event is fired when users opens the Manage Views dialog.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachManageOpen(
-      /**
-       * An application-specific payload object that will be passed to the event handler along with the event
-       * object when firing the event
-       */
-      oData: object,
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.VariantManagement` itself
-       */
-      oListener?: object
-    ): this;
-    /**
-     * Attaches event handler `fnFunction` to the {@link #event:manageOpen manageOpen} event of this `sap.m.VariantManagement`.
-     *
-     * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
-     * otherwise it will be bound to this `sap.m.VariantManagement` itself.
-     *
-     * This event is fired when users opens the Manage Views dialog.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    attachManageOpen(
-      /**
-       * The function to be called when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object to call the event handler with. Defaults to this `sap.m.VariantManagement` itself
-       */
-      oListener?: object
-    ): this;
-    /**
      * Attaches event handler `fnFunction` to the {@link #event:save save} event of this `sap.m.VariantManagement`.
      *
      * When called, the context of the event handler (its `this`) will be bound to `oListener` if specified,
@@ -170195,24 +169586,6 @@ declare module "sap/m/VariantManagement" {
       oListener?: object
     ): this;
     /**
-     * Detaches event handler `fnFunction` from the {@link #event:manageOpen manageOpen} event of this `sap.m.VariantManagement`.
-     *
-     * The passed function and listener object must match the ones used for event registration.
-     *
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    detachManageOpen(
-      /**
-       * The function to be called, when the event occurs
-       */
-      fnFunction: (p1: Event) => void,
-      /**
-       * Context object on which the given function had to be called
-       */
-      oListener?: object
-    ): this;
-    /**
      * Detaches event handler `fnFunction` from the {@link #event:save save} event of this `sap.m.VariantManagement`.
      *
      * The passed function and listener object must match the ones used for event registration.
@@ -170282,19 +169655,6 @@ declare module "sap/m/VariantManagement" {
      * @returns Reference to `this` in order to allow method chaining
      */
     fireManageCancel(
-      /**
-       * Parameters to pass along with the event
-       */
-      mParameters?: object
-    ): this;
-    /**
-     * Fires event {@link #event:manageOpen manageOpen} to attached listeners.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    fireManageOpen(
       /**
        * Parameters to pass along with the event
        */
@@ -170470,7 +169830,7 @@ declare module "sap/m/VariantManagement" {
      */
     getShowSaveAs(): boolean;
     /**
-     * Retrieves for the controls {@link sap.ui.comp.smartvariants.SmartVariantManagement} and {@link sap.ui.fl.variants.VariantManagement }
+     * Retrieves for the controls {@link sap.ui.comp.SmartVariantManagement} and {@link sap.ui.fl.variants.VariantManagement }
      * the Standard variant. For all other scenarios the first visible variant will be returned, or `null`
      * if there are none.
      *
@@ -171031,11 +170391,6 @@ declare module "sap/m/VariantManagement" {
     manageCancel?: (oEvent: Event) => void;
 
     /**
-     * This event is fired when users opens the Manage Views dialog.
-     */
-    manageOpen?: (oEvent: Event) => void;
-
-    /**
      * This event is fired when users apply changes variant information in the Manage Views dialog. Some
      * of the parameters may be ommitted, depending on user selection.
      */
@@ -171115,19 +170470,6 @@ declare module "sap/m/VariantManagement" {
    */
   export type VariantManagement$ManageCancelEvent = Event<
     VariantManagement$ManageCancelEventParameters,
-    VariantManagement
-  >;
-
-  /**
-   * Parameters of the VariantManagement#manageOpen event.
-   */
-  export interface VariantManagement$ManageOpenEventParameters {}
-
-  /**
-   * Event object of the VariantManagement#manageOpen event.
-   */
-  export type VariantManagement$ManageOpenEvent = Event<
-    VariantManagement$ManageOpenEventParameters,
     VariantManagement
   >;
 
@@ -174569,53 +173911,6 @@ declare namespace sap {
    */
   namespace m {
     /**
-     * Helper Class for implementing additional contexts of the Bar. e.g. in sap.m.Dialog
-     *
-     * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
-     */
-    class BarInAnyContentEnabler
-      extends /* was: sap.m.BarInPageEnabler */ Object
-    {
-      /**
-       * @ui5-protected Do not call from applications (only from related classes in the framework)
-       */
-      protected constructor();
-
-      /**
-       * Creates a new subclass of class sap.m.BarInAnyContentEnabler with name `sClassName` and enriches it with
-       * the information contained in `oClassInfo`.
-       *
-       * `oClassInfo` might contain the same kind of information as described in {@link sap.m.BarInPageEnabler.extend}.
-       *
-       * @ui5-protected Do not call from applications (only from related classes in the framework)
-       *
-       * @returns Created class / constructor function
-       */
-      static extend<T extends Record<string, unknown>>(
-        /**
-         * Name of the class being created
-         */
-        sClassName: string,
-        /**
-         * Object literal with information about the class
-         */
-        oClassInfo?: ClassInfo<T, BarInAnyContentEnabler>,
-        /**
-         * Constructor function for the metadata object; if not given, it defaults to the metadata implementation
-         * used by this class
-         */
-        FNMetaImpl?: Function
-      ): Function;
-      /**
-       * Returns a metadata object for class sap.m.BarInAnyContentEnabler.
-       *
-       * @ui5-protected Do not call from applications (only from related classes in the framework)
-       *
-       * @returns Metadata object describing this class
-       */
-      static getMetadata(): import("sap/ui/base/Metadata").default;
-    }
-    /**
      * The public facade of the {@link sap.m.SelectionDetailsItem} element.
      *
      * @since 1.48.0
@@ -174974,8 +174269,6 @@ declare namespace sap {
     "sap/m/p13n/MetadataHelper": undefined;
 
     "sap/m/p13n/modules/AdaptationProvider": undefined;
-
-    "sap/m/p13n/PersistenceProvider": undefined;
 
     "sap/m/p13n/Popup": undefined;
 

@@ -1,4 +1,4 @@
-// For Library Version: 1.146.0
+// For Library Version: 1.142.0
 
 declare module "sap/ui/unified/library" {
   /**
@@ -5770,18 +5770,6 @@ declare module "sap/ui/unified/calendar/MonthsRow" {
      */
     getShowHeader(): boolean;
     /**
-     * Gets current value of property {@link #getShowWeekNumbers showWeekNumbers}.
-     *
-     * Determines if the week numbers are displayed.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.145.0
-     *
-     * @returns Value of property `showWeekNumbers`
-     */
-    getShowWeekNumbers(): boolean;
-    /**
      * Gets current value of property {@link #getSingleSelection singleSelection}.
      *
      * If set, only a single month or interval, if intervalSelection is enabled, can be selected
@@ -6018,25 +6006,6 @@ declare module "sap/ui/unified/calendar/MonthsRow" {
       bShowHeader?: boolean
     ): this;
     /**
-     * Sets a new value for property {@link #getShowWeekNumbers showWeekNumbers}.
-     *
-     * Determines if the week numbers are displayed.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.145.0
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setShowWeekNumbers(
-      /**
-       * New value for property `showWeekNumbers`
-       */
-      bShowWeekNumbers?: boolean
-    ): this;
-    /**
      * Sets a new value for property {@link #getSingleSelection singleSelection}.
      *
      * If set, only a single month or interval, if intervalSelection is enabled, can be selected
@@ -6108,13 +6077,6 @@ declare module "sap/ui/unified/calendar/MonthsRow" {
      * If set, a header with the years is shown to visualize what month belongs to what year.
      */
     showHeader?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Determines if the week numbers are displayed.
-     *
-     * @since 1.145.0
-     */
-    showWeekNumbers?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * Date ranges for selected dates. If `singleSelection` is set, only the first entry is used.
@@ -15586,7 +15548,7 @@ declare module "sap/ui/unified/FileUploader" {
      *
      * @since 1.25.0
      *
-     * @returns Reference to `this` for method chaining.
+     * @returns Reference to `this` for method chaining
      */
     clear(): this;
     /**
@@ -16049,9 +16011,6 @@ declare module "sap/ui/unified/FileUploader" {
      *
      * Allows users to upload all files from a given directory and its corresponding subdirectories.
      *
-     * **Note:** This feature is supported on all WebKit-based browsers as well as Microsoft Edge and Firefox
-     * after version 50. **Note:** Multiple directory selection is not supported.
-     *
      * Default value is `false`.
      *
      * @since 1.105.0
@@ -16094,7 +16053,7 @@ declare module "sap/ui/unified/FileUploader" {
      *
      * Chosen HTTP request method for file upload.
      *
-     * Default value is `POST`.
+     * Default value is `Post`.
      *
      * @since 1.81.0
      *
@@ -16138,7 +16097,6 @@ declare module "sap/ui/unified/FileUploader" {
      * Default value is `empty string`.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      *
      * @returns Value of property `iconHovered`
      */
@@ -16166,18 +16124,10 @@ declare module "sap/ui/unified/FileUploader" {
      * Default value is `empty string`.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      *
      * @returns Value of property `iconSelected`
      */
     getIconSelected(): URI;
-    /**
-     * Returns the id that should be used by external labels pointing to the native input.
-     *
-     *
-     * @returns ID of the native input element.
-     */
-    getIdForLabel(): string;
     /**
      * Gets current value of property {@link #getMaximumFilenameLength maximumFilenameLength}.
      *
@@ -16278,22 +16228,6 @@ declare module "sap/ui/unified/FileUploader" {
        */
       aBlobs: Blob[]
     ): Promise<Blob[]>;
-    /**
-     * Gets current value of property {@link #getRequired required}.
-     *
-     * Indicates whether the file uploader is required.
-     *
-     * **Note:** The control can be marked as required either by setting this property to `true` or by using
-     * the legacy approach of setting the `required` property to `true` on a `sap.m.Label` that has its `labelFor`
-     * property pointing to this control.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.144
-     *
-     * @returns Value of property `required`
-     */
-    getRequired(): boolean;
     /**
      * Gets current value of property {@link #getSameFilenameAllowed sameFilenameAllowed}.
      *
@@ -16629,9 +16563,6 @@ declare module "sap/ui/unified/FileUploader" {
      *
      * Allows users to upload all files from a given directory and its corresponding subdirectories.
      *
-     * **Note:** This feature is supported on all WebKit-based browsers as well as Microsoft Edge and Firefox
-     * after version 50. **Note:** Multiple directory selection is not supported.
-     *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
      * Default value is `false`.
@@ -16691,7 +16622,7 @@ declare module "sap/ui/unified/FileUploader" {
      *
      * When called with a value of `null` or `undefined`, the default value of the property will be restored.
      *
-     * Default value is `POST`.
+     * Default value is `Post`.
      *
      * @since 1.81.0
      *
@@ -16756,7 +16687,6 @@ declare module "sap/ui/unified/FileUploader" {
      * Default value is `empty string`.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -16798,7 +16728,6 @@ declare module "sap/ui/unified/FileUploader" {
      * Default value is `empty string`.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      *
      * @returns Reference to `this` in order to allow method chaining
      */
@@ -16920,29 +16849,6 @@ declare module "sap/ui/unified/FileUploader" {
        * New value for property `placeholder`
        */
       sPlaceholder?: string
-    ): this;
-    /**
-     * Sets a new value for property {@link #getRequired required}.
-     *
-     * Indicates whether the file uploader is required.
-     *
-     * **Note:** The control can be marked as required either by setting this property to `true` or by using
-     * the legacy approach of setting the `required` property to `true` on a `sap.m.Label` that has its `labelFor`
-     * property pointing to this control.
-     *
-     * When called with a value of `null` or `undefined`, the default value of the property will be restored.
-     *
-     * Default value is `false`.
-     *
-     * @since 1.144
-     *
-     * @returns Reference to `this` in order to allow method chaining
-     */
-    setRequired(
-      /**
-       * New value for property `required`
-       */
-      bRequired?: boolean
     ): this;
     /**
      * Sets a new value for property {@link #getSameFilenameAllowed sameFilenameAllowed}.
@@ -17340,7 +17246,6 @@ declare module "sap/ui/unified/FileUploader" {
      * If not specified, the base icon is used. If an icon font icon is used, this property is ignored.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      */
     iconHovered?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -17351,7 +17256,6 @@ declare module "sap/ui/unified/FileUploader" {
      * If not specified, the base or hovered icon is used. If an icon font icon is used, this property is ignored.
      *
      * @since 1.26.0
-     * @deprecated As of version 1.144. because it was relevant for `sap.ui.commons.FileUploader`.
      */
     iconSelected?: URI | PropertyBindingInfo | `{${string}}`;
 
@@ -17372,23 +17276,9 @@ declare module "sap/ui/unified/FileUploader" {
     /**
      * Allows users to upload all files from a given directory and its corresponding subdirectories.
      *
-     * **Note:** This feature is supported on all WebKit-based browsers as well as Microsoft Edge and Firefox
-     * after version 50. **Note:** Multiple directory selection is not supported.
-     *
      * @since 1.105.0
      */
     directory?: boolean | PropertyBindingInfo | `{${string}}`;
-
-    /**
-     * Indicates whether the file uploader is required.
-     *
-     * **Note:** The control can be marked as required either by setting this property to `true` or by using
-     * the legacy approach of setting the `required` property to `true` on a `sap.m.Label` that has its `labelFor`
-     * property pointing to this control.
-     *
-     * @since 1.144
-     */
-    required?: boolean | PropertyBindingInfo | `{${string}}`;
 
     /**
      * The parameters for the `FileUploader` which are rendered as a hidden input field.
@@ -17833,21 +17723,9 @@ declare module "sap/ui/unified/FileUploaderHttpRequestMethod" {
     /**
      * HTTP request POST method.
      */
-    POST = "POST",
-    /**
-     * HTTP request POST method.
-     *
-     * @deprecated As of version 1.145.0. use {@link sap.ui.unified.FileUploaderHttpRequestMethod.POST} instead
-     */
     Post = "POST",
     /**
      * HTTP request PUT method.
-     */
-    PUT = "PUT",
-    /**
-     * HTTP request PUT method.
-     *
-     * @deprecated As of version 1.145.0. use {@link sap.ui.unified.FileUploaderHttpRequestMethod.PUT} instead
      */
     Put = "PUT",
   }
@@ -18000,75 +17878,6 @@ declare module "sap/ui/unified/FileUploaderParameter" {
      */
     value?: string | PropertyBindingInfo;
   }
-}
-
-declare module "sap/ui/unified/FileUploaderRenderer" {
-  import RenderManager from "sap/ui/core/RenderManager";
-
-  import FileUploader from "sap/ui/unified/FileUploader";
-
-  /**
-   * FileUploader renderer.
-   *
-   * @ui5-protected DO NOT USE IN APPLICATIONS (only for related classes in the framework)
-   */
-  interface FileUploaderRenderer {
-    /**
-     * Adds the CSS value state classes to the control's root element using the provided {@link sap.ui.core.RenderManager}.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    addValueStateClasses(
-      /**
-       * The RenderManager used for writing to the render output buffer.
-       */
-      oRm: RenderManager,
-      /**
-       * An object representation of the control that should be rendered.
-       */
-      oFileUploader: FileUploader
-    ): void;
-    /**
-     * Returns the accessibility state of the control. Hook for the subclasses.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     *
-     * @returns The accessibility state object.
-     */
-    getAccessibilityState(): /* was: sap.m.InputBaseAccessibilityState */ any;
-    /**
-     * Renders the hidden aria-describedby and error message nodes for accessibility.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    renderValueStateAccDom(
-      /**
-       * The RenderManager used for writing to the render output buffer.
-       */
-      oRm: RenderManager,
-      /**
-       * An object representation of the control that should be rendered.
-       */
-      oFileUploader: FileUploader
-    ): void;
-    /**
-     * Writes the accessibility state of the control. Hook for the subclasses.
-     *
-     * @ui5-protected Do not call from applications (only from related classes in the framework)
-     */
-    writeAccessibilityState(
-      /**
-       * The RenderManager used for writing to the render output buffer.
-       */
-      oRm: RenderManager,
-      /**
-       * An object representation of the control that should be rendered.
-       */
-      oFileUploader: /* was: sap.m.InputBase */ any
-    ): void;
-  }
-  const FileUploaderRenderer: FileUploaderRenderer;
-  export default FileUploaderRenderer;
 }
 
 declare module "sap/ui/unified/FileUploaderXHRSettings" {
@@ -18635,7 +18444,7 @@ declare module "sap/ui/unified/Menu" {
     /**
      * Returns all items that have `selected` properties set to `true`. **Note:** Only items with `selected`
      * property set that are members of `MenuItemGroup` with `ItemSelectionMode` property set to {@link sap.ui.core.ItemSelectionMode.SingleSelect }
-     * or {@link sap.ui.core.ItemSelectionMode.MultiSelect}> are taken into account.
+     * or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}> are taken into account.
      *
      * @since 1.127.0
      *
@@ -19321,7 +19130,7 @@ declare module "sap/ui/unified/MenuItem" {
      * Determines whether the `MenuItem` is selected (default is set to `false`). A selected `MenuItem` has
      * a check mark rendered at its end. **Note: ** selection functionality works only if the menu item is a
      * member of `MenuItemGroup` with `itemSelectionMode` set to {@link sap.ui.core.ItemSelectionMode.SingleSelect }
-     * or {@link sap.ui.core.ItemSelectionMode.MultiSelect}.
+     * or {@link sap.ui.unified.ItemSelectionMode.MultiSelect}.
      *
      * @since 1.127.0
      */
@@ -23506,8 +23315,6 @@ declare namespace sap {
     "sap/ui/unified/FileUploaderHttpRequestMethod": undefined;
 
     "sap/ui/unified/FileUploaderParameter": undefined;
-
-    "sap/ui/unified/FileUploaderRenderer": undefined;
 
     "sap/ui/unified/FileUploaderXHRSettings": undefined;
 

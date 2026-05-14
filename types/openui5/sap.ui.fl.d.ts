@@ -1,4 +1,4 @@
-// For Library Version: 1.146.0
+// For Library Version: 1.142.0
 
 declare module "sap/ui/fl/library" {}
 
@@ -712,8 +712,7 @@ declare module "sap/ui/fl/variants/VariantManagement" {
       mParameters?: VariantManagement$SelectEventParameters
     ): this;
     /**
-     * Gets the variant key that is currently selected in the VM control. Can be different to the actually selected
-     * variant in the state during a variant switch.
+     * Gets the currently selected variant key.
      *
      *
      * @returns Key of the currently selected variant. In case the model is not yet set `null` will be returned
@@ -1515,6 +1514,8 @@ declare namespace sap {
 
     "sap/ui/fl/apply/_internal/changes/descriptor/app/AddNewDataSource": undefined;
 
+    "sap/ui/fl/apply/_internal/changes/descriptor/app/AddNewInbound": undefined;
+
     "sap/ui/fl/apply/_internal/changes/descriptor/app/AddNewOutbound": undefined;
 
     "sap/ui/fl/apply/_internal/changes/descriptor/app/AddTechnicalAttributes": undefined;
@@ -1545,7 +1546,7 @@ declare namespace sap {
 
     "sap/ui/fl/apply/_internal/changes/descriptor/ovp/DeleteCard": undefined;
 
-    "sap/ui/fl/apply/_internal/changes/descriptor/platform/SetUI5VersionNumber": undefined;
+    "sap/ui/fl/apply/_internal/changes/descriptor/Preprocessor": undefined;
 
     "sap/ui/fl/apply/_internal/changes/descriptor/Registration": undefined;
 
@@ -1605,9 +1606,9 @@ declare namespace sap {
 
     "sap/ui/fl/apply/_internal/flexState/compVariants/CompVariantManagementState": undefined;
 
-    "sap/ui/fl/apply/_internal/flexState/controlVariants/VariantManagementState": undefined;
+    "sap/ui/fl/apply/_internal/flexState/controlVariants/Switcher": undefined;
 
-    "sap/ui/fl/apply/_internal/flexState/controlVariants/VariantManagerApply": undefined;
+    "sap/ui/fl/apply/_internal/flexState/controlVariants/VariantManagementState": undefined;
 
     "sap/ui/fl/apply/_internal/flexState/DataSelector": undefined;
 
@@ -1618,6 +1619,8 @@ declare namespace sap {
     "sap/ui/fl/apply/_internal/flexState/InitialPrepareFunctions": undefined;
 
     "sap/ui/fl/apply/_internal/flexState/UI2Personalization/UI2PersonalizationState": undefined;
+
+    "sap/ui/fl/apply/_internal/preprocessors/ComponentLifecycleHooks": undefined;
 
     "sap/ui/fl/apply/api/AnnotationChangeHandlerAPI": undefined;
 
@@ -1663,15 +1666,11 @@ declare namespace sap {
 
     "sap/ui/fl/initial/_internal/connectors/Utils": undefined;
 
-    "sap/ui/fl/initial/_internal/preprocessors/ComponentLifecycleHooks": undefined;
-
     "sap/ui/fl/initial/_internal/preprocessors/ControllerExtension": undefined;
 
     "sap/ui/fl/initial/_internal/Settings": undefined;
 
     "sap/ui/fl/initial/_internal/Storage": undefined;
-
-    "sap/ui/fl/initial/_internal/StorageFeaturesMerger": undefined;
 
     "sap/ui/fl/initial/_internal/StorageUtils": undefined;
 
@@ -1694,8 +1693,6 @@ declare namespace sap {
     "sap/ui/fl/support/api/SupportAPI": undefined;
 
     "sap/ui/fl/transport/TransportDialog": undefined;
-
-    "sap/ui/fl/util/CancelError": undefined;
 
     "sap/ui/fl/Utils": undefined;
 
@@ -1736,8 +1733,6 @@ declare namespace sap {
     "sap/ui/fl/write/_internal/connectors/PersonalizationConnector": undefined;
 
     "sap/ui/fl/write/_internal/connectors/SessionStorageConnector": undefined;
-
-    "sap/ui/fl/write/_internal/connectors/SupportLocalStorageConnector": undefined;
 
     "sap/ui/fl/write/_internal/connectors/Utils": undefined;
 
